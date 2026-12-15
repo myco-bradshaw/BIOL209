@@ -21,6 +21,10 @@ vpn_needed: "Yes"
 
 # The physical machines (from sinfo). CPU nodes vary: 40+ cores and 128+ GB each (1152 cores in total).
 # icons = how many little node boxes to draw; width = box width in the diagram (three add up to 840).
+# max_per_job = the "most one job can get" table drawn in each box. Partitions set no memory
+# limit (except interactive: 64 GB), so memory is whatever one node has. CPU/GPU numbers are
+# capped by the per-user limit below (64 CPUs, 4 GPUs) except where a partition is stricter.
+# cols = x positions of the table's columns inside the box.
 node_groups:
   - name: CPU nodes
     nodes: "node[1-24]"
@@ -28,8 +32,17 @@ node_groups:
     cores: "40+"
     memory: "128+ GB"
     extra: "most course jobs run here"
-    icons: 12
-    width: 420
+    icons: 11
+    width: 370
+    cols: [14, 225, 280]
+    headers: ["Most one job can get", "CPUs", "Memory/node"]
+    max_per_job:
+      - ["short · day-long", "64", "128+ GB"]
+      - ["week-long (≤ 8 nodes)", "64", "128+ GB"]
+      - ["month-long (≤ 4 nodes)", "64", "128+ GB"]
+      - ["interactive (1 node)", "16", "64 GB"]
+      - ["*-preempt (extra)", "+64", "128+ GB"]
+    footnote: "64 CPUs = your per-user cap"
   - name: GPU nodes
     nodes: "gpu[1-4]"
     count: 4
@@ -37,7 +50,14 @@ node_groups:
     memory: "128–512 GB"
     extra: "GPUs: 5× A30, 4× K80"
     icons: 4
-    width: 220
+    width: 290
+    cols: [14, 150, 196, 232]
+    headers: ["Most one job can get", "CPUs", "GPUs", "Memory"]
+    max_per_job:
+      - ["short … month-long", "64", "4", "≤ 512 GB"]
+      - ["interactive (1 node)", "16", "3", "64 GB"]
+      - ["*-preempt (extra)", "+64", "+4", "≤ 512 GB"]
+    footnote: "64 CPUs / 4 GPUs = your per-user cap"
   - name: Bio node
     nodes: node25
     count: 1
@@ -46,7 +66,12 @@ node_groups:
     extra: "biousers group only"
     restricted: true
     icons: 1
-    width: 200
+    width: 180
+    cols: [14, 90, 130]
+    headers: ["Partition", "CPUs", "Memory"]
+    max_per_job:
+      - ["bio", "128", "1 TB"]
+    footnote: "no time limit"
 
 # Partitions come in matching pairs: NAME-cpu runs on node[1-24], NAME-gpu on gpu[1-4].
 # Drawn as the "pick by time" strip in the diagram.
