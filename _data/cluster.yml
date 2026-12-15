@@ -118,7 +118,7 @@ partitions:
   - name: bio
     time: no limit
     limits: "**Restricted:** node25 only, members of the biousers group"
-    use: "[Will students be in the biousers group?]"
+    use: "Not for course work unless your instructor says so."
 
 # Per-user caps on the normal (non-preempt) queues, from ITS (Nov 2026)
 user_caps:
@@ -137,9 +137,8 @@ storage:
     short: "500 GB total for everyone"
     quota: "none"
     use: "Temporary files while a job runs. It's small and shared, so clean up as soon as your job ends."
-    check: "[Also visible on compute nodes?]"
   - name: Course data
-    path: "[/path/to/course]"
+    path: "/home/abradshaw/course_data"
     short: "raw reads & team folders"
     quota: "none"
     use: Raw reads (read-only) and team folders. See the Course data tab.

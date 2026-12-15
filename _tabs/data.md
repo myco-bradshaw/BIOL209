@@ -13,9 +13,9 @@ Everything you need to know about the sequencing data for our *Synechococcus* ge
 
 | What | Location on the cluster |
 |---|---|
-| Raw sequencing reads (read-only) | <mark>[/path/to/course/raw_data]</mark> |
-| Reference genomes | <mark>[/path/to/course/references]</mark> |
-| Your team's shared working folder | <mark>[/path/to/course/teams/TEAM_NAME]</mark> |
+| Raw sequencing reads (read-only) | <mark>[/home/abradshaw/course_data/raw_data]</mark> |
+| Reference genomes | <mark>[/home/abradshaw/course_data/references]</mark> |
+| Your team's shared working folder | <mark>[/home/abradshaw/course_data/teams/TEAM_NAME]</mark> |
 
 ## Datasets
 
@@ -36,7 +36,7 @@ cd ~/genome_project
 
 # Make a folder for raw data and link the files into it
 mkdir -p raw_data
-ln -s /path/to/course/raw_data/STRAIN/*.fastq.gz raw_data/
+ln -s /home/abradshaw/course_data/raw_data/STRAIN/*.fastq.gz raw_data/
 
 # Check that the links work
 ls -lh raw_data/

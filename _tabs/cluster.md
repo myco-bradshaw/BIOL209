@@ -8,9 +8,6 @@ All of our analyses run on the Clark University high-performance computing clust
 
 {% include cluster-diagram.html %}
 
-> Values highlighted like <mark>[this]</mark> haven't been confirmed yet. Use the defaults your instructor gives you in lab until they're filled in.
-{: .prompt-info }
-
 ## The big idea
 
 1. You **log in** to the *login node* from your laptop with `ssh`.

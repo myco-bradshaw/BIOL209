@@ -3,4 +3,4 @@
   Values in [square brackets] are placeholders and get highlighted.
 {%- endcomment -%}
 {%- assign v = include.v | append: "" -%}
-{%- if v contains "[" -%}<tspan class="ph">{{ v | escape }}</tspan>{%- else -%}{{ v | escape }}{%- endif -%}
+{%- assign first = v | slice: 0 -%}{%- if first == "[" -%}<tspan class="ph">{{ v | escape }}</tspan>{%- else -%}{{ v | escape }}{%- endif -%}
