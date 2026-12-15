@@ -1,0 +1,44 @@
+# Site settings. After editing this file, GitHub rebuilds the site in a minute or two.
+title: "BIOL 209/309"
+description: "Course website for The Genome Project, Clark University, Spring 2027"
+url: "https://myco-bradshaw.github.io"
+baseurl: "/BIOL209"
+
+# Theme: Just the Docs (https://just-the-docs.com), a sidebar layout like BIOL123's
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+
+# Top-right links. Uncomment and paste your course's Canvas address to add a Canvas button.
+# aux_links:
+#   "Canvas": "https://PASTE-YOUR-CANVAS-COURSE-LINK"
+aux_links_new_tab: true
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
+footer_content: "BIOL 209/309 · Clark University · Spring 2027"
+
+# Adds an "Edit this page on GitHub" link at the bottom of every page
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/myco-bradshaw/BIOL209"
+gh_edit_branch: "main"
+gh_edit_view_mode: "edit"
+
+exclude:
+  - README.md
+  - HOW_TO_EDIT.md
+
+# Every page uses the theme's standard layout unless it says otherwise
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
