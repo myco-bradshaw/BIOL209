@@ -88,12 +88,17 @@ partitions:
     use: "A live shell on a compute node (`srun --pty bash`). Higher priority, so it starts quickly."
   - name: "*-preempt-cpu / *-preempt-gpu"
     time: same as the regular version
-    limits: "lowest priority; * = short, day-long, week-long or month-long"
-    use: "Uses idle nodes, but your job can be stopped and put back in the queue when a regular job needs the space. Only for jobs that can safely start over."
+    limits: "Separate allowance on top of your normal one; can be stopped at any time. * = short, day-long, week-long or month-long"
+    use: "Extra capacity when the cluster is quiet. See [Preempt queues](#preempt-queues-extra-capacity-that-can-be-taken-back)."
   - name: bio
     time: no limit
     limits: "**Restricted:** node25 only, members of the biousers group"
     use: "[Will students be in the biousers group?]"
+
+# Per-user caps on the normal (non-preempt) queues, from ITS (Nov 2026)
+user_caps:
+  cpus: 64
+  gpus: 4
 
 # Storage that every node can see
 storage:
