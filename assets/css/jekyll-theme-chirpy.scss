@@ -1,0 +1,38 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+// Highlight for placeholders like [Building/room]
+mark {
+  background-color: rgba(255, 196, 0, 0.22);
+  color: inherit;
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+// Deadlines on the Schedule page
+.due {
+  font-weight: 600;
+  color: #d9534f;
+}
+
+// Let long table cells wrap instead of scrolling sideways
+.table-wrapper > table thead th,
+.table-wrapper > table tbody tr td {
+  white-space: normal;
+}
+.table-wrapper > table tbody tr td:first-child {
+  white-space: nowrap;
+}

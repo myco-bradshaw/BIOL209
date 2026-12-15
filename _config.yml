@@ -1,44 +1,118 @@
-# Site settings. After editing this file, GitHub rebuilds the site in a minute or two.
+# Site settings. After editing this file, GitHub rebuilds the site in a few minutes.
+theme: jekyll-theme-chirpy
+
+lang: en
+timezone: America/New_York
+
 title: "BIOL 209/309"
-description: "Course website for The Genome Project, Clark University, Spring 2027"
+tagline: "The Genome Project · Clark University · Spring 2027"
+description: >-
+  Course website for BIOL 209/309, The Genome Project: sequencing, assembling,
+  and annotating Synechococcus genomes.
+
 url: "https://myco-bradshaw.github.io"
 baseurl: "/BIOL209"
 
-# Theme: Just the Docs (https://just-the-docs.com), a sidebar layout like BIOL123's
-remote_theme: just-the-docs/just-the-docs@v0.12.0
-plugins:
-  - jekyll-remote-theme
-  - jekyll-seo-tag
+github:
+  username: myco-bradshaw
 
-color_scheme: dark
-search_enabled: true
-heading_anchors: true
+social:
+  name: Dr. Alexander J. Bradshaw
+  email: Abradshaw@clarku.edu
+  links:
+    - https://github.com/myco-bradshaw
 
-# Top-right links. Uncomment and paste your course's Canvas address to add a Canvas button.
-# aux_links:
-#   "Canvas": "https://PASTE-YOUR-CANVAS-COURSE-LINK"
-aux_links_new_tab: true
+# dark or light. Leave empty to follow each visitor's system setting
+# and show a light/dark toggle button.
+theme_mode: dark
 
-back_to_top: true
-back_to_top_text: "Back to top"
+avatar: /assets/img/avatar.svg
+toc: true
 
-footer_content: "BIOL 209/309 · Clark University · Spring 2027"
+# Publish tutorials dated in the future (so you can post them ahead of time)
+future: true
 
-# Adds an "Edit this page on GitHub" link at the bottom of every page
-gh_edit_link: true
-gh_edit_link_text: "Edit this page on GitHub"
-gh_edit_repository: "https://github.com/myco-bradshaw/BIOL209"
-gh_edit_branch: "main"
-gh_edit_view_mode: "edit"
+actions:
+  edit_post:
+    enabled: true
+    url: "https://github.com/myco-bradshaw/BIOL209/edit/main"
+
+pwa:
+  enabled: false
+
+paginate: 10
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts: # Rouge Options › https://github.com/jneen/rouge#full-options
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: "" # An empty string here means all files in the project
+      type: posts
+    values:
+      layout: post
+      comments: false
+      toc: true # Display TOC column in posts.
+      permalink: /tutorials/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs # see `site.collections`
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
 
 exclude:
   - README.md
-  - HOW_TO_EDIT.md
-
-# Every page uses the theme's standard layout unless it says otherwise
-defaults:
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: default
+  - Gemfile
+  - Gemfile.lock
+  - tools
+  - vendor

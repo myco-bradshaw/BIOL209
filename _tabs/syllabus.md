@@ -1,19 +1,11 @@
 ---
 title: Syllabus
-nav_order: 2
+icon: fas fa-file-lines
+order: 1
+toc: true
 ---
 
-# Syllabus
-{: .no_toc }
-
 BIOL 209/309 · Spring 2027 · Department of Biology
-
-<details open markdown="block">
-  <summary>Contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
 
 |                    |                                                                                     |
 |--------------------|-------------------------------------------------------------------------------------|
@@ -176,7 +168,7 @@ Each course at Clark includes 180 hours of coursework, including class time, per
 
 ## Course Schedule
 
-The week-by-week schedule of lectures, labs, and due dates is on the [Schedule](schedule.html) page.
+The week-by-week schedule of lectures, labs, and due dates is on the [Schedule]({{ "/schedule/" | relative_url }}) page.
 
 ## Key Dates (Clark University Spring 2027 Academic Calendar)
 
