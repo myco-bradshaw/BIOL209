@@ -46,16 +46,17 @@
 {%- assign gx = 40 -%}
 {%- for g in c.node_groups limit: 3 -%}
 <g transform="translate({{ gx }},252)">
-<rect x="0" y="0" width="{{ g.width }}" height="140" rx="8" class="box c-part"/>
+<rect x="0" y="0" width="{{ g.width }}" height="140" rx="8" class="box {% if g.restricted %}c-restricted{% else %}c-part{% endif %}"/>
 <text x="14" y="25" class="t-title">{{ g.name | escape }} <tspan class="t-mono t-small">{{ g.nodes | escape }}</tspan></text>
 {%- assign n = g.icons | minus: 1 -%}
 {%- for i in (0..n) -%}
-<rect x="{{ i | times: 30 | plus: 14 }}" y="38" width="24" height="18" rx="3" class="node"/>
-<line x1="{{ i | times: 30 | plus: 18 }}" y1="47" x2="{{ i | times: 30 | plus: 32 }}" y2="47" class="node-led"/>
+<rect x="{{ i | times: 30 | plus: 14 }}" y="38" width="24" height="18" rx="3" class="node{% if g.restricted %} node-restricted{% endif %}"/>
+<line x1="{{ i | times: 30 | plus: 18 }}" y1="47" x2="{{ i | times: 30 | plus: 32 }}" y2="47" class="node-led{% if g.restricted %} node-restricted{% endif %}"/>
 {%- endfor -%}
+{%- if g.restricted -%}<rect x="{{ g.width | minus: 112 }}" y="37" width="98" height="20" rx="10" class="restricted-pill"/><text x="{{ g.width | minus: 63 }}" y="51" class="t-small restricted-text" text-anchor="middle">RESTRICTED</text>{%- endif -%}
 <text x="14" y="82" class="t-body">{{ g.count }} node{% if g.count > 1 %}s{% endif %} · {% include cluster-text.html v=g.cores %} cores each</text>
 <text x="14" y="104" class="t-body">Memory: {% include cluster-text.html v=g.memory %} each</text>
-<text x="14" y="126" class="t-small">{% include cluster-text.html v=g.extra %}</text>
+<text x="14" y="126" class="t-small{% if g.restricted %} restricted-text{% endif %}">{% include cluster-text.html v=g.extra %}</text>
 </g>
 {%- assign gx = gx | plus: g.width | plus: 20 -%}
 {%- endfor -%}

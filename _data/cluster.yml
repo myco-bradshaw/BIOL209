@@ -44,6 +44,7 @@ node_groups:
     cores: "128"
     memory: "1 TB"
     extra: "biousers group only"
+    restricted: true
     icons: 1
     width: 200
 
@@ -91,7 +92,7 @@ partitions:
     use: "Uses idle nodes, but your job can be stopped and put back in the queue when a regular job needs the space. Only for jobs that can safely start over."
   - name: bio
     time: no limit
-    limits: "node25 only; biousers group"
+    limits: "**Restricted:** node25 only, members of the biousers group"
     use: "[Will students be in the biousers group?]"
 
 # Storage that every node can see
