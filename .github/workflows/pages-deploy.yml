@@ -56,6 +56,38 @@ jobs:
             \-\-disable-external \
             \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
 
+      # Password-protects every page with StatiCrypt (https://github.com/robinmoisson/staticrypt).
+      # The password comes from the repository secret STATICRYPT_PASSWORD
+      # (Settings > Secrets and variables > Actions). To change the password,
+      # update the secret and re-run this workflow.
+      - name: Password-protect pages
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+        run: |
+          if [ -z "$STATICRYPT_PASSWORD" ]; then
+            echo "::error::The STATICRYPT_PASSWORD secret is not set, so the site was not published. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          SITE="_site${{ steps.pages.outputs.base_path }}"
+          # Remove files that would expose page text without the password
+          rm -f "$SITE/feed.xml"
+          echo "[]" > "$SITE/assets/js/data/search.json"
+          npx --yes staticrypt@3.5.4 "$SITE" -r -d _encrypted -c false \
+            -s 7452d1fee2582911e86022c260262988 \
+            --remember 120 --short \
+            --template-title "BIOL 209/309: The Genome Project" \
+            --template-instructions "Enter the course password from your instructor." \
+            --template-button "Enter" \
+            --template-placeholder "Course password" \
+            --template-remember "Remember me on this device" \
+            --template-color-primary "#1b6f5a" \
+            --template-color-secondary "#1b1b1e"
+          cp -r "_encrypted/$(basename "$SITE")/." "$SITE/"
+          # Fail if any page was left unencrypted
+          if grep -L "staticrypt" $(find "$SITE" -name "*.html") | grep .; then
+            echo "::error::Some pages were not encrypted."; exit 1
+          fi
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:

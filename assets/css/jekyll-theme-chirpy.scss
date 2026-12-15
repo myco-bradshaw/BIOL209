@@ -36,3 +36,9 @@ mark {
 .table-wrapper > table tbody tr td:first-child {
   white-space: nowrap;
 }
+
+// Search is turned off because the site is password-protected
+#search-trigger,
+#search-wrapper {
+  display: none !important;
+}

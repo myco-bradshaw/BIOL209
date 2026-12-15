@@ -21,3 +21,13 @@ Highlighted text like <mark>[Building/room]</mark> marks a placeholder still to 
 ## Quick edit
 Open any `.md` file on GitHub, click the pencil icon, make your change, and click
 **Commit changes**. Tutorial pages on the live site also have an "Edit" link at the bottom.
+
+## Password protection
+Every page is encrypted with [StatiCrypt](https://github.com/robinmoisson/staticrypt) during the build.
+Students enter the course password once per device ("Remember me" lasts 120 days).
+
+- **Set or change the password:** Settings → Secrets and variables → Actions → `STATICRYPT_PASSWORD`,
+  then re-run the "Build and Deploy" workflow from the Actions tab.
+- **Not protected:** files in `slides/` (PDFs) can be opened by anyone who has the exact link, and
+  because this repository is public, its Markdown source is readable on GitHub.
+- Site search is turned off, because the search index would otherwise expose page text.
