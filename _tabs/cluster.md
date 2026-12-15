@@ -25,20 +25,33 @@ All of our analyses run on the Clark University high-performance computing clust
 ## Logging in
 
 ```bash
-ssh your_username@{{ site.data.cluster.login_host }}
+ssh your_username@{{ site.data.cluster.login_address }}
 ```
 
-Off campus, do you need the Clark VPN first? {% include cluster-cell.html v=site.data.cluster.vpn_needed %}
+Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. Off campus, do you need the Clark VPN first? {% include cluster-cell.html v=site.data.cluster.vpn_needed %}
+
+## The machines
+
+| Group | Node names | Nodes | CPU cores each | Memory each | GPUs |
+|---|---|---|---|---|---|
+| CPU nodes | `node[1-24]` | 24 | 40 or more (1,152 in total) | 128 GB or more | none |
+| GPU nodes | `gpu[1-4]` | 1 | 64 | 512 GB | 3 × NVIDIA A30 |
+| | | 1 | 64 | 257 GB | 2 × NVIDIA A30 |
+| | | 2 | 40 | 128 GB | 2 × NVIDIA K80 |
+| Bio node | `node25` | 1 | 128 | 1 TB | none |
 
 ## Partitions
 
-A *partition* is a group of compute nodes with the same limits. Pick one with `--partition`.
+A *partition* is a set of nodes with its own time limit. Clark's partitions are named by **how long a job may run**, with `-cpu` (runs on `node[1-24]`) or `-gpu` (runs on `gpu[1-4]`) on the end. Pick one with `--partition`.
 
-| Partition | Nodes | CPU cores per node | Memory per node | Time limit | Use it for |
-|---|---|---|---|---|---|
+| Partition | Time limit | Limits | Use it for |
+|---|---|---|---|
 {% for p in site.data.cluster.partitions -%}
-| {% include cluster-cell.html v=p.name code=true %}{% if p.default %} (default){% endif %} | {% include cluster-cell.html v=p.nodes %} | {% include cluster-cell.html v=p.cores %} | {% include cluster-cell.html v=p.memory %} | {% include cluster-cell.html v=p.time_limit %} | {% include cluster-cell.html v=p.use %} |
+| {% assign names = p.name | split: ' / ' %}{% for n in names %}<code>{{ n }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %} | {{ p.time }} | {{ p.limits }} | {% include cluster-cell.html v=p.use %} |
 {% endfor %}
+
+> If you don't set `--partition`, your job goes to **short-cpu** and is killed after **1 hour**. For anything longer, ask for `day-long-cpu` or `week-long-cpu`.
+{: .prompt-warning }
 
 Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
 
@@ -47,10 +60,13 @@ Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-
 | Space | Path | Quota | Backed up? | What goes here |
 |---|---|---|---|---|
 {% for s in site.data.cluster.storage -%}
-| **{{ s.name }}** | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {% include cluster-cell.html v=s.backed_up %} | {{ s.use }} |
+| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {% include cluster-cell.html v=s.backed_up %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
 {% endfor %}
 
-Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder).
+> Disk space is shared and tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
+{: .prompt-warning }
+
+Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder), and how full a disk is with `df -h /home /scratch`.
 
 ## A job script template
 
@@ -59,7 +75,7 @@ Copy this into a file such as `fastqc.sh`, change the parts marked `CHANGE`, and
 ```bash
 #!/bin/bash
 #SBATCH --job-name=fastqc            # CHANGE: short name shown in squeue
-#SBATCH --partition=PARTITION        # CHANGE: see the Partitions table
+#SBATCH --partition=day-long-cpu     # CHANGE: see the Partitions table
 #SBATCH --nodes=1                    # almost always 1 in this course
 #SBATCH --ntasks=1                   # one copy of the program
 #SBATCH --cpus-per-task=4            # CHANGE: threads the program will use
@@ -96,7 +112,7 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 | Option | What it sets | Example |
 |---|---|---|
 | `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_SYN01` |
-| `--partition` | Which group of nodes to run on | `--partition=PARTITION` |
+| `--partition` | Which partition to run in (sets the time limit) | `--partition=week-long-cpu` |
 | `--nodes` | Number of computers. Keep at 1 unless a tool says it uses MPI. | `--nodes=1` |
 | `--ntasks` | Number of copies of the program (MPI). Keep at 1. | `--ntasks=1` |
 | `--cpus-per-task` | CPU cores (threads) for your program | `--cpus-per-task=8` |
@@ -108,7 +124,7 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 | `--mail-user` | Address for those emails | `--mail-user=you@clarku.edu` |
 | `--array` | Run the same script many times, once per index | `--array=1-6` |
 | `--dependency` | Wait for another job before starting | `--dependency=afterok:123456` |
-| `--gres` | Special hardware such as GPUs (only if the cluster has them) | `--gres=gpu:1` |
+| `--gres` | GPUs, with a `-gpu` partition | `--gres=gpu:1` or `--gres=gpu:A30:1` |
 
 **How much to ask for?** Start modestly, check what the job really used with `seff` or `sacct` (below), then adjust. Asking for far more than you need makes your job wait longer in the queue and blocks your classmates.
 
@@ -122,10 +138,11 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 | `scancel 123456` | Cancel one job |
 | `scancel -u $USER` | Cancel **all** your jobs (careful) |
 | `sinfo` | Partitions, their time limits, and which nodes are free (`idle`) or busy (`alloc`, `mix`) |
+| `sinfo -o "%P %D %c %m %l %G"` | Each partition's nodes, cores, memory (MB), time limit and GPUs |
 | `sacct -j 123456 --format=JobID,JobName,State,Elapsed,MaxRSS,ReqMem,AllocCPUS` | How a finished job went: run time and peak memory |
 | `seff 123456` | One-line summary of CPU and memory efficiency of a finished job (if installed) |
 | `scontrol show job 123456` | Every detail about a job, including why it's still waiting |
-| `srun --cpus-per-task=2 --mem=4G --time=01:00:00 --pty bash` | Get an *interactive* shell on a compute node to test commands. Type `exit` when done. |
+| `srun --partition=interactive-cpu --cpus-per-task=2 --mem=4G --time=01:00:00 --pty bash` | Get an *interactive* shell on a compute node to test commands (up to 16 CPUs and 64 GB). Type `exit` when done. |
 | `tail -f logs/fastqc_123456.out` | Watch a running job's log update live (Ctrl-C to stop watching) |
 
 ## Job states
@@ -139,9 +156,10 @@ What you'll see in the `ST` column of `squeue` or the `State` column of `sacct`:
 | `CG` | Completing | Finishing up |
 | `CD` | Completed | Finished with no error |
 | `F` | Failed | The script exited with an error. Read the `.err` log. |
-| `TO` | Timeout | Ran out of `--time`. Ask for more. |
+| `TO` | Timeout | Ran out of `--time` or the partition's limit. Ask for more, or use a longer partition. |
 | `OOM` | Out of memory | Used more than `--mem`. Ask for more. |
 | `CA` | Cancelled | You (or an admin) cancelled it |
+| `PR` / requeued | Preempted | A `-preempt-` job was bumped by a regular job and sent back to the queue |
 
 ## Handy variables inside a job
 
@@ -162,7 +180,7 @@ Instead of writing six scripts for six samples, list the samples in a file and l
 ```bash
 #!/bin/bash
 #SBATCH --job-name=fastp
-#SBATCH --partition=PARTITION
+#SBATCH --partition=day-long-cpu
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
 #SBATCH --time=02:00:00
@@ -187,7 +205,8 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Job stays `PD` for a long time | You asked for more than is free, or the cluster is busy | `scontrol show job ID` for the reason; ask for less memory, CPUs or time |
-| State `TO` | Not enough `--time` | Increase `--time` and resubmit |
+| State `TO` after exactly 1 hour | No `--partition`, so it ran in `short-cpu` | Add `--partition=day-long-cpu` (or longer) |
+| State `TO` | Not enough `--time` | Increase `--time` (and the partition) and resubmit |
 | State `OOM`, or `Killed` in the log | Not enough `--mem` | Check `sacct` MaxRSS, then ask for more |
 | `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line; run `mamba shell init` once on the login node |
 | No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
