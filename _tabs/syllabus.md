@@ -1,27 +1,19 @@
 ---
 title: Syllabus
-nav_order: 2
+icon: fas fa-file-lines
+order: 1
+toc: true
 ---
 
-# Syllabus
-{: .no_toc }
-
 BIOL 209/309 · Spring 2027 · Department of Biology
-
-<details open markdown="block">
-  <summary>Contents</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
 
 |                    |                                                                                     |
 |--------------------|-------------------------------------------------------------------------------------|
 | **Instructor**     | Dr. Alexander J. Bradshaw                                                           |
 | **Email**          | <Abradshaw@clarku.edu>                                                                |
-| **TA / PLA**       | <mark>\[Name and email, if applicable\]</mark>                         |
-| **Office hours**   | <mark>\[Day/time, location\]</mark> or by appointment                  |
-| **Class meetings** | Tuesday & Friday, 1:25–2:40 PM \| Room: <mark>\[Building/room\]</mark> |
+| **TA / PLA**       | <mark>[Name and email, if applicable]</mark>                         |
+| **Office hours**   | <mark>[Day/time, location]</mark> or by appointment                  |
+| **Class meetings** | Tuesday & Friday, 1:25–2:40 PM \| Room: <mark>[Building/room]</mark> |
 | **Lab sections**   | Sec. 901: Wednesday 10:25–11:40 AM \| Sec. 902: Thursday 9:00–10:15 AM              |
 | **Units**          | 1 unit (180 hours of engaged learning; see below)                                   |
 | **Prerequisites**  | BINF/MBB 101 or instructor permission                                               |
@@ -33,7 +25,7 @@ BIOL 209/309 · Spring 2027 · Department of Biology
 
 ## Course Overview
 
-This is an intermediate (200-level) course in the Department of Biology, offered with a graduate (309-level) section. It builds directly on *Introduction to Bioinformatics* (BINF/MBB 101) and is designed for students in biology and related majors who want hands-on research experience in genomics and computational biology. Students apply command-line and bioinformatics skills to a real sequencing project, with the goal of publishing the resulting genomes. <mark>\[Note any cross-listing or connection to interdepartmental programs, and how it fits alongside other Biology offerings.\]</mark>
+This is an intermediate (200-level) course in the Department of Biology, offered with a graduate (309-level) section. It builds directly on *Introduction to Bioinformatics* (BINF/MBB 101) and is designed for students in biology and related majors who want hands-on research experience in genomics and computational biology. Students apply command-line and bioinformatics skills to a real sequencing project, with the goal of publishing the resulting genomes. <mark>[Note any cross-listing or connection to interdepartmental programs, and how it fits alongside other Biology offerings.]</mark>
 
 ## Course Learning Outcomes
 
@@ -89,11 +81,11 @@ Beyond its content, this course is designed to build broadly useful skills that 
 
 ## Clark Core Attribute (if applicable)
 
-<mark>\[If requesting a Core designation: Scientific Perspective (SP) fits this course. Its outcome is “Students will perform a hands-on activity to apply a scientific process”; students do this throughout the semester by sequencing, assembling, and annotating real genomes and testing and refining their analyses. Delete this section if no attribute is requested.\]</mark>
+<mark>[If requesting a Core designation: Scientific Perspective (SP) fits this course. Its outcome is “Students will perform a hands-on activity to apply a scientific process”; students do this throughout the semester by sequencing, assembling, and annotating real genomes and testing and refining their analyses. Delete this section if no attribute is requested.]</mark>
 
 ## Undergraduate / Graduate Distinction
 
-Graduate students enrolled in BIOL 309 present journal club articles individually rather than in groups. <mark>\[Add further specific differences built into the assignments, e.g., graduate students lead their team’s methods section and the genome announcement draft, or complete an additional analysis.\]</mark>
+Graduate students enrolled in BIOL 309 present journal club articles individually rather than in groups. <mark>[Add further specific differences built into the assignments, e.g., graduate students lead their team’s methods section and the genome announcement draft, or complete an additional analysis.]</mark>
 
 ## Assignments & Evaluation
 
@@ -117,9 +109,9 @@ Graduate students enrolled in BIOL 309 present journal club articles individuall
 
 **Outcomes addressed:** 1.1, 2.1, 2.2, 2.3, 2.4
 
-Weekly lab exercises build the computational skills used in the research project: working in UNIX and submitting jobs to the cluster, evaluating FASTQ files and read quality, and improving Illumina read quality, followed by guided work on assembly, annotation, and comparative genomics. <mark>\[Add format and grading details, e.g., scripts and short write-ups graded for completeness and correctness.\]</mark>
+Weekly lab exercises build the computational skills used in the research project: working in UNIX and submitting jobs to the cluster, evaluating FASTQ files and read quality, and improving Illumina read quality, followed by guided work on assembly, annotation, and comparative genomics. <mark>[Add format and grading details, e.g., scripts and short write-ups graded for completeness and correctness.]</mark>
 
-**Submission:** <mark>\[e.g., Canvas by 11:59 p.m. the day before the next lab section.\]</mark>
+**Submission:** <mark>[e.g., Canvas by 11:59 p.m. the day before the next lab section.]</mark>
 
 **Integrity & collaboration:** Discussing approaches with classmates is encouraged, but each student submits their own work. Code adapted from documentation, tutorials, or forums must be cited in your scripts.
 
@@ -155,10 +147,10 @@ Weekly lab exercises build the computational skills used in the research project
 |--------------------------------------|----------------|----------------------------------------------------------------|
 | Project proposal                     | 10%            | Fri, Mar 5 (before spring break)                               |
 | Progress updates & methodology       | 5%             | Week 13 (Apr 20 / 23)                                          |
-| Final paper (short research article) | 15%            | Final exam period, May 6–12 <mark>\[date\]</mark> |
+| Final paper (short research article) | 15%            | Final exam period, May 6–12 <mark>[date]</mark> |
 | Final presentation                   | 20%            | Apr 27 / 30                                                    |
 
-**Integrity & collaboration:** Collaboration on code and analysis within your research team is expected. Each team member is expected to contribute to all stages of the project; <mark>\[describe how individual contributions are assessed, e.g., peer evaluations.\]</mark>
+**Integrity & collaboration:** Collaboration on code and analysis within your research team is expected. Each team member is expected to contribute to all stages of the project; <mark>[describe how individual contributions are assessed, e.g., peer evaluations.]</mark>
 
 ## Engaged Learning Hours
 
@@ -176,7 +168,7 @@ Each course at Clark includes 180 hours of coursework, including class time, per
 
 ## Course Schedule
 
-The week-by-week schedule of lectures, labs, and due dates is on the [Schedule](schedule.html) page.
+The week-by-week schedule of lectures, labs, and due dates is on the [Schedule]({{ "/schedule/" | relative_url }}) page.
 
 ## Key Dates (Clark University Spring 2027 Academic Calendar)
 
@@ -197,9 +189,9 @@ There is no required textbook. Readings are primary and secondary literature art
 
 ### Course Readings
 
-<mark>\[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…\]</mark>
+<mark>[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…]</mark>
 
-<mark>\[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…\]</mark>
+<mark>[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…]</mark>
 
 ## Required Activities and Costs
 

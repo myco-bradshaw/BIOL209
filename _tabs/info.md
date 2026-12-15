@@ -1,18 +1,10 @@
 ---
-title: Home
-layout: home
-nav_order: 1
+title: Course info
+icon: fas fa-circle-info
+order: 0
 ---
-
-# BIOL 209/309: The Genome Project
-{: .fs-9 }
 
 Sequence, assemble, and annotate real *Synechococcus* genomes on the Clark University cluster.
-{: .fs-6 .fw-300 }
-
-[Syllabus](syllabus.html){: .btn .btn-primary .mr-2 } [Schedule](schedule.html){: .btn .mr-2 } [Lab tutorials](tutorials/){: .btn }
-
----
 
 ## Welcome
 
