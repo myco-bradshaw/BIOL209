@@ -15,7 +15,7 @@ scheduler: SLURM
 # The login node's name (shown in your prompt as user@head)
 login_host: head
 # Full address students type after "ssh username@"
-login_address: "[head.address.clarku.edu]"
+login_address: hpc.clarku.edu
 # Students need the Clark VPN when off campus
 vpn_needed: "Yes"
 
