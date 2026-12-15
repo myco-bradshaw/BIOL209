@@ -1,0 +1,196 @@
+---
+title: The cluster
+icon: fas fa-server
+order: 5
+---
+
+All of our analyses run on the Clark University high-performance computing cluster, a group of linked computers that share storage and are managed by the **{{ site.data.cluster.scheduler }}** job scheduler (running {{ site.data.cluster.os }}). This page shows how the pieces fit together and collects the SLURM commands you'll use every week.
+
+{% include cluster-diagram.html %}
+
+> Values highlighted like <mark>[this]</mark> haven't been confirmed yet. Use the defaults your instructor gives you in lab until they're filled in.
+{: .prompt-info }
+
+## The big idea
+
+1. You **log in** to the *login node* from your laptop with `ssh`.
+2. On the login node you write a **job script**: a bash script that says what to run and what resources it needs.
+3. You hand the script to **SLURM** with `sbatch`. SLURM puts it in a queue.
+4. When enough CPUs and memory are free, SLURM **runs the job on a compute node**. You can log out and it keeps going.
+5. Output goes to files on **shared storage**, which you read back from the login node.
+
+> The login node is shared by everyone. Don't run assemblies, alignments or anything that takes more than a minute or two on it. Put it in a job script instead.
+{: .prompt-danger }
+
+## Logging in
+
+```bash
+ssh your_username@{{ site.data.cluster.login_host }}
+```
+
+Off campus, do you need the Clark VPN first? {% include cluster-cell.html v=site.data.cluster.vpn_needed %}
+
+## Partitions
+
+A *partition* is a group of compute nodes with the same limits. Pick one with `--partition`.
+
+| Partition | Nodes | CPU cores per node | Memory per node | Time limit | Use it for |
+|---|---|---|---|---|---|
+{% for p in site.data.cluster.partitions -%}
+| {% include cluster-cell.html v=p.name code=true %}{% if p.default %} (default){% endif %} | {% include cluster-cell.html v=p.nodes %} | {% include cluster-cell.html v=p.cores %} | {% include cluster-cell.html v=p.memory %} | {% include cluster-cell.html v=p.time_limit %} | {% include cluster-cell.html v=p.use %} |
+{% endfor %}
+
+Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
+
+## Storage
+
+| Space | Path | Quota | Backed up? | What goes here |
+|---|---|---|---|---|
+{% for s in site.data.cluster.storage -%}
+| **{{ s.name }}** | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {% include cluster-cell.html v=s.backed_up %} | {{ s.use }} |
+{% endfor %}
+
+Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder).
+
+## A job script template
+
+Copy this into a file such as `fastqc.sh`, change the parts marked `CHANGE`, and submit it with `sbatch fastqc.sh`.
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=fastqc            # CHANGE: short name shown in squeue
+#SBATCH --partition=PARTITION        # CHANGE: see the Partitions table
+#SBATCH --nodes=1                    # almost always 1 in this course
+#SBATCH --ntasks=1                   # one copy of the program
+#SBATCH --cpus-per-task=4            # CHANGE: threads the program will use
+#SBATCH --mem=8G                     # CHANGE: total memory for the job
+#SBATCH --time=01:00:00              # CHANGE: max run time (HH:MM:SS or D-HH:MM:SS)
+#SBATCH --output=logs/%x_%j.out      # %x = job name, %j = job ID
+#SBATCH --error=logs/%x_%j.err
+#SBATCH --mail-type=END,FAIL         # email when it finishes or fails
+#SBATCH --mail-user=you@clarku.edu   # CHANGE: your email
+
+# Stop at the first error instead of carrying on
+set -euo pipefail
+
+# Load mamba and turn on your environment
+source ~/.bashrc
+mamba activate qc                    # CHANGE: your environment name
+
+# Your commands. Use $SLURM_CPUS_PER_TASK so threads always match what you asked for.
+mkdir -p results/fastqc
+fastqc --threads "$SLURM_CPUS_PER_TASK" \
+       --outdir results/fastqc \
+       raw_data/*.fastq.gz
+
+echo "Done on $(hostname) at $(date)"
+```
+
+> Make the `logs` folder **before** you submit (`mkdir -p logs`). If it doesn't exist, SLURM can't write the log and the job fails without telling you why.
+{: .prompt-warning }
+
+## SBATCH options
+
+Each `#SBATCH` line at the top of a script sets one option. You can also give any of them on the command line, where they override the script: `sbatch --time=04:00:00 fastqc.sh`.
+
+| Option | What it sets | Example |
+|---|---|---|
+| `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_SYN01` |
+| `--partition` | Which group of nodes to run on | `--partition=PARTITION` |
+| `--nodes` | Number of computers. Keep at 1 unless a tool says it uses MPI. | `--nodes=1` |
+| `--ntasks` | Number of copies of the program (MPI). Keep at 1. | `--ntasks=1` |
+| `--cpus-per-task` | CPU cores (threads) for your program | `--cpus-per-task=8` |
+| `--mem` | Total memory for the job | `--mem=32G` |
+| `--mem-per-cpu` | Memory per core (use instead of `--mem`, not with it) | `--mem-per-cpu=4G` |
+| `--time` | Maximum run time. The job is killed when it runs out. | `--time=12:00:00`, `--time=2-00:00:00` |
+| `--output` / `--error` | Where printed output and errors go | `--output=logs/%x_%j.out` |
+| `--mail-type` | When to email you: `BEGIN`, `END`, `FAIL`, `ALL` | `--mail-type=END,FAIL` |
+| `--mail-user` | Address for those emails | `--mail-user=you@clarku.edu` |
+| `--array` | Run the same script many times, once per index | `--array=1-6` |
+| `--dependency` | Wait for another job before starting | `--dependency=afterok:123456` |
+| `--gres` | Special hardware such as GPUs (only if the cluster has them) | `--gres=gpu:1` |
+
+**How much to ask for?** Start modestly, check what the job really used with `seff` or `sacct` (below), then adjust. Asking for far more than you need makes your job wait longer in the queue and blocks your classmates.
+
+## Commands you will use every week
+
+| Command | What it does |
+|---|---|
+| `sbatch job.sh` | Submit a job script. Prints the job ID. |
+| `squeue -u $USER` | List your jobs that are waiting or running |
+| `squeue` | List everyone's jobs (see how busy the cluster is) |
+| `scancel 123456` | Cancel one job |
+| `scancel -u $USER` | Cancel **all** your jobs (careful) |
+| `sinfo` | Partitions, their time limits, and which nodes are free (`idle`) or busy (`alloc`, `mix`) |
+| `sacct -j 123456 --format=JobID,JobName,State,Elapsed,MaxRSS,ReqMem,AllocCPUS` | How a finished job went: run time and peak memory |
+| `seff 123456` | One-line summary of CPU and memory efficiency of a finished job (if installed) |
+| `scontrol show job 123456` | Every detail about a job, including why it's still waiting |
+| `srun --cpus-per-task=2 --mem=4G --time=01:00:00 --pty bash` | Get an *interactive* shell on a compute node to test commands. Type `exit` when done. |
+| `tail -f logs/fastqc_123456.out` | Watch a running job's log update live (Ctrl-C to stop watching) |
+
+## Job states
+
+What you'll see in the `ST` column of `squeue` or the `State` column of `sacct`:
+
+| Code | State | What it means |
+|---|---|---|
+| `PD` | Pending | Waiting in the queue. The `NODELIST(REASON)` column says why, such as `(Resources)` or `(Priority)`. |
+| `R` | Running | Running on the node listed |
+| `CG` | Completing | Finishing up |
+| `CD` | Completed | Finished with no error |
+| `F` | Failed | The script exited with an error. Read the `.err` log. |
+| `TO` | Timeout | Ran out of `--time`. Ask for more. |
+| `OOM` | Out of memory | Used more than `--mem`. Ask for more. |
+| `CA` | Cancelled | You (or an admin) cancelled it |
+
+## Handy variables inside a job
+
+SLURM sets these while your job runs, so your script can use them.
+
+| Variable | Value |
+|---|---|
+| `$SLURM_JOB_ID` | The job's ID number |
+| `$SLURM_JOB_NAME` | The `--job-name` you set |
+| `$SLURM_CPUS_PER_TASK` | The `--cpus-per-task` you asked for. Pass it to a tool's `--threads` option. |
+| `$SLURM_ARRAY_TASK_ID` | This copy's index in a job array |
+| `$SLURM_SUBMIT_DIR` | The folder you ran `sbatch` from (jobs start there) |
+
+## Running one script on many samples (job arrays)
+
+Instead of writing six scripts for six samples, list the samples in a file and let SLURM run one copy per line.
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=fastp
+#SBATCH --partition=PARTITION
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=02:00:00
+#SBATCH --array=1-6                  # one task per line of samples.txt
+#SBATCH --output=logs/%x_%A_%a.out   # %A = array job ID, %a = task index
+
+set -euo pipefail
+source ~/.bashrc
+mamba activate qc
+
+# Pick line number $SLURM_ARRAY_TASK_ID from samples.txt
+SAMPLE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
+
+fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
+      -o trimmed/${SAMPLE}_R1.fastq.gz -O trimmed/${SAMPLE}_R2.fastq.gz \
+      --thread "$SLURM_CPUS_PER_TASK" \
+      --html trimmed/${SAMPLE}_fastp.html
+```
+
+## When a job goes wrong
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Job stays `PD` for a long time | You asked for more than is free, or the cluster is busy | `scontrol show job ID` for the reason; ask for less memory, CPUs or time |
+| State `TO` | Not enough `--time` | Increase `--time` and resubmit |
+| State `OOM`, or `Killed` in the log | Not enough `--mem` | Check `sacct` MaxRSS, then ask for more |
+| `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line; run `mamba shell init` once on the login node |
+| No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
+| `command not found` for your tool | Wrong or no environment active | Check the `mamba activate` line and `mamba list` |
+
+More help: Clark ITS [cluster page](https://www.clarku.edu/information-technology-services/high-performance-computing-cluster/), the [ITS cluster documentation](https://sites.clarku.edu/its-files-secure/cluster-documentation/) (Clark login or VPN), and the official [SLURM `sbatch` manual](https://slurm.schedmd.com/sbatch.html) and [quick-start guide](https://slurm.schedmd.com/quickstart.html).

@@ -1,0 +1,57 @@
+# Facts about the Clark University cluster, used by the Cluster page (_tabs/cluster.md)
+# and its diagram (_includes/cluster-diagram.html).
+#
+# Edit the values here and both the diagram and the tables update.
+# Any value written in [square brackets] is a placeholder: it shows up highlighted
+# on the site until you replace it with the real value (drop the brackets).
+#
+# Confirmed from Clark's public ITS page (Dec 2026): SLURM scheduler, Rocky Linux 8.
+# Everything else needs checking against the ITS cluster documentation (Clark login/VPN only):
+# https://sites.clarku.edu/its-files-secure/cluster-documentation/
+
+os: Rocky Linux 8
+scheduler: SLURM
+
+# Address students type after "ssh username@"
+login_host: "[login.hostname.clarku.edu]"
+# Do students need the Clark VPN when off campus?
+vpn_needed: "[Yes/No]"
+
+# Compute partitions (SLURM's name for a group of nodes). The first one is drawn
+# as the default. The diagram has room for up to 3.
+partitions:
+  - name: "[partition1]"
+    default: true
+    nodes: "[N]"
+    cores: "[cores/node]"
+    memory: "[GB RAM/node]"
+    time_limit: "[max time]"
+    use: Most course jobs (QC, trimming, assembly)
+  - name: "[partition2]"
+    default: false
+    nodes: "[N]"
+    cores: "[cores/node]"
+    memory: "[GB RAM/node]"
+    time_limit: "[max time]"
+    use: "[e.g. large-memory or GPU jobs]"
+
+# Storage that every node can see
+storage:
+  - name: Home
+    path: "~  (/home/username)"
+    quota: "[quota]"
+    backed_up: "[Yes/No]"
+    short: scripts & environments
+    use: Scripts, notes, mamba environments. Small files only.
+  - name: Scratch
+    path: "[/scratch/username]"
+    quota: "[quota]"
+    backed_up: "[No]"
+    short: big temporary files
+    use: Big temporary files while a job runs. May be purged.
+  - name: Course data
+    path: "[/path/to/course]"
+    quota: "[quota]"
+    backed_up: "[Yes/No]"
+    short: raw reads & team folders
+    use: Raw reads (read-only) and team folders. See the Course data tab.

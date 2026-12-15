@@ -1,7 +1,7 @@
 ---
 title: Course data
 icon: fas fa-database
-order: 5
+order: 6
 ---
 
 Everything you need to know about the sequencing data for our *Synechococcus* genomes: where it lives, what's in it, and how to work with it on the cluster.
