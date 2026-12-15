@@ -16,8 +16,8 @@ scheduler: SLURM
 login_host: head
 # Full address students type after "ssh username@"
 login_address: "[head.address.clarku.edu]"
-# Do students need the Clark VPN when off campus?
-vpn_needed: "[Yes/No]"
+# Students need the Clark VPN when off campus
+vpn_needed: "Yes"
 
 # The physical machines (from sinfo). CPU nodes vary: 40+ cores and 128+ GB each (1152 cores in total).
 # icons = how many little node boxes to draw; width = box width in the diagram (three add up to 840).
@@ -105,19 +105,16 @@ storage:
   - name: Home
     path: "/home/username"
     short: "124 TB, shared by all users"
-    quota: "[none set?]"
-    backed_up: "[Yes/No]"
+    quota: "none"
     use: "Scripts, mamba environments and your results. It was 92% full in Dec 2026, so delete files you no longer need."
   - name: Scratch
     path: "/scratch"
     short: "500 GB total for everyone"
-    quota: "[none set?]"
-    backed_up: "[No]"
+    quota: "none"
     use: "Temporary files while a job runs. It's small and shared, so clean up as soon as your job ends."
     check: "[Also visible on compute nodes?]"
   - name: Course data
     path: "[/path/to/course]"
     short: "raw reads & team folders"
-    quota: "[quota]"
-    backed_up: "[Yes/No]"
+    quota: "none"
     use: Raw reads (read-only) and team folders. See the Course data tab.

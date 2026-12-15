@@ -28,7 +28,7 @@ All of our analyses run on the Clark University high-performance computing clust
 ssh your_username@{{ site.data.cluster.login_address }}
 ```
 
-Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. Off campus, do you need the Clark VPN first? {% include cluster-cell.html v=site.data.cluster.vpn_needed %}
+Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. **Off campus, connect to the Clark VPN first**, or `ssh` won't be able to reach the cluster.
 
 ## The machines
 
@@ -89,13 +89,13 @@ The catch: **a preempt job can be stopped at any time.** If a regular job needs 
 
 ## Storage
 
-| Space | Path | Quota | Backed up? | What goes here |
-|---|---|---|---|---|
+| Space | Path | Quota | What goes here |
+|---|---|---|---|
 {% for s in site.data.cluster.storage -%}
-| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {% include cluster-cell.html v=s.backed_up %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
+| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
 {% endfor %}
 
-> Disk space is shared and tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
+> There are no per-user quotas, so it's on all of us to share the space. Disk space is tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
 {: .prompt-warning }
 
 Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder), and how full a disk is with `df -h /home /scratch`.

@@ -17,8 +17,8 @@
 <!-- ssh arrow -->
 <line x1="192" y1="85" x2="266" y2="85" class="cd-line" marker-end="url(#cd-arrow)"/>
 <text x="229" y="77" class="t-mono" text-anchor="middle">ssh</text>
-<text x="105" y="150" class="t-small" text-anchor="middle">VPN needed off campus?</text>
-<text x="105" y="168" class="t-small" text-anchor="middle">{% include cluster-text.html v=c.vpn_needed %}</text>
+{%- if c.vpn_needed == "Yes" -%}<text x="105" y="150" class="t-small" text-anchor="middle">Off campus: connect to</text>
+<text x="105" y="168" class="t-small" text-anchor="middle">the Clark VPN first</text>{%- endif -%}
 <!-- Login node -->
 <rect x="270" y="20" width="300" height="135" rx="10" class="box c-login"/>
 <text x="290" y="48" class="t-title">Login node: <tspan class="t-mono">{% include cluster-text.html v=c.login_host %}</tspan></text>
@@ -87,8 +87,7 @@
 <text x="14" y="25" class="t-title">{{ s.name | escape }}</text>
 <text x="14" y="47" class="t-mono">{% include cluster-text.html v=s.path %}</text>
 <text x="14" y="70" class="t-body">{{ s.short | escape }}</text>
-<text x="14" y="91" class="t-body">Quota: {% include cluster-text.html v=s.quota %}</text>
-<text x="14" y="110" class="t-body">Backed up: {% include cluster-text.html v=s.backed_up %}</text>
+<text x="14" y="94" class="t-body">Quota: {% include cluster-text.html v=s.quota %}</text>
 </g>
 {%- endfor -%}
 </svg>
