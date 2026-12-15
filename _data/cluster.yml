@@ -19,54 +19,65 @@ login_address: hpc.clarku.edu
 # Students need the Clark VPN when off campus
 vpn_needed: "Yes"
 
-# The physical machines (from sinfo). CPU nodes vary: 40+ cores and 128+ GB each (1152 cores in total).
+# The physical machines, from `sinfo -N -o "%N %c %m %G"` (Dec 2026). Memory in GB = SLURM's MB / 1000.
 # icons = how many little node boxes to draw; width = box width in the diagram (three add up to 840).
-# max_per_job = the "most one job can get" table drawn in each box. Partitions set no memory
-# limit (except interactive: 64 GB), so memory is whatever one node has. CPU/GPU numbers are
+# hardware = [nodes, how many, cores each, memory each, GPUs each]
+# max_per_job = the "most one job can get" table. Partitions set no memory limit (except
+# interactive: 64 GB), so a job can get up to the biggest node's memory. CPU/GPU numbers are
 # capped by the per-user limit below (64 CPUs, 4 GPUs) except where a partition is stricter.
-# cols = x positions of the table's columns inside the box.
+# hw_cols / cols = x positions of each table's columns inside the box.
 node_groups:
   - name: CPU nodes
     nodes: "node[1-24]"
-    count: 24
-    cores: "40+"
-    memory: "128+ GB"
-    extra: "most course jobs run here"
     icons: 11
     width: 370
+    hw_cols: [14, 150, 215]
+    hw_headers: ["Nodes", "Cores each", "Memory each"]
+    hardware:
+      - ["node3–16 (14)", "40", "128 GB"]
+      - ["node1–2 (2)", "40", "257 GB"]
+      - ["node18–24 (7)", "64", "257 GB"]
+      - ["node17 (1)", "64", "512 GB"]
     cols: [14, 225, 280]
-    headers: ["Most one job can get", "CPUs", "Memory/node"]
+    headers: ["Most one job can get", "CPUs", "Memory"]
     max_per_job:
-      - ["short · day-long", "64", "128+ GB"]
-      - ["week-long (≤ 8 nodes)", "64", "128+ GB"]
-      - ["month-long (≤ 4 nodes)", "64", "128+ GB"]
-      - ["interactive (1 node)", "16", "64 GB"]
-      - ["*-preempt (extra)", "+64", "128+ GB"]
-    footnote: "64 CPUs = your per-user cap"
+      - ["short-cpu (1 h)", "64", "512 GB"]
+      - ["day-long-cpu (1 day)", "64", "512 GB"]
+      - ["week-long-cpu (≤ 8 nodes)", "64", "512 GB"]
+      - ["month-long-cpu (≤ 4 nodes)", "64", "512 GB"]
+      - ["interactive-cpu (1 node)", "16", "64 GB"]
+      - ["*-preempt-cpu (extra)", "+64", "512 GB"]
+    footnote: "CPUs: your 64-CPU cap · memory: node17's 512 GB"
   - name: GPU nodes
     nodes: "gpu[1-4]"
-    count: 4
-    cores: "40–64"
-    memory: "128–512 GB"
-    extra: "GPUs: 5× A30, 4× K80"
     icons: 4
     width: 290
+    hw_cols: [14, 92, 148, 216]
+    hw_headers: ["Nodes", "Cores", "Memory", "GPUs"]
+    hardware:
+      - ["gpu1–2 (2)", "40", "128 GB", "2× K80"]
+      - ["gpu3 (1)", "64", "512 GB", "3× A30"]
+      - ["gpu4 (1)", "64", "257 GB", "2× A30"]
     cols: [14, 150, 196, 232]
     headers: ["Most one job can get", "CPUs", "GPUs", "Memory"]
     max_per_job:
-      - ["short … month-long", "64", "4", "≤ 512 GB"]
-      - ["interactive (1 node)", "16", "3", "64 GB"]
-      - ["*-preempt (extra)", "+64", "+4", "≤ 512 GB"]
-    footnote: "64 CPUs / 4 GPUs = your per-user cap"
+      - ["short-gpu", "64", "4", "512 GB"]
+      - ["day-long-gpu", "64", "4", "512 GB"]
+      - ["week-long-gpu", "64", "4", "512 GB"]
+      - ["month-long-gpu", "64", "4", "512 GB"]
+      - ["interactive-gpu", "16", "3", "64 GB"]
+      - ["*-preempt-gpu", "+64", "+4", "512 GB"]
+    footnote: "your caps: 64 CPUs, 4 GPUs · memory: gpu3's 512 GB"
   - name: Bio node
     nodes: node25
-    count: 1
-    cores: "128"
-    memory: "1 TB"
-    extra: "biousers group only"
     restricted: true
+    extra: "biousers group only"
     icons: 1
     width: 180
+    hw_cols: [14, 90, 130]
+    hw_headers: ["Node", "Cores", "Memory"]
+    hardware:
+      - ["node25", "128", "1 TB"]
     cols: [14, 90, 130]
     headers: ["Partition", "CPUs", "Memory"]
     max_per_job:

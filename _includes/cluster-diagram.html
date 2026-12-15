@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign c = site.data.cluster -%}
 <figure class="cluster-diagram">
-<svg viewBox="0 0 960 911" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 960 969" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="cd-title">How the Clark University cluster is laid out</title>
 <desc id="cd-desc">You connect from your laptop over SSH to the login node. From there you submit jobs with sbatch to the SLURM scheduler, which runs them on compute nodes. The login node and all compute nodes share the same storage.</desc>
 <defs>
@@ -40,11 +40,12 @@
 <line x1="790" y1="157" x2="790" y2="206" class="cd-line" marker-end="url(#cd-arrow)"/>
 <text x="800" y="187" class="t-small">starts job on</text>
 <!-- Compute -->
-<rect x="20" y="210" width="920" height="466" rx="12" class="box c-compute"/>
+<rect x="20" y="210" width="920" height="524" rx="12" class="box c-compute"/>
 <text x="40" y="238" class="t-title">Compute nodes: where your jobs actually run</text>
 <text x="920" y="238" class="t-small" text-anchor="end">{{ c.os }}</text>
 {%- assign gx = 40 -%}
-{%- assign box_h = 288 -%}
+{%- assign box_h = 346 -%}
+{%- assign tbl_y = 192 -%}
 {%- for g in c.node_groups limit: 3 -%}
 <g transform="translate({{ gx }},252)">
 <rect x="0" y="0" width="{{ g.width }}" height="{{ box_h }}" rx="8" class="box {% if g.restricted %}c-restricted{% else %}c-part{% endif %}"/>
@@ -55,22 +56,24 @@
 <line x1="{{ i | times: 30 | plus: 18 }}" y1="47" x2="{{ i | times: 30 | plus: 32 }}" y2="47" class="node-led{% if g.restricted %} node-restricted{% endif %}"/>
 {%- endfor -%}
 {%- if g.restricted -%}<rect x="{{ g.width | minus: 112 }}" y="37" width="98" height="20" rx="10" class="restricted-pill"/><text x="{{ g.width | minus: 63 }}" y="51" class="t-small restricted-text" text-anchor="middle">RESTRICTED</text>{%- endif -%}
-<text x="14" y="82" class="t-body">{{ g.count }} node{% if g.count > 1 %}s{% endif %} · {% include cluster-text.html v=g.cores %} cores each</text>
-<text x="14" y="104" class="t-body">Memory: {% include cluster-text.html v=g.memory %} each</text>
-<text x="14" y="126" class="t-small{% if g.restricted %} restricted-text{% endif %}">{% include cluster-text.html v=g.extra %}</text>
-{%- if g.max_per_job -%}
-{%- for h in g.headers -%}<text x="{{ g.cols[forloop.index0] }}" y="156" class="t-small t-head">{{ h | escape }}</text>{%- endfor -%}
-<line x1="14" y1="163" x2="{{ g.width | minus: 14 }}" y2="163" class="cd-rule"/>
+{%- for h in g.hw_headers -%}<text x="{{ g.hw_cols[forloop.index0] }}" y="82" class="t-small t-head">{{ h | escape }}</text>{%- endfor -%}
+<line x1="14" y1="89" x2="{{ g.width | minus: 14 }}" y2="89" class="cd-rule"/>
+{%- for r in g.hardware -%}
+{%- assign ry = forloop.index0 | times: 18 | plus: 106 -%}
+{%- for v in r -%}<text x="{{ g.hw_cols[forloop.index0] }}" y="{{ ry }}" class="t-table">{{ v | escape }}</text>{%- endfor -%}
+{%- endfor -%}
+{%- if g.extra -%}<text x="14" y="140" class="t-small{% if g.restricted %} restricted-text{% endif %}">{{ g.extra | escape }}</text>{%- endif -%}
+{%- for h in g.headers -%}<text x="{{ g.cols[forloop.index0] }}" y="{{ tbl_y }}" class="t-small t-head">{{ h | escape }}</text>{%- endfor -%}
+<line x1="14" y1="{{ tbl_y | plus: 7 }}" x2="{{ g.width | minus: 14 }}" y2="{{ tbl_y | plus: 7 }}" class="cd-rule"/>
 {%- for r in g.max_per_job -%}
-{%- assign ry = forloop.index0 | times: 18 | plus: 182 -%}
+{%- assign ry = forloop.index0 | times: 18 | plus: tbl_y | plus: 25 -%}
 {%- for v in r -%}<text x="{{ g.cols[forloop.index0] }}" y="{{ ry }}" class="t-table">{{ v | escape }}</text>{%- endfor -%}
 {%- endfor -%}
 <text x="14" y="{{ box_h | minus: 12 }}" class="t-small t-note">{{ g.footnote | escape }}</text>
-{%- endif -%}
 </g>
 {%- assign gx = gx | plus: g.width | plus: 20 -%}
 {%- endfor -%}
-<g transform="translate(0,148)">
+<g transform="translate(0,206)">
 <!-- Partitions by time -->
 <text x="40" y="422" class="t-body"><tspan font-weight="700">Partitions:</tspan> pick by how long the job runs, then add <tspan class="t-mono">-cpu</tspan> or <tspan class="t-mono">-gpu</tspan> (e.g. <tspan class="t-mono">day-long-cpu</tspan>)</text>
 <text x="920" y="422" class="t-small" text-anchor="end">Your limit: {{ c.user_caps.cpus }} CPUs · {{ c.user_caps.gpus }} GPUs</text>

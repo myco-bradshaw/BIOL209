@@ -29,13 +29,20 @@ Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: y
 
 ## The machines
 
-| Group | Node names | Nodes | CPU cores each | Memory each | GPUs |
+Exact numbers from `sinfo -N -o "%N %c %m %G"`.
+
+| Group | Nodes | How many | CPU cores each | Memory each | GPUs each |
 |---|---|---|---|---|---|
-| CPU nodes | `node[1-24]` | 24 | 40 or more (1,152 in total) | 128 GB or more | none |
-| GPU nodes | `gpu[1-4]` | 1 | 64 | 512 GB | 3 × NVIDIA A30 |
-| | | 1 | 64 | 257 GB | 2 × NVIDIA A30 |
-| | | 2 | 40 | 128 GB | 2 × NVIDIA K80 |
+| CPU nodes | `node3`–`node16` | 14 | 40 | 128 GB | none |
+| | `node1`–`node2` | 2 | 40 | 257 GB | none |
+| | `node18`–`node24` | 7 | 64 | 257 GB | none |
+| | `node17` | 1 | 64 | 512 GB | none |
+| GPU nodes | `gpu1`–`gpu2` | 2 | 40 | 128 GB | 2 × NVIDIA K80 |
+| | `gpu3` | 1 | 64 | 512 GB | 3 × NVIDIA A30 |
+| | `gpu4` | 1 | 64 | 257 GB | 2 × NVIDIA A30 |
 | **Bio node (restricted)** | `node25` | 1 | 128 | 1 TB | none |
+
+In total the CPU nodes have 1,152 cores and the GPU nodes 208 cores and 9 GPUs.
 
 ## Partitions
 
@@ -52,6 +59,26 @@ A *partition* is a set of nodes with its own time limit. Clark's partitions are 
 
 > If you don't set `--partition`, your job goes to **short-cpu** and is killed after **1 hour**. For anything longer, ask for `day-long-cpu` or `week-long-cpu`.
 {: .prompt-warning }
+
+### The most one job can get
+
+| Partition | Time limit | Max nodes | Max CPUs | Max GPUs | Max memory (one node) |
+|---|---|---|---|---|---|
+| `short-cpu` (default) | 1 hour | no limit | 64 | — | 512 GB |
+| `day-long-cpu` | 1 day | no limit | 64 | — | 512 GB |
+| `week-long-cpu` | 7 days | 8 | 64 | — | 512 GB |
+| `month-long-cpu` | 30 days | 4 | 64 | — | 512 GB |
+| `interactive-cpu` | 8 hours (2 days max) | 1 | 16 | — | 64 GB |
+| `short-gpu` | 1 hour | no limit | 64 | 4 | 512 GB |
+| `day-long-gpu` | 1 day | no limit | 64 | 4 | 512 GB |
+| `week-long-gpu` | 7 days | no limit | 64 | 4 | 512 GB |
+| `month-long-gpu` | 30 days | no limit | 64 | 4 | 512 GB |
+| `interactive-gpu` | 8 hours (2 days max) | 1 | 16 | 3 | 64 GB |
+| `*-preempt-cpu` | same as regular | same as regular | 64 more | — | 512 GB |
+| `*-preempt-gpu` | same as regular | no limit | 64 more | 4 more | 512 GB |
+| `bio` (restricted) | no limit | 1 | 128 | — | 1 TB |
+
+Where these come from: the partitions don't cap CPUs or memory themselves (except `interactive-*`: 16 CPUs and 64 GB). The 64 CPUs and 4 GPUs are your per-user limit, and memory is capped by the biggest node: 512 GB on `node17` or `gpu3`. Most CPU nodes have 128 GB, so a job asking for more than that can only run on the few bigger nodes and may wait longer.
 
 Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
 
