@@ -25,7 +25,7 @@ More: [all Posit cheatsheets](https://posit.co/resources/cheatsheets/) · [text 
 
 ## Conda and mamba
 
-Conda installs bioinformatics software into separate *environments*. Mamba is a faster drop-in replacement: wherever you see `conda` below, you can type `mamba` instead.
+Conda installs bioinformatics software into separate *environments*. In this course we use **mamba**, a faster drop-in replacement for conda that takes the same commands. If you see `conda` in a tutorial online, you can type `mamba` instead.
 
 - [Official conda cheat sheet](https://docs.conda.io/projects/conda/en/stable/user-guide/cheatsheet.html)
 - [Mamba user guide](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) and [micromamba user guide](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html)
@@ -36,15 +36,18 @@ Conda installs bioinformatics software into separate *environments*. Mamba is a 
 | Task | Command |
 |---|---|
 | Create an environment with tools in it | `mamba create -n assembly -c conda-forge -c bioconda fastqc spades` |
-| Turn an environment on | `conda activate assembly` |
-| Turn it off | `conda deactivate` |
-| List your environments | `conda env list` |
+| Turn an environment on | `mamba activate assembly` |
+| Turn it off | `mamba deactivate` |
+| List your environments | `mamba env list` |
 | Add a tool to the active environment | `mamba install -c conda-forge -c bioconda quast` |
-| See what's installed | `conda list` |
+| See what's installed | `mamba list` |
 | Search for a tool | `mamba search -c bioconda prokka` |
-| Save an environment to a file | `conda env export > environment.yml` |
+| Save an environment to a file | `mamba env export > environment.yml` |
 | Rebuild an environment from a file | `mamba env create -f environment.yml` |
-| Delete an environment | `conda env remove -n assembly` |
+| Delete an environment | `mamba env remove -n assembly` |
+
+> If `mamba activate` gives an error the first time, run `mamba shell init` (`mamba init` on older versions), then log out and back in.
+{: .prompt-warning }
 
 > Make one environment per project or pipeline step rather than installing everything into `base`. It avoids version conflicts and makes your work reproducible.
 {: .prompt-tip }
