@@ -1,0 +1,7 @@
+// Softer highlight for placeholders like [Building/room] on the dark theme
+mark {
+  background-color: rgba(255, 196, 0, 0.18);
+  color: #ffd75e;
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
