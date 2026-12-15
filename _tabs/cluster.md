@@ -38,7 +38,7 @@ Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: y
 | GPU nodes | `gpu[1-4]` | 1 | 64 | 512 GB | 3 × NVIDIA A30 |
 | | | 1 | 64 | 257 GB | 2 × NVIDIA A30 |
 | | | 2 | 40 | 128 GB | 2 × NVIDIA K80 |
-| Bio node | `node25` | 1 | 128 | 1 TB | none |
+| **Bio node (restricted)** | `node25` | 1 | 128 | 1 TB | none |
 
 ## Partitions
 
@@ -49,6 +49,9 @@ A *partition* is a set of nodes with its own time limit. Clark's partitions are 
 {% for p in site.data.cluster.partitions -%}
 | {% assign names = p.name | split: ' / ' %}{% for n in names %}<code>{{ n }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %} | {{ p.time }} | {{ p.limits }} | {% include cluster-cell.html v=p.use %} |
 {% endfor %}
+
+> The **bio** node (`node25`, partition `bio`) is **restricted** to members of the `biousers` group. Don't submit jobs to it unless your instructor tells you to.
+{: .prompt-danger }
 
 > If you don't set `--partition`, your job goes to **short-cpu** and is killed after **1 hour**. For anything longer, ask for `day-long-cpu` or `week-long-cpu`.
 {: .prompt-warning }
