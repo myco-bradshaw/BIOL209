@@ -22,9 +22,9 @@ social:
   links:
     - https://github.com/myco-bradshaw
 
-# Leave empty to follow each visitor's system setting (with a toggle button),
-# or set to light or dark to force one.
-theme_mode:
+# dark or light. Leave empty to follow each visitor's system setting
+# and show a light/dark toggle button.
+theme_mode: dark
 
 avatar: /assets/img/avatar.svg
 toc: true
