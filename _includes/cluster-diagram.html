@@ -1,0 +1,87 @@
+{%- comment -%}
+  Schematic of the Clark cluster. The labels come from _data/cluster.yml,
+  so edit that file rather than this one.
+{%- endcomment -%}
+{%- assign c = site.data.cluster -%}
+{%- assign parts = c.partitions | slice: 0, 3 -%}
+{%- assign np = parts | size -%}
+{%- assign gaps = np | minus: 1 | times: 20 -%}
+{%- assign pw = 880 | minus: gaps | divided_by: np -%}
+{%- assign step = pw | plus: 20 -%}
+<figure class="cluster-diagram">
+<svg viewBox="0 0 960 650" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="cd-title">How the Clark University cluster is laid out</title>
+<desc id="cd-desc">You connect from your laptop over SSH to the login node. From there you submit jobs with sbatch to the SLURM scheduler, which runs them on compute nodes. The login node and all compute nodes share the same storage.</desc>
+<defs>
+<marker id="cd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cd-arrowhead"/></marker>
+</defs>
+<!-- Laptop -->
+<rect x="20" y="45" width="170" height="80" rx="10" class="box c-laptop"/>
+<text x="105" y="78" class="t-title" text-anchor="middle">Your laptop</text>
+<text x="105" y="100" class="t-small" text-anchor="middle">Terminal / SSH client</text>
+<!-- ssh arrow -->
+<line x1="192" y1="85" x2="266" y2="85" class="cd-line" marker-end="url(#cd-arrow)"/>
+<text x="229" y="77" class="t-mono" text-anchor="middle">ssh</text>
+<text x="105" y="150" class="t-small" text-anchor="middle">VPN needed off campus?</text>
+<text x="105" y="168" class="t-small" text-anchor="middle">{% include cluster-text.html v=c.vpn_needed %}</text>
+<!-- Login node -->
+<rect x="270" y="20" width="300" height="135" rx="10" class="box c-login"/>
+<text x="290" y="48" class="t-title">Login node</text>
+<text x="290" y="70" class="t-mono">{% include cluster-text.html v=c.login_host %}</text>
+<text x="290" y="96" class="t-body"><tspan class="ok">✓</tspan> edit files, install with mamba</text>
+<text x="290" y="117" class="t-body"><tspan class="ok">✓</tspan> submit and check on jobs</text>
+<text x="290" y="138" class="t-body"><tspan class="no">✗</tspan> no heavy computing here</text>
+<!-- sbatch arrow -->
+<line x1="572" y1="85" x2="636" y2="85" class="cd-line" marker-end="url(#cd-arrow)"/>
+<text x="604" y="77" class="t-mono" text-anchor="middle">sbatch</text>
+<!-- Scheduler -->
+<rect x="640" y="20" width="300" height="135" rx="10" class="box c-sched"/>
+<text x="660" y="48" class="t-title">{{ c.scheduler }} scheduler</text>
+<text x="660" y="72" class="t-body">Your job waits in the queue</text>
+<text x="660" y="93" class="t-body">(<tspan class="t-mono">PD</tspan>) until the CPUs, memory and</text>
+<text x="660" y="114" class="t-body">time you asked for are free,</text>
+<text x="660" y="135" class="t-body">then it runs (<tspan class="t-mono">R</tspan>).</text>
+<!-- runs-on arrow -->
+<line x1="790" y1="157" x2="790" y2="206" class="cd-line" marker-end="url(#cd-arrow)"/>
+<text x="800" y="187" class="t-small">starts job on</text>
+<!-- Compute -->
+<rect x="20" y="210" width="920" height="205" rx="12" class="box c-compute"/>
+<text x="40" y="238" class="t-title">Compute nodes: where your jobs actually run</text>
+<text x="920" y="238" class="t-small" text-anchor="end">grouped into partitions · {{ c.os }}</text>
+{%- for p in parts -%}
+{%- assign x = forloop.index0 | times: step | plus: 40 -%}
+<g transform="translate({{ x }},252)">
+<rect x="0" y="0" width="{{ pw }}" height="148" rx="8" class="box c-part"/>
+<text x="14" y="25" class="t-title"><tspan class="t-mono">{% include cluster-text.html v=p.name %}</tspan>{% if p.default %}<tspan class="t-small"> (default)</tspan>{% endif %}</text>
+{%- for i in (0..5) -%}
+<rect x="{{ i | times: 30 | plus: 14 }}" y="38" width="24" height="18" rx="3" class="node"/>
+<line x1="{{ i | times: 30 | plus: 18 }}" y1="47" x2="{{ i | times: 30 | plus: 32 }}" y2="47" class="node-led"/>
+{%- endfor -%}
+<text x="200" y="52" class="t-small">…</text>
+<text x="14" y="78" class="t-body">Nodes: {% include cluster-text.html v=p.nodes %}</text>
+<text x="14" y="97" class="t-body">CPU cores: {% include cluster-text.html v=p.cores %}</text>
+<text x="14" y="116" class="t-body">Memory: {% include cluster-text.html v=p.memory %}</text>
+<text x="14" y="135" class="t-body">Time limit: {% include cluster-text.html v=p.time_limit %}</text>
+</g>
+{%- endfor -%}
+<!-- shared storage link -->
+<line x1="480" y1="417" x2="480" y2="456" class="cd-line" marker-start="url(#cd-arrow)" marker-end="url(#cd-arrow)"/>
+<text x="492" y="442" class="t-small">read &amp; write files</text>
+<!-- Storage -->
+<rect x="20" y="460" width="920" height="175" rx="12" class="box c-storage"/>
+<text x="40" y="488" class="t-title">Shared storage</text>
+<text x="920" y="488" class="t-small" text-anchor="end">the login node and every compute node see the same files</text>
+{%- for s in c.storage limit: 3 -%}
+{%- assign x = forloop.index0 | times: 300 | plus: 40 -%}
+<g transform="translate({{ x }},502)">
+<rect x="0" y="0" width="280" height="118" rx="8" class="box c-part"/>
+<text x="14" y="25" class="t-title">{{ s.name | escape }}</text>
+<text x="14" y="47" class="t-mono">{% include cluster-text.html v=s.path %}</text>
+<text x="14" y="70" class="t-body">{{ s.short | escape }}</text>
+<text x="14" y="91" class="t-body">Quota: {% include cluster-text.html v=s.quota %}</text>
+<text x="14" y="110" class="t-body">Backed up: {% include cluster-text.html v=s.backed_up %}</text>
+</g>
+{%- endfor -%}
+</svg>
+<figcaption>How a job moves through the cluster. Highlighted values in [brackets] are still being confirmed.</figcaption>
+</figure>

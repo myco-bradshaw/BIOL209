@@ -44,3 +44,43 @@ mark {
 #search-wrapper {
   display: none !important;
 }
+
+// Cluster diagram on the Cluster page (_includes/cluster-diagram.html)
+.cluster-diagram {
+  margin: 1.5rem 0;
+
+  svg {
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .box { stroke-width: 1.5; }
+  .c-laptop  { fill: rgba(140, 140, 150, 0.12); stroke: #8c8c96; }
+  .c-login   { fill: rgba(76, 139, 245, 0.14); stroke: #4c8bf5; }
+  .c-sched   { fill: rgba(169, 112, 255, 0.14); stroke: #a970ff; }
+  .c-compute { fill: rgba(63, 185, 80, 0.10); stroke: #3fb950; }
+  .c-storage { fill: rgba(240, 136, 62, 0.10); stroke: #f0883e; }
+  .c-part    { fill: rgba(127, 127, 127, 0.10); stroke: rgba(127, 127, 127, 0.45); }
+
+  .node { fill: rgba(63, 185, 80, 0.25); stroke: #3fb950; stroke-width: 1; }
+  .node-led { stroke: #3fb950; stroke-width: 2; stroke-linecap: round; }
+
+  text { fill: var(--text-color, #34343c); font-size: 14px; }
+  .t-title { font-size: 16px; font-weight: 700; }
+  .t-small { font-size: 12px; opacity: 0.8; }
+  .t-mono  { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  .ph   { fill: #e3a008; font-style: italic; }
+  .ok   { fill: #3fb950; font-weight: 700; }
+  .no   { fill: #f85149; font-weight: 700; }
+
+  .cd-line { stroke: var(--text-color, #34343c); stroke-width: 1.5; opacity: 0.8; }
+  .cd-arrowhead { fill: var(--text-color, #34343c); }
+}

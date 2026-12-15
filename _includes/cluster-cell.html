@@ -1,0 +1,4 @@
+{%- comment -%} Table cell value from _data/cluster.yml; [placeholders] get highlighted. Pass code=true to show it as code. {%- endcomment -%}
+{%- assign v = include.v | append: "" | escape -%}
+{%- if v contains "[" -%}{%- assign v = v | prepend: "<mark>" | append: "</mark>" -%}{%- endif -%}
+{%- if include.code -%}<code>{{ v }}</code>{%- else -%}{{ v }}{%- endif -%}

@@ -1,0 +1,6 @@
+{%- comment -%}
+  Prints a value from _data/cluster.yml inside the cluster diagram.
+  Values in [square brackets] are placeholders and get highlighted.
+{%- endcomment -%}
+{%- assign v = include.v | append: "" -%}
+{%- if v contains "[" -%}<tspan class="ph">{{ v | escape }}</tspan>{%- else -%}{{ v | escape }}{%- endif -%}
