@@ -3,13 +3,8 @@
   so edit that file rather than this one.
 {%- endcomment -%}
 {%- assign c = site.data.cluster -%}
-{%- assign parts = c.partitions | slice: 0, 3 -%}
-{%- assign np = parts | size -%}
-{%- assign gaps = np | minus: 1 | times: 20 -%}
-{%- assign pw = 880 | minus: gaps | divided_by: np -%}
-{%- assign step = pw | plus: 20 -%}
 <figure class="cluster-diagram">
-<svg viewBox="0 0 960 650" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 960 745" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="cd-title">How the Clark University cluster is laid out</title>
 <desc id="cd-desc">You connect from your laptop over SSH to the login node. From there you submit jobs with sbatch to the SLURM scheduler, which runs them on compute nodes. The login node and all compute nodes share the same storage.</desc>
 <defs>
@@ -26,8 +21,8 @@
 <text x="105" y="168" class="t-small" text-anchor="middle">{% include cluster-text.html v=c.vpn_needed %}</text>
 <!-- Login node -->
 <rect x="270" y="20" width="300" height="135" rx="10" class="box c-login"/>
-<text x="290" y="48" class="t-title">Login node</text>
-<text x="290" y="70" class="t-mono">{% include cluster-text.html v=c.login_host %}</text>
+<text x="290" y="48" class="t-title">Login node: <tspan class="t-mono">{% include cluster-text.html v=c.login_host %}</tspan></text>
+<text x="290" y="70" class="t-mono">{% include cluster-text.html v=c.login_address %}</text>
 <text x="290" y="96" class="t-body"><tspan class="ok">✓</tspan> edit files, install with mamba</text>
 <text x="290" y="117" class="t-body"><tspan class="ok">✓</tspan> submit and check on jobs</text>
 <text x="290" y="138" class="t-body"><tspan class="no">✗</tspan> no heavy computing here</text>
@@ -45,35 +40,46 @@
 <line x1="790" y1="157" x2="790" y2="206" class="cd-line" marker-end="url(#cd-arrow)"/>
 <text x="800" y="187" class="t-small">starts job on</text>
 <!-- Compute -->
-<rect x="20" y="210" width="920" height="205" rx="12" class="box c-compute"/>
+<rect x="20" y="210" width="920" height="300" rx="12" class="box c-compute"/>
 <text x="40" y="238" class="t-title">Compute nodes: where your jobs actually run</text>
-<text x="920" y="238" class="t-small" text-anchor="end">grouped into partitions · {{ c.os }}</text>
-{%- for p in parts -%}
-{%- assign x = forloop.index0 | times: step | plus: 40 -%}
-<g transform="translate({{ x }},252)">
-<rect x="0" y="0" width="{{ pw }}" height="148" rx="8" class="box c-part"/>
-<text x="14" y="25" class="t-title"><tspan class="t-mono">{% include cluster-text.html v=p.name %}</tspan>{% if p.default %}<tspan class="t-small"> (default)</tspan>{% endif %}</text>
-{%- for i in (0..5) -%}
+<text x="920" y="238" class="t-small" text-anchor="end">{{ c.os }}</text>
+{%- assign gx = 40 -%}
+{%- for g in c.node_groups limit: 3 -%}
+<g transform="translate({{ gx }},252)">
+<rect x="0" y="0" width="{{ g.width }}" height="140" rx="8" class="box c-part"/>
+<text x="14" y="25" class="t-title">{{ g.name | escape }} <tspan class="t-mono t-small">{{ g.nodes | escape }}</tspan></text>
+{%- assign n = g.icons | minus: 1 -%}
+{%- for i in (0..n) -%}
 <rect x="{{ i | times: 30 | plus: 14 }}" y="38" width="24" height="18" rx="3" class="node"/>
 <line x1="{{ i | times: 30 | plus: 18 }}" y1="47" x2="{{ i | times: 30 | plus: 32 }}" y2="47" class="node-led"/>
 {%- endfor -%}
-<text x="200" y="52" class="t-small">…</text>
-<text x="14" y="78" class="t-body">Nodes: {% include cluster-text.html v=p.nodes %}</text>
-<text x="14" y="97" class="t-body">CPU cores: {% include cluster-text.html v=p.cores %}</text>
-<text x="14" y="116" class="t-body">Memory: {% include cluster-text.html v=p.memory %}</text>
-<text x="14" y="135" class="t-body">Time limit: {% include cluster-text.html v=p.time_limit %}</text>
+<text x="14" y="82" class="t-body">{{ g.count }} node{% if g.count > 1 %}s{% endif %} · {% include cluster-text.html v=g.cores %} cores each</text>
+<text x="14" y="104" class="t-body">Memory: {% include cluster-text.html v=g.memory %} each</text>
+<text x="14" y="126" class="t-small">{% include cluster-text.html v=g.extra %}</text>
+</g>
+{%- assign gx = gx | plus: g.width | plus: 20 -%}
+{%- endfor -%}
+<!-- Partitions by time -->
+<text x="40" y="422" class="t-body"><tspan font-weight="700">Partitions:</tspan> pick by how long the job runs, then add <tspan class="t-mono">-cpu</tspan> or <tspan class="t-mono">-gpu</tspan> (e.g. <tspan class="t-mono">day-long-cpu</tspan>)</text>
+{%- for t in c.time_tiers limit: 5 -%}
+{%- assign tx = forloop.index0 | times: 179 | plus: 40 -%}
+<g transform="translate({{ tx }},432)">
+<rect x="0" y="0" width="164" height="64" rx="8" class="box c-tier"/>
+<text x="82" y="22" class="t-mono" text-anchor="middle" font-weight="700">{{ t.name | escape }}</text>
+<text x="82" y="40" class="t-body" text-anchor="middle">{{ t.time | escape }}</text>
+{%- if t.note and t.note != "" -%}<text x="82" y="56" class="t-small" text-anchor="middle">{{ t.note | escape }}</text>{%- endif -%}
 </g>
 {%- endfor -%}
 <!-- shared storage link -->
-<line x1="480" y1="417" x2="480" y2="456" class="cd-line" marker-start="url(#cd-arrow)" marker-end="url(#cd-arrow)"/>
-<text x="492" y="442" class="t-small">read &amp; write files</text>
+<line x1="480" y1="512" x2="480" y2="551" class="cd-line" marker-start="url(#cd-arrow)" marker-end="url(#cd-arrow)"/>
+<text x="492" y="537" class="t-small">read &amp; write files</text>
 <!-- Storage -->
-<rect x="20" y="460" width="920" height="175" rx="12" class="box c-storage"/>
-<text x="40" y="488" class="t-title">Shared storage</text>
-<text x="920" y="488" class="t-small" text-anchor="end">the login node and every compute node see the same files</text>
+<rect x="20" y="555" width="920" height="175" rx="12" class="box c-storage"/>
+<text x="40" y="583" class="t-title">Shared storage</text>
+<text x="920" y="583" class="t-small" text-anchor="end">the login node and compute nodes see the same files</text>
 {%- for s in c.storage limit: 3 -%}
 {%- assign x = forloop.index0 | times: 300 | plus: 40 -%}
-<g transform="translate({{ x }},502)">
+<g transform="translate({{ x }},597)">
 <rect x="0" y="0" width="280" height="118" rx="8" class="box c-part"/>
 <text x="14" y="25" class="t-title">{{ s.name | escape }}</text>
 <text x="14" y="47" class="t-mono">{% include cluster-text.html v=s.path %}</text>

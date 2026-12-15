@@ -5,53 +5,113 @@
 # Any value written in [square brackets] is a placeholder: it shows up highlighted
 # on the site until you replace it with the real value (drop the brackets).
 #
-# Confirmed from Clark's public ITS page (Dec 2026): SLURM scheduler, Rocky Linux 8.
-# Everything else needs checking against the ITS cluster documentation (Clark login/VPN only):
-# https://sites.clarku.edu/its-files-secure/cluster-documentation/
+# Sources: Clark ITS public page (SLURM, Rocky Linux 8) and, on 2026-12-15,
+# `scontrol show partition`, `sacctmgr show assoc` and `df -h` run on the cluster.
+# plus `sinfo -o "%P %D %c %m %l %G"` for cores, memory and GPUs per node.
 
 os: Rocky Linux 8
 scheduler: SLURM
 
-# Address students type after "ssh username@"
-login_host: "[login.hostname.clarku.edu]"
+# The login node's name (shown in your prompt as user@head)
+login_host: head
+# Full address students type after "ssh username@"
+login_address: "[head.address.clarku.edu]"
 # Do students need the Clark VPN when off campus?
 vpn_needed: "[Yes/No]"
 
-# Compute partitions (SLURM's name for a group of nodes). The first one is drawn
-# as the default. The diagram has room for up to 3.
+# The physical machines (from sinfo). CPU nodes vary: 40+ cores and 128+ GB each (1152 cores in total).
+# icons = how many little node boxes to draw; width = box width in the diagram (three add up to 840).
+node_groups:
+  - name: CPU nodes
+    nodes: "node[1-24]"
+    count: 24
+    cores: "40+"
+    memory: "128+ GB"
+    extra: "most course jobs run here"
+    icons: 12
+    width: 420
+  - name: GPU nodes
+    nodes: "gpu[1-4]"
+    count: 4
+    cores: "40–64"
+    memory: "128–512 GB"
+    extra: "GPUs: 5× A30, 4× K80"
+    icons: 4
+    width: 220
+  - name: Bio node
+    nodes: node25
+    count: 1
+    cores: "128"
+    memory: "1 TB"
+    extra: "biousers group only"
+    icons: 1
+    width: 200
+
+# Partitions come in matching pairs: NAME-cpu runs on node[1-24], NAME-gpu on gpu[1-4].
+# Drawn as the "pick by time" strip in the diagram.
+time_tiers:
+  - name: short
+    time: 1 hour
+    note: default
+  - name: day-long
+    time: 1 day
+  - name: week-long
+    time: 7 days
+  - name: month-long
+    time: 30 days
+  - name: interactive
+    time: 8 h, max 2 days
+    note: "≤16 CPUs, 64 GB"
+
+# Full partition list for the table on the page (Markdown allowed in "use")
 partitions:
-  - name: "[partition1]"
-    default: true
-    nodes: "[N]"
-    cores: "[cores/node]"
-    memory: "[GB RAM/node]"
-    time_limit: "[max time]"
-    use: Most course jobs (QC, trimming, assembly)
-  - name: "[partition2]"
-    default: false
-    nodes: "[N]"
-    cores: "[cores/node]"
-    memory: "[GB RAM/node]"
-    time_limit: "[max time]"
-    use: "[e.g. large-memory or GPU jobs]"
+  - name: short-cpu / short-gpu
+    time: 1 hour
+    limits: ""
+    use: "Quick tests. **short-cpu is the default** if you don't set `--partition`."
+  - name: day-long-cpu / day-long-gpu
+    time: 1 day
+    limits: ""
+    use: QC, trimming, most single-sample jobs
+  - name: week-long-cpu / week-long-gpu
+    time: 7 days
+    limits: "CPU: max 8 nodes per job"
+    use: Long assemblies and annotation runs
+  - name: month-long-cpu / month-long-gpu
+    time: 30 days
+    limits: "CPU: max 4 nodes per job"
+    use: Very long runs (rarely needed in this course)
+  - name: interactive-cpu / interactive-gpu
+    time: 8 hours by default, 2 days max
+    limits: "1 node, 16 CPUs, 64 GB memory"
+    use: "A live shell on a compute node (`srun --pty bash`). Higher priority, so it starts quickly."
+  - name: "*-preempt-cpu / *-preempt-gpu"
+    time: same as the regular version
+    limits: "lowest priority; * = short, day-long, week-long or month-long"
+    use: "Uses idle nodes, but your job can be stopped and put back in the queue when a regular job needs the space. Only for jobs that can safely start over."
+  - name: bio
+    time: no limit
+    limits: "node25 only; biousers group"
+    use: "[Will students be in the biousers group?]"
 
 # Storage that every node can see
 storage:
   - name: Home
-    path: "~  (/home/username)"
-    quota: "[quota]"
+    path: "/home/username"
+    short: "124 TB, shared by all users"
+    quota: "[none set?]"
     backed_up: "[Yes/No]"
-    short: scripts & environments
-    use: Scripts, notes, mamba environments. Small files only.
+    use: "Scripts, mamba environments and your results. It was 92% full in Dec 2026, so delete files you no longer need."
   - name: Scratch
-    path: "[/scratch/username]"
-    quota: "[quota]"
+    path: "/scratch"
+    short: "500 GB total for everyone"
+    quota: "[none set?]"
     backed_up: "[No]"
-    short: big temporary files
-    use: Big temporary files while a job runs. May be purged.
+    use: "Temporary files while a job runs. It's small and shared, so clean up as soon as your job ends."
+    check: "[Also visible on compute nodes?]"
   - name: Course data
     path: "[/path/to/course]"
+    short: "raw reads & team folders"
     quota: "[quota]"
     backed_up: "[Yes/No]"
-    short: raw reads & team folders
     use: Raw reads (read-only) and team folders. See the Course data tab.
