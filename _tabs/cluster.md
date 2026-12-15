@@ -28,7 +28,7 @@ All of our analyses run on the Clark University high-performance computing clust
 ssh your_username@{{ site.data.cluster.login_address }}
 ```
 
-Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. Off campus, do you need the Clark VPN first? {% include cluster-cell.html v=site.data.cluster.vpn_needed %}
+Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. **Off campus, connect to the Clark VPN first**, or `ssh` won't be able to reach the cluster.
 
 ## The machines
 
@@ -58,15 +58,44 @@ A *partition* is a set of nodes with its own time limit. Clark's partitions are 
 
 Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
 
+### Your share of the cluster
+
+To keep things fair when the cluster is busy, each person can use at most **{{ site.data.cluster.user_caps.cpus }} CPUs** and **{{ site.data.cluster.user_caps.gpus }} GPUs** at once across all the normal queues. Jobs past that wait in the queue (`PD`) until your earlier jobs finish, even if nodes are free.
+
+### Preempt queues: extra capacity that can be taken back
+
+Every normal queue has a `-preempt` twin with the same time limit:
+
+- `short-preempt-cpu`, `day-long-preempt-cpu`, `week-long-preempt-cpu`, `month-long-preempt-cpu`
+- `short-preempt-gpu`, `day-long-preempt-gpu`, `week-long-preempt-gpu`, `month-long-preempt-gpu`
+
+Use one by naming it, for example `#SBATCH --partition=short-preempt-cpu`.
+
+Usage in the preempt queues is **counted separately** from your normal allowance, so you can be using all {{ site.data.cluster.user_caps.cpus }} of your normal CPUs and run up to another {{ site.data.cluster.user_caps.cpus }} CPUs in preempt queues at the same time. This lets you use hardware that would otherwise sit idle.
+
+The catch: **a preempt job can be stopped at any time.** If a regular job needs the hardware your preempt job is on and there's no room elsewhere:
+
+1. Your job gets a termination signal and has **60 seconds** to exit before it is forcibly stopped.
+2. It is automatically put back at the **end of the queue** and later **restarts from the very beginning**. Nothing is saved or resumed unless your own code does that.
+
+| Good fit for preempt queues | Bad fit |
+|---|---|
+| Short, cheap jobs where losing up to an hour doesn't matter (e.g. FastQC on one sample) | Long jobs where a restart would lose hours or days of work (e.g. a multi-day assembly) |
+| Tools that checkpoint (save progress regularly) and can pick up where they left off | Anything with a deadline: you can't predict when it will finish |
+| Many small independent jobs, such as a job array over samples | Jobs that write half-finished output files other steps depend on |
+
+> Want something done by a deadline? Use the normal queues. Treat preempt queues as a bonus for work that can safely start over.
+{: .prompt-tip }
+
 ## Storage
 
-| Space | Path | Quota | Backed up? | What goes here |
-|---|---|---|---|---|
+| Space | Path | Quota | What goes here |
+|---|---|---|---|
 {% for s in site.data.cluster.storage -%}
-| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {% include cluster-cell.html v=s.backed_up %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
+| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
 {% endfor %}
 
-> Disk space is shared and tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
+> There are no per-user quotas, so it's on all of us to share the space. Disk space is tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
 {: .prompt-warning }
 
 Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder), and how full a disk is with `df -h /home /scratch`.
@@ -214,5 +243,9 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
 | `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line; run `mamba shell init` once on the login node |
 | No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
 | `command not found` for your tool | Wrong or no environment active | Check the `mamba activate` line and `mamba list` |
+| Job keeps restarting from the beginning | It's in a `-preempt` queue and was bumped by regular jobs | Move it to the normal queue of the same length |
+| Jobs wait (`PD`) even though `sinfo` shows idle nodes | You've hit your {{ site.data.cluster.user_caps.cpus }}-CPU / {{ site.data.cluster.user_caps.gpus }}-GPU limit on the normal queues | Wait for your other jobs, or send short jobs to a `-preempt` queue |
+
+**Problems with the cluster itself** (can't log in, a node is down, software won't install): email the ITS Help Desk at <helpdesk@clarku.edu> or call 508-793-7745, so the request is tracked. For questions about the course, ask your instructor.
 
 More help: Clark ITS [cluster page](https://www.clarku.edu/information-technology-services/high-performance-computing-cluster/), the [ITS cluster documentation](https://sites.clarku.edu/its-files-secure/cluster-documentation/) (Clark login or VPN), and the official [SLURM `sbatch` manual](https://slurm.schedmd.com/sbatch.html) and [quick-start guide](https://slurm.schedmd.com/quickstart.html).

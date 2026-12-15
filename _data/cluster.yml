@@ -15,9 +15,9 @@ scheduler: SLURM
 # The login node's name (shown in your prompt as user@head)
 login_host: head
 # Full address students type after "ssh username@"
-login_address: "[head.address.clarku.edu]"
-# Do students need the Clark VPN when off campus?
-vpn_needed: "[Yes/No]"
+login_address: hpc.clarku.edu
+# Students need the Clark VPN when off campus
+vpn_needed: "Yes"
 
 # The physical machines (from sinfo). CPU nodes vary: 40+ cores and 128+ GB each (1152 cores in total).
 # icons = how many little node boxes to draw; width = box width in the diagram (three add up to 840).
@@ -88,31 +88,33 @@ partitions:
     use: "A live shell on a compute node (`srun --pty bash`). Higher priority, so it starts quickly."
   - name: "*-preempt-cpu / *-preempt-gpu"
     time: same as the regular version
-    limits: "lowest priority; * = short, day-long, week-long or month-long"
-    use: "Uses idle nodes, but your job can be stopped and put back in the queue when a regular job needs the space. Only for jobs that can safely start over."
+    limits: "Separate allowance on top of your normal one; can be stopped at any time. * = short, day-long, week-long or month-long"
+    use: "Extra capacity when the cluster is quiet. See [Preempt queues](#preempt-queues-extra-capacity-that-can-be-taken-back)."
   - name: bio
     time: no limit
     limits: "**Restricted:** node25 only, members of the biousers group"
     use: "[Will students be in the biousers group?]"
+
+# Per-user caps on the normal (non-preempt) queues, from ITS (Nov 2026)
+user_caps:
+  cpus: 64
+  gpus: 4
 
 # Storage that every node can see
 storage:
   - name: Home
     path: "/home/username"
     short: "124 TB, shared by all users"
-    quota: "[none set?]"
-    backed_up: "[Yes/No]"
+    quota: "none"
     use: "Scripts, mamba environments and your results. It was 92% full in Dec 2026, so delete files you no longer need."
   - name: Scratch
     path: "/scratch"
     short: "500 GB total for everyone"
-    quota: "[none set?]"
-    backed_up: "[No]"
+    quota: "none"
     use: "Temporary files while a job runs. It's small and shared, so clean up as soon as your job ends."
     check: "[Also visible on compute nodes?]"
   - name: Course data
     path: "[/path/to/course]"
     short: "raw reads & team folders"
-    quota: "[quota]"
-    backed_up: "[Yes/No]"
+    quota: "none"
     use: Raw reads (read-only) and team folders. See the Course data tab.
