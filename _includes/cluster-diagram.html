@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign c = site.data.cluster -%}
 <figure class="cluster-diagram">
-<svg viewBox="0 0 960 763" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 960 911" role="img" aria-labelledby="cd-title cd-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="cd-title">How the Clark University cluster is laid out</title>
 <desc id="cd-desc">You connect from your laptop over SSH to the login node. From there you submit jobs with sbatch to the SLURM scheduler, which runs them on compute nodes. The login node and all compute nodes share the same storage.</desc>
 <defs>
@@ -40,13 +40,14 @@
 <line x1="790" y1="157" x2="790" y2="206" class="cd-line" marker-end="url(#cd-arrow)"/>
 <text x="800" y="187" class="t-small">starts job on</text>
 <!-- Compute -->
-<rect x="20" y="210" width="920" height="318" rx="12" class="box c-compute"/>
+<rect x="20" y="210" width="920" height="466" rx="12" class="box c-compute"/>
 <text x="40" y="238" class="t-title">Compute nodes: where your jobs actually run</text>
 <text x="920" y="238" class="t-small" text-anchor="end">{{ c.os }}</text>
 {%- assign gx = 40 -%}
+{%- assign box_h = 288 -%}
 {%- for g in c.node_groups limit: 3 -%}
 <g transform="translate({{ gx }},252)">
-<rect x="0" y="0" width="{{ g.width }}" height="140" rx="8" class="box {% if g.restricted %}c-restricted{% else %}c-part{% endif %}"/>
+<rect x="0" y="0" width="{{ g.width }}" height="{{ box_h }}" rx="8" class="box {% if g.restricted %}c-restricted{% else %}c-part{% endif %}"/>
 <text x="14" y="25" class="t-title">{{ g.name | escape }} <tspan class="t-mono t-small">{{ g.nodes | escape }}</tspan></text>
 {%- assign n = g.icons | minus: 1 -%}
 {%- for i in (0..n) -%}
@@ -57,9 +58,19 @@
 <text x="14" y="82" class="t-body">{{ g.count }} node{% if g.count > 1 %}s{% endif %} · {% include cluster-text.html v=g.cores %} cores each</text>
 <text x="14" y="104" class="t-body">Memory: {% include cluster-text.html v=g.memory %} each</text>
 <text x="14" y="126" class="t-small{% if g.restricted %} restricted-text{% endif %}">{% include cluster-text.html v=g.extra %}</text>
+{%- if g.max_per_job -%}
+{%- for h in g.headers -%}<text x="{{ g.cols[forloop.index0] }}" y="156" class="t-small t-head">{{ h | escape }}</text>{%- endfor -%}
+<line x1="14" y1="163" x2="{{ g.width | minus: 14 }}" y2="163" class="cd-rule"/>
+{%- for r in g.max_per_job -%}
+{%- assign ry = forloop.index0 | times: 18 | plus: 182 -%}
+{%- for v in r -%}<text x="{{ g.cols[forloop.index0] }}" y="{{ ry }}" class="t-table">{{ v | escape }}</text>{%- endfor -%}
+{%- endfor -%}
+<text x="14" y="{{ box_h | minus: 12 }}" class="t-small t-note">{{ g.footnote | escape }}</text>
+{%- endif -%}
 </g>
 {%- assign gx = gx | plus: g.width | plus: 20 -%}
 {%- endfor -%}
+<g transform="translate(0,148)">
 <!-- Partitions by time -->
 <text x="40" y="422" class="t-body"><tspan font-weight="700">Partitions:</tspan> pick by how long the job runs, then add <tspan class="t-mono">-cpu</tspan> or <tspan class="t-mono">-gpu</tspan> (e.g. <tspan class="t-mono">day-long-cpu</tspan>)</text>
 <text x="920" y="422" class="t-small" text-anchor="end">Your limit: {{ c.user_caps.cpus }} CPUs · {{ c.user_caps.gpus }} GPUs</text>
@@ -90,6 +101,7 @@
 <text x="14" y="94" class="t-body">Quota: {% include cluster-text.html v=s.quota %}</text>
 </g>
 {%- endfor -%}
+</g>
 </svg>
 <figcaption>How a job moves through the cluster. Highlighted values in [brackets] are still being confirmed.</figcaption>
 </figure>

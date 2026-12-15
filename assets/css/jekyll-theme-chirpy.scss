@@ -83,6 +83,10 @@ mark {
   text { fill: var(--text-color, #34343c); font-size: 14px; }
   .t-title { font-size: 16px; font-weight: 700; }
   .t-small { font-size: 12px; opacity: 0.8; }
+  .t-head  { font-weight: 700; opacity: 0.9; }
+  .t-table { font-size: 13px; }
+  .t-note  { font-style: italic; }
+  .cd-rule { stroke: var(--text-color, #34343c); stroke-width: 1; opacity: 0.3; }
   .t-mono  { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
   .ph   { fill: #e3a008; font-style: italic; }
   .ok   { fill: #3fb950; font-weight: 700; }
