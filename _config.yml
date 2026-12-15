@@ -26,7 +26,7 @@ social:
 # and show a light/dark toggle button.
 theme_mode: dark
 
-avatar: /assets/img/avatar.svg
+avatar: /assets/img/clark-seal.svg
 toc: true
 
 # Publish tutorials dated in the future (so you can post them ahead of time)
