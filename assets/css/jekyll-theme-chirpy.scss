@@ -95,3 +95,14 @@ mark {
   .cd-line { stroke: var(--text-color, #34343c); stroke-width: 1.5; opacity: 0.8; }
   .cd-arrowhead { fill: var(--text-color, #34343c); }
 }
+
+// "Questions" boxes in lab tutorials: write {: .prompt-question } under a > quote
+blockquote.prompt-question {
+  background-color: rgba(52, 152, 219, 0.14);
+
+  &::before {
+    content: "\f059";
+    color: #4aa3df;
+    font: var(--fa-font-solid);
+  }
+}

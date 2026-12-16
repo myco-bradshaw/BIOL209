@@ -13,11 +13,11 @@ Lectures meet **Tuesday & Friday**; labs meet **Wednesday (Sec. 901)** or **Thur
 | **2**<br>Jan 26 / 29 | **Tue:** A review of DNA & RNA sequencing methods (I)<br>**Fri:** A review of DNA & RNA sequencing methods (II)<br><span class="due">Jan 26: add/drop deadline</span> | Jan 27–28<br>[UNIX challenge & submitting jobs to the cluster]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
 | **3**<br>Feb 2 / 5 | **Tue:** Computational challenges in genomics<br>**Fri:** Evaluating read quality | Feb 3–4<br>[FASTQ files & read quality]({% link _posts/2027-02-03-lab03-fastq-quality.md %}) |
 | **4**<br>Feb 9 / 12 | **Tue:** Short-read sequencing<br>**Fri:** Deduplicating, trimming & error correction<br><span class="due">Feb 9: pass/fail deadline</span> | Feb 10–11<br>[Improving Illumina read quality]({% link _posts/2027-02-10-lab04-illumina-cleanup.md %}) |
-| **5**<br>Feb 16 / 19 | **Tue:** Long-read sequencing<br>**Fri:** Running the Oxford Nanopore MinION | Feb 17–18<br><mark>[Lab topic TBD]</mark> |
-| **6**<br>Feb 23 / 26 | **Tue:** De novo genome assembly methods<br>**Fri:** De novo genome assembly methods (cont.) | Feb 24–25<br><mark>[Lab topic TBD]</mark> |
-| **7**<br>Mar 2 / 5 | **Tue:** Genome annotation & gene prediction<br>**Fri:** Genome annotation & gene prediction (cont.)<br><span class="due">Fri Mar 5: project proposal due</span> | Mar 3–4<br><mark>[Lab topic TBD]</mark> |
+| **5**<br>Feb 16 / 19 | **Tue:** Long-read sequencing<br>**Fri:** Running the Oxford Nanopore MinION | Feb 17–18<br>[DNA extraction & quality check (wet lab)]({% link _posts/2027-02-17-lab05-dna-extraction.md %}) |
+| **6**<br>Feb 23 / 26 | **Tue:** De novo genome assembly methods<br>**Fri:** De novo genome assembly methods (cont.) | Feb 24–25<br>[Short-read assembly & removing contamination]({% link _posts/2027-02-24-lab06-short-read-assembly.md %}) |
+| **7**<br>Mar 2 / 5 | **Tue:** Genome annotation & gene prediction<br>**Fri:** Genome annotation & gene prediction (cont.)<br><span class="due">Fri Mar 5: project proposal due</span> | Mar 3–4<br>[Gene prediction & annotation]({% link _posts/2027-03-03-lab07-annotation.md %}) |
 | **Mar 8–12** | **Spring break, no classes** |  |
-| **8**<br>Mar 16 / 19 | **Tue:** Comparative genomics 1: orthology methods<br>**Fri:** Comparative genomics 1 (cont.) | Mar 17–18<br><mark>[Lab topic TBD]</mark> |
+| **8**<br>Mar 16 / 19 | **Tue:** Comparative genomics 1: orthology methods<br>**Fri:** Comparative genomics 1 (cont.) | Mar 17–18<br>[Nanopore reads & hybrid assembly]({% link _posts/2027-03-17-lab08-hybrid-assembly.md %}) |
 | **9**<br>Mar 23 / 26 | **Tue:** Comparative genomics 2: alignment to reference genomes & variant calling<br>**Fri:** Comparative genomics 2 (cont.) | Mar 24–25<br><mark>[Lab topic TBD]</mark> |
 | **10**<br>Mar 30 / Apr 2 | Journal club | Mar 31–Apr 1<br>Group project time |
 | **11**<br>Apr 6 / 9 | Journal club | Apr 7–8<br>Group project time |

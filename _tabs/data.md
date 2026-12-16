@@ -21,10 +21,27 @@ Everything you need to know about the sequencing data for our *Synechococcus* ge
 
 | Strain | Team | Data type | Files | Approx. size |
 |---|---|---|---|---|
-| <mark>[Strain ID]</mark> | <mark>[Team]</mark> | Illumina paired-end | <mark>[sample_R1.fastq.gz, sample_R2.fastq.gz]</mark> | <mark>[size]</mark> |
-| <mark>[Strain ID]</mark> | <mark>[Team]</mark> | Oxford Nanopore | <mark>[sample_ont.fastq.gz]</mark> | <mark>[size]</mark> |
-| <mark>[Strain ID]</mark> | <mark>[Team]</mark> | Illumina paired-end | <mark>[…]</mark> | <mark>[size]</mark> |
-| <mark>[Strain ID]</mark> | <mark>[Team]</mark> | Oxford Nanopore | <mark>[…]</mark> | <mark>[size]</mark> |
+| S165 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
+| S165 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
+| S166 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
+| S166 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
+| S167 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
+| S167 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
+| <mark>[4th isolate]</mark> | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
+| <mark>[4th isolate]</mark> | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
+
+All four are marine *Synechococcus* isolates from the Ahlgren Lab. The lab tutorials expect each isolate's reads in their own folder, `/home/abradshaw/course_data/raw_data/ISOLATE/`, with `R1`, `R2` and `ont` in the file names.
+
+### Shared reference databases
+
+Some tools need large databases. They are downloaded once for the whole class; **don't download your own copies**.
+
+| Database | Used by | Location |
+|---|---|---|
+| NCBI `nt` (BLAST) | BlobToolKit, week 6 | <mark>[/home/abradshaw/course_data/databases/nt]</mark> |
+| NCBI taxonomy (`new_taxdump`) | BlobToolKit, week 6 | <mark>[/home/abradshaw/course_data/databases/taxdump]</mark> |
+| Bakta database (light) | Bakta, week 7 | <mark>[/home/abradshaw/course_data/databases/bakta/db-light]</mark> |
+| *Synechococcus* sp. WH 8101 FASTA files | UNIX challenge, week 2 | <mark>[/home/abradshaw/course_data/references]</mark> |
 
 ## Getting the data into your workspace
 
