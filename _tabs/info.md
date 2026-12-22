@@ -25,4 +25,4 @@ Readings, assignment submissions, grades, and announcements are on **Canvas**.
 ## What you need for lab
 
 - A laptop with an SSH client (Terminal on macOS/Linux; Windows Terminal or PowerShell on Windows).
-- An account on the Clark University cluster. You will get one during the first weeks of class.
+- An account on the Clark University cluster. Request one before the first lab: see [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}).

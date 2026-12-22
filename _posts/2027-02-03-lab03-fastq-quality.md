@@ -113,8 +113,8 @@ Save this as `fastqc_raw.sh` in `~/genome_project/$SAMPLE`:
 #SBATCH --output=../logs/%x_%j.out
 #SBATCH --error=../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate qc
 
 mkdir -p qc/raw

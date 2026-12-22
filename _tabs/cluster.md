@@ -142,11 +142,13 @@ Copy this into a file such as `fastqc.sh`, change the parts marked `CHANGE`, and
 #SBATCH --mail-type=END,FAIL         # email when it finishes or fails
 #SBATCH --mail-user=you@clarku.edu   # CHANGE: your email
 
+# Load mamba. Keep this above the "set" line, or the job can stop here.
+source ~/.bashrc
+
 # Stop at the first error instead of carrying on
 set -euo pipefail
 
-# Load mamba and turn on your environment
-source ~/.bashrc
+# Turn on your environment
 mamba activate qc                    # CHANGE: your environment name
 
 # Your commands. Use $SLURM_CPUS_PER_TASK so threads always match what you asked for.
@@ -243,8 +245,8 @@ Instead of writing six scripts for six samples, list the samples in a file and l
 #SBATCH --array=1-6                  # one task per line of samples.txt
 #SBATCH --output=logs/%x_%A_%a.out   # %A = array job ID, %a = task index
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate qc
 
 # Pick line number $SLURM_ARRAY_TASK_ID from samples.txt
@@ -265,6 +267,7 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
 | State `TO` | Not enough `--time` | Increase `--time` (and the partition) and resubmit |
 | State `OOM`, or `Killed` in the log | Not enough `--mem` | Check `sacct` MaxRSS, then ask for more |
 | `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line; run `mamba shell init` once on the login node |
+| `BASHRCSOURCED: unbound variable` | `set -euo pipefail` comes before `source ~/.bashrc` | Put `source ~/.bashrc` first |
 | No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
 | `command not found` for your tool | Wrong or no environment active | Check the `mamba activate` line and `mamba list` |
 | Job keeps restarting from the beginning | It's in a `-preempt` queue and was bumped by regular jobs | Move it to the normal queue of the same length |

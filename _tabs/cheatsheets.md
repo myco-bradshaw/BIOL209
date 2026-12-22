@@ -46,7 +46,7 @@ Conda installs bioinformatics software into separate *environments*. In this cou
 | Rebuild an environment from a file | `mamba env create -f environment.yml` |
 | Delete an environment | `mamba env remove -n assembly` |
 
-> If `mamba activate` gives an error the first time, run `mamba shell init` (`mamba init` on older versions), then log out and back in.
+> New to mamba? Install it with the [week 1 tutorial]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). If `mamba activate` gives an error the first time, run `mamba shell init` (`mamba init` on older versions), then log out and back in.
 {: .prompt-warning }
 
 > Make one environment per project or pipeline step rather than installing everything into `base`. It avoids version conflicts and makes your work reproducible.

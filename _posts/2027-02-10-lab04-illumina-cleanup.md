@@ -67,8 +67,8 @@ Save this as `fastp_clean.sh` in `~/genome_project/S165` (your isolate), and **c
 #SBATCH --output=../logs/%x_%j.out
 #SBATCH --error=../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate qc
 
 SAMPLE=S165                                   # CHANGE to your isolate
