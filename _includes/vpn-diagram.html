@@ -1,0 +1,42 @@
+{%- comment -%} Schematic for the Clark VPN tab. Uses the same styles as the cluster diagram. {%- endcomment -%}
+{%- assign c = site.data.cluster -%}
+<figure class="cluster-diagram">
+<svg viewBox="0 0 960 330" role="img" aria-labelledby="vd-title vd-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="vd-title">When you need the Clark VPN</title>
+<desc id="vd-desc">On campus, your laptop reaches the cluster directly. Off campus, a direct connection is blocked, so your laptop connects to the Clark VPN first and reaches the cluster through it.</desc>
+<defs>
+<marker id="vd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cd-arrowhead"/></marker>
+</defs>
+<!-- Clark network -->
+<rect x="400" y="15" width="540" height="300" rx="12" class="box c-compute"/>
+<text x="420" y="43" class="t-title">Clark network</text>
+<!-- Cluster -->
+<rect x="700" y="75" width="220" height="215" rx="10" class="box c-login"/>
+<text x="810" y="170" class="t-title" text-anchor="middle">The cluster</text>
+<text x="810" y="196" class="t-mono" text-anchor="middle">{{ c.login_address }}</text>
+<!-- On campus -->
+<rect x="420" y="75" width="190" height="75" rx="10" class="box c-laptop"/>
+<text x="515" y="107" class="t-title" text-anchor="middle">Laptop on campus</text>
+<text x="515" y="130" class="t-small" text-anchor="middle">no VPN needed</text>
+<line x1="612" y1="112" x2="696" y2="112" class="cd-line" marker-end="url(#vd-arrow)"/>
+<text x="653" y="103" class="t-mono" text-anchor="middle">ssh</text>
+<!-- Off campus -->
+<rect x="20" y="215" width="190" height="75" rx="10" class="box c-laptop"/>
+<text x="115" y="247" class="t-title" text-anchor="middle">Laptop off campus</text>
+<text x="115" y="270" class="t-small" text-anchor="middle">GlobalProtect connected</text>
+<line x1="212" y1="252" x2="416" y2="252" class="cd-line" marker-end="url(#vd-arrow)"/>
+<text x="305" y="240" class="t-small" text-anchor="middle">encrypted tunnel</text>
+<text x="305" y="274" class="t-small" text-anchor="middle">over the internet</text>
+<rect x="420" y="215" width="190" height="75" rx="10" class="box c-sched"/>
+<text x="515" y="247" class="t-title" text-anchor="middle">Clark VPN</text>
+<text x="515" y="270" class="t-mono" text-anchor="middle">vpn.clarku.edu</text>
+<line x1="612" y1="252" x2="696" y2="252" class="cd-line" marker-end="url(#vd-arrow)"/>
+<text x="653" y="243" class="t-mono" text-anchor="middle">ssh</text>
+<!-- Blocked direct route -->
+<line x1="115" y1="213" x2="115" y2="112" class="cd-line" stroke-dasharray="5 5"/>
+<line x1="115" y1="112" x2="380" y2="112" class="cd-line" stroke-dasharray="5 5"/>
+<text x="392" y="119" class="no" text-anchor="end" style="font-size:22px">✗</text>
+<text x="240" y="100" class="t-small" text-anchor="middle">ssh without the VPN is blocked</text>
+</svg>
+<figcaption>On campus you connect directly. Off campus you go through the VPN.</figcaption>
+</figure>
