@@ -18,7 +18,7 @@ tags: [week 2, unix, slurm]
 
 ### Log in
 
-Off campus? Connect to the Clark VPN first. Then, from a terminal on your laptop:
+Off campus? Connect to the [Clark VPN]({{ '/vpn/' | relative_url }}) first. Then, from a terminal on your laptop:
 
 ```bash
 ssh your_username@hpc.clarku.edu

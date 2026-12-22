@@ -25,7 +25,7 @@ All of our analyses run on the Clark University high-performance computing clust
 ssh your_username@{{ site.data.cluster.login_address }}
 ```
 
-Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. **Off campus, connect to the Clark VPN first**, or `ssh` won't be able to reach the cluster.
+Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: you are on the login node. **Off campus, connect to the [Clark VPN]({{ '/vpn/' | relative_url }}) first**, or `ssh` won't be able to reach the cluster.
 
 ## The machines
 
