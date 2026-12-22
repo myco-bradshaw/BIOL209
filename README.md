@@ -12,6 +12,7 @@ When you change a file on the `main` branch, GitHub Actions rebuilds the site in
 | `_tabs/syllabus.md` | Full syllabus |
 | `_tabs/schedule.md` | Week-by-week schedule table (links to tutorials and slides) |
 | `_tabs/vpn.md` | Clark VPN setup and login page (diagram in `_includes/vpn-diagram.html`) |
+| `_tabs/data-formats.md` | Crash course on genomics file formats (diagrams in `_includes/formats-map.html` and `_includes/contig-scaffold-diagram.html`) |
 | `_posts/` | One Markdown file per weekly lab tutorial, named `YYYY-MM-DD-title.md` |
 | `.github/workflows/pages-deploy.yml` | Builds and publishes the site (no need to edit) |
 | `slides/` | Lecture slide PDFs |

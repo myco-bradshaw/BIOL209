@@ -1,0 +1,45 @@
+{%- comment -%} File map for the crash course tab. Uses the same styles as the cluster diagram. {%- endcomment -%}
+<figure class="cluster-diagram">
+<svg viewBox="0 0 960 340" role="img" aria-labelledby="fm-title fm-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fm-title">How the main genomics file types connect</title>
+<desc id="fm-desc">Reads in FASTQ files are assembled into a genome in FASTA format, which is annotated to give GFF3, GenBank and protein FASTA files. Reads can also be mapped to an assembly to give a BAM file, from which variants are called into a VCF file.</desc>
+<defs>
+<marker id="fm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cd-arrowhead"/></marker>
+</defs>
+<!-- Reads -->
+<rect x="20" y="30" width="220" height="100" rx="10" class="box c-login"/>
+<text x="130" y="62" class="t-title" text-anchor="middle">Reads</text>
+<text x="130" y="87" class="t-mono" text-anchor="middle">.fastq.gz</text>
+<text x="130" y="112" class="t-small" text-anchor="middle">what the sequencer gives you</text>
+<line x1="242" y1="80" x2="366" y2="80" class="cd-line" marker-end="url(#fm-arrow)"/>
+<text x="304" y="70" class="t-small" text-anchor="middle">assemble</text>
+<!-- Assembly -->
+<rect x="370" y="30" width="220" height="100" rx="10" class="box c-compute"/>
+<text x="480" y="62" class="t-title" text-anchor="middle">Assembly</text>
+<text x="480" y="87" class="t-mono" text-anchor="middle">.fasta  .gfa</text>
+<text x="480" y="112" class="t-small" text-anchor="middle">contigs and scaffolds</text>
+<line x1="592" y1="80" x2="716" y2="80" class="cd-line" marker-end="url(#fm-arrow)"/>
+<text x="654" y="70" class="t-small" text-anchor="middle">annotate</text>
+<!-- Annotation -->
+<rect x="720" y="30" width="220" height="100" rx="10" class="box c-sched"/>
+<text x="830" y="62" class="t-title" text-anchor="middle">Annotation</text>
+<text x="830" y="87" class="t-mono" text-anchor="middle">.gff3  .gbff  .faa</text>
+<text x="830" y="112" class="t-small" text-anchor="middle">where the genes are, what they do</text>
+<!-- Mapping -->
+<path d="M130,132 L130,260 L366,260" fill="none" class="cd-line" marker-end="url(#fm-arrow)"/>
+<text x="248" y="250" class="t-small" text-anchor="middle">map reads back</text>
+<line x1="480" y1="132" x2="480" y2="206" class="cd-line" marker-end="url(#fm-arrow)"/>
+<text x="492" y="174" class="t-small">as the reference</text>
+<rect x="370" y="210" width="220" height="100" rx="10" class="box c-storage"/>
+<text x="480" y="242" class="t-title" text-anchor="middle">Alignment</text>
+<text x="480" y="267" class="t-mono" text-anchor="middle">.sam  .bam</text>
+<text x="480" y="292" class="t-small" text-anchor="middle">where each read belongs</text>
+<line x1="592" y1="260" x2="716" y2="260" class="cd-line" marker-end="url(#fm-arrow)"/>
+<text x="654" y="250" class="t-small" text-anchor="middle">call variants</text>
+<rect x="720" y="210" width="220" height="100" rx="10" class="box c-laptop"/>
+<text x="830" y="242" class="t-title" text-anchor="middle">Variants</text>
+<text x="830" y="267" class="t-mono" text-anchor="middle">.vcf</text>
+<text x="830" y="292" class="t-small" text-anchor="middle">where genomes differ</text>
+</svg>
+<figcaption>Each box is a kind of file. Each arrow is an analysis step that turns one into the next.</figcaption>
+</figure>

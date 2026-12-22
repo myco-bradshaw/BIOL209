@@ -1,0 +1,65 @@
+{%- comment -%} Reads, contigs and scaffolds diagram for the crash course tab. Uses the same styles as the cluster diagram. {%- endcomment -%}
+<figure class="cluster-diagram">
+<svg viewBox="0 0 960 400" role="img" aria-labelledby="cs-title cs-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="cs-title">From reads to contigs to a scaffold to a complete chromosome</title>
+<desc id="cs-desc">Overlapping reads are merged into three contigs. The contigs are ordered and joined into one scaffold, with runs of the letter N filling the gaps between them. When the gaps are filled with real sequence, the result is one complete chromosome.</desc>
+<text x="20" y="50" class="t-title">Reads</text>
+<text x="20" y="69" class="t-small">short, overlapping</text>
+<rect x="190" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="258" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="326" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="394" y="32" width="26" height="9" rx="3" class="box c-login"/>
+<rect x="212" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="280" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="348" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="200" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="268" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="336" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="404" y="64" width="16" height="9" rx="3" class="box c-login"/>
+<rect x="490" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="558" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="626" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="512" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="580" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="648" y="48" width="42" height="9" rx="3" class="box c-login"/>
+<rect x="500" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="568" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="636" y="64" width="54" height="9" rx="3" class="box c-login"/>
+<rect x="760" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="828" y="32" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="896" y="32" width="34" height="9" rx="3" class="box c-login"/>
+<rect x="782" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="850" y="48" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="770" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="838" y="64" width="62" height="9" rx="3" class="box c-login"/>
+<rect x="906" y="64" width="24" height="9" rx="3" class="box c-login"/>
+<text x="20" y="150" class="t-title">Contigs</text>
+<text x="20" y="169" class="t-small">no gaps inside</text>
+<rect x="190" y="135" width="230" height="34" rx="6" class="box c-compute"/>
+<text x="305" y="157" text-anchor="middle">contig 1</text>
+<rect x="490" y="135" width="200" height="34" rx="6" class="box c-compute"/>
+<text x="590" y="157" text-anchor="middle">contig 2</text>
+<rect x="760" y="135" width="170" height="34" rx="6" class="box c-compute"/>
+<text x="845" y="157" text-anchor="middle">contig 3</text>
+<text x="20" y="250" class="t-title">Scaffold</text>
+<text x="20" y="269" class="t-small">contigs + gaps</text>
+<path d="M390,231 Q455,190 520,231" fill="none" class="cd-line" stroke-dasharray="4 4"/>
+<rect x="420" y="235" width="70" height="34" class="box c-storage" stroke-dasharray="4 3"/>
+<text x="455" y="257" class="t-mono" text-anchor="middle">NNNN</text>
+<path d="M660,231 Q725,190 790,231" fill="none" class="cd-line" stroke-dasharray="4 4"/>
+<rect x="690" y="235" width="70" height="34" class="box c-storage" stroke-dasharray="4 3"/>
+<text x="725" y="257" class="t-mono" text-anchor="middle">NNNN</text>
+<text x="560" y="200" class="t-small" text-anchor="middle">read pairs or long reads that reach across</text>
+<rect x="190" y="235" width="230" height="34" rx="6" class="box c-compute"/>
+<text x="305" y="257" text-anchor="middle">contig 1</text>
+<rect x="490" y="235" width="200" height="34" rx="6" class="box c-compute"/>
+<text x="590" y="257" text-anchor="middle">contig 2</text>
+<rect x="760" y="235" width="170" height="34" rx="6" class="box c-compute"/>
+<text x="845" y="257" text-anchor="middle">contig 3</text>
+<text x="20" y="340" class="t-title">Complete</text>
+<text x="20" y="359" class="t-small">every gap filled</text>
+<rect x="190" y="325" width="740" height="34" rx="6" class="box c-sched"/>
+<text x="560" y="347" text-anchor="middle">one sequence per chromosome, no gaps (circular in most bacteria)</text>
+</svg>
+<figcaption>Reads are merged into contigs, contigs are joined into scaffolds, and filling the gaps completes the chromosome.</figcaption>
+</figure>
