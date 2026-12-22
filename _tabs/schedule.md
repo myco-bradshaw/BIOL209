@@ -9,7 +9,7 @@ Lectures meet **Tuesday & Friday**; labs meet **Wednesday (Sec. 901)** or **Thur
 
 | Week | Lectures (Tue / Fri) | Lab (Wed / Thu) |
 |:--|---|---|
-| **1**<br>Jan 19 / 22 | **Tue:** Introduction, syllabus & class structure<br>**Fri:** Genomics: introduction, challenges & implications | Jan 20–21<br>— |
+| **1**<br>Jan 19 / 22 | **Tue:** Introduction, syllabus & class structure<br>**Fri:** Genomics: introduction, challenges & implications | Jan 20–21<br>[Getting on the cluster & installing mamba]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}) |
 | **2**<br>Jan 26 / 29 | **Tue:** A review of DNA & RNA sequencing methods (I)<br>**Fri:** A review of DNA & RNA sequencing methods (II)<br><span class="due">Jan 26: add/drop deadline</span> | Jan 27–28<br>[UNIX challenge & submitting jobs to the cluster]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
 | **3**<br>Feb 2 / 5 | **Tue:** Computational challenges in genomics<br>**Fri:** Evaluating read quality | Feb 3–4<br>[FASTQ files & read quality]({% link _posts/2027-02-03-lab03-fastq-quality.md %}) |
 | **4**<br>Feb 9 / 12 | **Tue:** Short-read sequencing<br>**Fri:** Deduplicating, trimming & error correction<br><span class="due">Feb 9: pass/fail deadline</span> | Feb 10–11<br>[Improving Illumina read quality]({% link _posts/2027-02-10-lab04-illumina-cleanup.md %}) |

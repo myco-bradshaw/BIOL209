@@ -36,15 +36,9 @@ cd ~/genome_project
 ls
 ```
 
-### Set up mamba (once per semester)
+### Make this week's environment
 
-We install bioinformatics software with **mamba** into separate *environments* (see the [Cheatsheets]({{ '/cheatsheets/' | relative_url }}) tab). The first time only, run:
-
-```bash
-mamba shell init
-```
-
-then log out (`exit`) and log back in. Now make the environment for the next three labs. This takes a few minutes:
+You installed mamba in [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). Now make the environment for the next three labs. This takes a few minutes:
 
 ```bash
 mamba create -n qc -c conda-forge -c bioconda fastqc fastp multiqc seqkit nanoplot
@@ -52,7 +46,7 @@ mamba activate qc
 seqkit version      # should print a version number
 ```
 
-> If `mamba` is not found, email the ITS Help Desk (see [The cluster]({{ '/cluster/' | relative_url }}) tab) and tell your instructor; don't install your own copy of Miniconda.
+> If `mamba` is not found, go back to [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#when-it-doesnt-work) and finish the install first.
 {: .prompt-warning }
 
 ## Part 2: The UNIX challenge
