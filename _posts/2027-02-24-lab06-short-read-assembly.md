@@ -16,7 +16,7 @@ tags: [week 6, assembly, spades, unicycler, blobtoolkit]
 > 5. Find and remove contaminant sequences from an assembly.
 {: .prompt-info }
 
-> This is a big lab with several jobs that take hours. **Submit the Part 1 jobs at the start of lab**, then read ahead while they run. You will likely finish Parts 3–4 during group project time.
+> Several jobs in this lab take hours. **Submit the Part 1 jobs at the start of lab** and read ahead while they run. Finish Parts 3–4 before the week 7 lab, which uses your cleaned assembly.
 {: .prompt-warning }
 
 ## Set up
@@ -38,7 +38,7 @@ Every job script below goes in `~/genome_project/$SAMPLE/assembly`, and reads ar
 
 Most short-read assemblers build a *de Bruijn graph* by cutting reads into overlapping words of length *k* (k-mers). The choice of k matters. We'll assemble the **raw** and the **cleaned** reads with [SPAdes](https://github.com/ablab/spades) at three k values: 21, 47 and 121.
 
-That's six assemblies. Rather than six scripts, we'll use one **job array**: SLURM runs the script six times, and `$SLURM_ARRAY_TASK_ID` (0–5) tells each copy which one it is. Save as `spades_kmers.sh`:
+Instead of six scripts, use one **job array**: SLURM runs the script six times, and `$SLURM_ARRAY_TASK_ID` (0–5) identifies each run. Save as `spades_kmers.sh`:
 
 ```bash
 #!/bin/bash
@@ -192,7 +192,7 @@ samtools flagstat mapped.bam > mapped.flagstat.txt
 pileup.sh in=mapped.bam out=coverage_per_scaffold.txt > pileup_summary.txt 2>&1
 ```
 
-We'll learn more about BAM files later in the course.
+[The Crash Course]({{ '/data-formats/' | relative_url }}#sam-and-bam-aligned-reads) tab explains the BAM format.
 
 > **Questions**
 >
@@ -206,7 +206,7 @@ We'll learn more about BAM files later in the course.
 
 ### A quick sketch check
 
-Our cultures aren't axenic: other bacteria may have grown alongside the *Synechococcus*, so their DNA may be in our assembly. A **sketch** is a tiny fingerprint of all the k-mers in a genome (made by *hashing* them). Comparing your assembly's sketch to sketches of every genome in NCBI RefSeq shows within seconds what organisms it contains.
+Our cultures aren't axenic, so the assembly may contain DNA from other bacteria. A **sketch** is a compact, hashed summary of a genome's k-mers. Comparing your assembly's sketch with those of NCBI RefSeq genomes shows within seconds which organisms it contains.
 
 BBMap's `sendsketch.sh` sends the sketch to a public server, so run it **on the login node** (compute nodes may not reach the internet). It takes a few seconds:
 
@@ -222,7 +222,7 @@ The columns are: **WKID** weighted k-mer identity, **KID** k-mer identity, **ANI
 > {: start="8"}
 > 8. Which **genera** have the highest WKID scores?
 > 9. What is your assembly's WKID against *Synechococcus*?
-> 10. Summarise what this tells you about your assembly.
+> 10. Summarize what this tells you about your assembly.
 {: .prompt-question }
 
 ## Part 4: Finding contaminant scaffolds with BlobToolKit
@@ -306,7 +306,7 @@ blobtools filter --summary summary.json --table blob_table.tsv blobdir
 
 Copy the PNG files to your laptop with `scp`.
 
-**The blob plot** has one circle per scaffold: GC content along the bottom, coverage up the side (log scale), circle size = scaffold length, colour = phylum. Scaffolds from one genome cluster together at similar GC and coverage; contaminants sit apart. The histograms along the edges sum scaffold length by GC and by coverage. **The cumulative plot** shows how much of the assembly's total length each phylum makes up.
+**The blob plot** has one circle per scaffold: GC content along the bottom, coverage up the side (log scale), circle size = scaffold length, color = phylum. Scaffolds from one genome cluster together at similar GC and coverage; contaminants sit apart. The histograms along the edges sum scaffold length by GC and by coverage. **The cumulative plot** shows how much of the assembly's total length each phylum makes up.
 
 > **Questions**
 >
@@ -356,7 +356,7 @@ sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 > 19. Before running it, how would you build a list of cyanobacterial scaffold names from `blob_table.tsv` using `grep` and `cut` in a pipe? Write the command.
 > 20. Give the stats of your cleaned assembly (scaffolds, total length, GC, N50, L90) next to those of `best_assembly.fasta`.
 > 21. What does `sendsketch.sh` say about the cleaned assembly? Is the contamination gone?
-> 22. Summarise your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
+> 22. Summarize your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
 {: .prompt-question }
 
 > **What we saw last year.** In 2026, the cyanobacterial part of most isolates came out at about 2.4–2.5 Mb in 30–60 Unicycler scaffolds. S165 was the exception: more than 6 Mb in total, which is far too big for one *Synechococcus* genome, so it likely carries a close relative or several strains. Long reads (week 8) are the next step for cases like that.
@@ -368,4 +368,4 @@ Submit on **Canvas**: answers to questions 1–22 with your commands, the tables
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence). The 2026 version of this lab used BlobTools v1.</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used BlobTools v1.</small>

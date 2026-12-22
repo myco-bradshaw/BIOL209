@@ -49,7 +49,7 @@ We use the **Monarch Genomic DNA Purification Kit** (NEB T3010). The full manual
 > Pre-heated elution buffer raises yield by about 20–40% and removes the need for a second elution. The elution buffer (10 mM Tris-Cl pH 9.0, 0.1 mM EDTA) protects DNA well for long-term storage.
 {: .prompt-info }
 
-## How much DNA did you get?
+## DNA yield and purity
 
 ### Qubit (concentration of double-stranded DNA)
 
@@ -96,4 +96,4 @@ Submit a short report on **Canvas** with:
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence) and the NEB Monarch Genomic DNA Purification Kit manual.</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license) and the NEB Monarch Genomic DNA Purification Kit manual.</small>

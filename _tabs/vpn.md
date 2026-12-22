@@ -4,13 +4,13 @@ icon: fas fa-shield-halved
 order: 6
 ---
 
-To reach the cluster from home, or anywhere else off campus, you first connect to Clark's **VPN**. This page explains what it is, how to install it, and how to log in each time.
+Off campus, you must connect to Clark's **VPN** before you can reach the cluster.
 
 {% include vpn-diagram.html %}
 
 ## What is a VPN?
 
-A *virtual private network* makes an encrypted tunnel over the internet between your laptop and Clark's network. While it's connected, your laptop can use campus-only resources as if you were on campus.
+A *virtual private network* is an encrypted tunnel between your laptop and Clark's network. It gives you access to campus-only resources.
 
 Clark's VPN app is called **GlobalProtect**, made by Palo Alto Networks. Clark faculty, staff and currently enrolled students can use it.
 
@@ -38,7 +38,7 @@ Clark's VPN app is called **GlobalProtect**, made by Palo Alto Networks. Clark f
 
 ### Mac
 
-Clark's instructions only spell out the Windows installer, so steps 3 to 5 follow Palo Alto's guide. The wording may differ a little on your version of macOS.
+Clark documents only the Windows installer, so steps 3 to 5 follow Palo Alto's guide. Wording may vary by macOS version.
 
 1. In a browser, go to <https://vpn.clarku.edu>.
 2. Log in with your **full Clark email address** and usual password, plus MFA if asked.
@@ -57,7 +57,7 @@ ITS doesn't officially support these, but they can work.
 
 1. Connect to the internet as usual.
 2. Click the GlobalProtect globe icon.
-   - **Windows:** click the **^** caret at the bottom right of the screen, then the grey globe.
+   - **Windows:** click the **^** caret at the bottom right of the screen, then the gray globe.
    - **Mac:** it's in the menu bar at the top right of the screen.
 3. Enter the portal address and click **Connect**:
 
@@ -88,7 +88,7 @@ Click the GlobalProtect icon and choose **Disconnect**. If you don't see it ther
 
 Jobs you submitted with `sbatch` keep running on the cluster after you disconnect. An open `ssh` session won't survive, so save your work first.
 
-## When it doesn't work
+## Troubleshooting
 
 | Symptom | What to do |
 |---|---|

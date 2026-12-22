@@ -8,7 +8,7 @@ Sequence, assemble, and annotate real *Synechococcus* genomes on the Clark Unive
 
 ## Welcome
 
-Welcome to *The Genome Project*! This site is your guide for the semester. It holds the course syllabus, the weekly schedule, the step-by-step lab tutorials, and lecture slides.
+This site holds the syllabus, weekly schedule, lab tutorials and lecture slides.
 
 Readings, assignment submissions, grades, and announcements are on **Canvas**.
 

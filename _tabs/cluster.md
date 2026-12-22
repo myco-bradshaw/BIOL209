@@ -8,15 +8,15 @@ All of our analyses run on the Clark University high-performance computing clust
 
 {% include cluster-diagram.html %}
 
-## The big idea
+## How a job runs
 
 1. You **log in** to the *login node* from your laptop with `ssh`.
 2. On the login node you write a **job script**: a bash script that says what to run and what resources it needs.
-3. You hand the script to **SLURM** with `sbatch`. SLURM puts it in a queue.
+3. You submit the script with `sbatch`, and **SLURM** queues it.
 4. When enough CPUs and memory are free, SLURM **runs the job on a compute node**. You can log out and it keeps going.
 5. Output goes to files on **shared storage**, which you read back from the login node.
 
-> The login node is shared by everyone. Don't run assemblies, alignments or anything that takes more than a minute or two on it. Put it in a job script instead.
+> The login node is shared. Submit assemblies, alignments and anything longer than a minute or two as a job.
 {: .prompt-danger }
 
 ## Logging in
@@ -64,7 +64,7 @@ A *partition* is a set of nodes with its own time limit. Clark's partitions are 
 
 | Partition | Time limit | Max nodes | Max CPUs | Max GPUs | Max memory (one node) |
 |---|---|---|---|---|---|
-| `short-cpu` (default) | 1 hour | no limit | 64 | — | 512 GB |
+| `short-cpu` | 1 hour | no limit | 64 | — | 512 GB |
 | `day-long-cpu` | 1 day | no limit | 64 | — | 512 GB |
 | `week-long-cpu` | 7 days | 8 | 64 | — | 512 GB |
 | `month-long-cpu` | 30 days | 4 | 64 | — | 512 GB |
@@ -78,7 +78,7 @@ A *partition* is a set of nodes with its own time limit. Clark's partitions are 
 | `*-preempt-gpu` | same as regular | no limit | 64 more | 4 more | 512 GB |
 | `bio` (restricted) | no limit | 1 | 128 | — | 1 TB |
 
-Where these come from: the partitions don't cap CPUs or memory themselves (except `interactive-*`: 16 CPUs and 64 GB). The 64 CPUs and 4 GPUs are your per-user limit, and memory is capped by the biggest node: 512 GB on `node17` or `gpu3`. Most CPU nodes have 128 GB, so a job asking for more than that can only run on the few bigger nodes and may wait longer.
+The 64-CPU and 4-GPU maximums are your per-user limit, and 512 GB is the memory of the largest nodes (`node17` and `gpu3`). Only `interactive-*` sets lower caps of its own. Most CPU nodes have 128 GB, so larger requests may wait longer.
 
 Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
 
@@ -95,9 +95,9 @@ Every normal queue has a `-preempt` twin with the same time limit:
 
 Use one by naming it, for example `#SBATCH --partition=short-preempt-cpu`.
 
-Usage in the preempt queues is **counted separately** from your normal allowance, so you can be using all {{ site.data.cluster.user_caps.cpus }} of your normal CPUs and run up to another {{ site.data.cluster.user_caps.cpus }} CPUs in preempt queues at the same time. This lets you use hardware that would otherwise sit idle.
+Usage in the preempt queues is **counted separately** from your normal allowance, so you can be using all {{ site.data.cluster.user_caps.cpus }} of your normal CPUs and run up to another {{ site.data.cluster.user_caps.cpus }} CPUs in preempt queues at the same time.
 
-The catch: **a preempt job can be stopped at any time.** If a regular job needs the hardware your preempt job is on and there's no room elsewhere:
+**A preempt job can be stopped at any time.** If a regular job needs its hardware and there is no room elsewhere:
 
 1. Your job gets a termination signal and has **60 seconds** to exit before it is forcibly stopped.
 2. It is automatically put back at the **end of the queue** and later **restarts from the very beginning**. Nothing is saved or resumed unless your own code does that.
@@ -108,9 +108,6 @@ The catch: **a preempt job can be stopped at any time.** If a regular job needs 
 | Tools that checkpoint (save progress regularly) and can pick up where they left off | Anything with a deadline: you can't predict when it will finish |
 | Many small independent jobs, such as a job array over samples | Jobs that write half-finished output files other steps depend on |
 
-> Want something done by a deadline? Use the normal queues. Treat preempt queues as a bonus for work that can safely start over.
-{: .prompt-tip }
-
 ## Storage
 
 | Space | Path | Quota | What goes here |
@@ -119,7 +116,7 @@ The catch: **a preempt job can be stopped at any time.** If a regular job needs 
 | **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
 {% endfor %}
 
-> There are no per-user quotas, so it's on all of us to share the space. Disk space is tight: `/home` is 124 TB but over 90% full, and `/scratch` is only 500 GB for everyone. Link to the raw reads instead of copying them, delete intermediate files you won't need, and empty your `/scratch` folder when a job finishes.
+> There are no per-user quotas, and space is tight: `/home` is over 90% full and `/scratch` holds 500 GB for everyone. Link to raw reads instead of copying them, delete intermediate files, and empty your `/scratch` folder when a job finishes.
 {: .prompt-warning }
 
 Check how much space you're using with `du -sh ~` (your home folder) or `du -sh *` (each item in the current folder), and how full a disk is with `df -h /home /scratch`.
@@ -184,7 +181,7 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 | `--dependency` | Wait for another job before starting | `--dependency=afterok:123456` |
 | `--gres` | GPUs, with a `-gpu` partition | `--gres=gpu:1` or `--gres=gpu:A30:1` |
 
-**How much to ask for?** Start modestly, check what the job really used with `seff` or `sacct` (below), then adjust. Asking for far more than you need makes your job wait longer in the queue and blocks your classmates.
+**How much to ask for?** Start small, check actual use with `seff` or `sacct` (below), then adjust. Oversized requests wait longer and block other users.
 
 ## Commands you will use every week
 
@@ -219,7 +216,7 @@ What you'll see in the `ST` column of `squeue` or the `State` column of `sacct`:
 | `CA` | Cancelled | You (or an admin) cancelled it |
 | `PR` / requeued | Preempted | A `-preempt-` job was bumped by a regular job and sent back to the queue |
 
-## Handy variables inside a job
+## SLURM variables
 
 SLURM sets these while your job runs, so your script can use them.
 
@@ -258,7 +255,7 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
       --html trimmed/${SAMPLE}_fastp.html
 ```
 
-## When a job goes wrong
+## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|

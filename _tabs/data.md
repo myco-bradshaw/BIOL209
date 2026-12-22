@@ -4,9 +4,9 @@ icon: fas fa-database
 order: 7
 ---
 
-Everything you need to know about the sequencing data for our *Synechococcus* genomes: where it lives, what's in it, and how to work with it on the cluster.
+Where our *Synechococcus* sequencing data is stored, what it contains, and how to use it on the cluster.
 
-> Data files are kept on the cluster, not on this website. The raw reads are far too large to download to a laptop, and all analyses run on the cluster anyway.
+> Data files stay on the cluster. Don't download the raw reads; they are too large for a laptop.
 {: .prompt-info }
 
 ## Where the data lives
@@ -45,7 +45,7 @@ Some tools need large databases. They are downloaded once for the whole class; *
 
 ## Getting the data into your workspace
 
-Don't copy the raw reads; they're large and everyone would end up with their own duplicate. Make a *symbolic link* instead, which acts like a shortcut to the original file:
+Don't copy the raw reads. Make a *symbolic link*, a shortcut to the original file:
 
 ```bash
 # Go to your project folder
@@ -59,7 +59,7 @@ ln -s /home/abradshaw/course_data/raw_data/STRAIN/*.fastq.gz raw_data/
 ls -lh raw_data/
 ```
 
-Then check that the files arrived intact by comparing checksums with the ones the instructor provides:
+To confirm the files are intact, compare their checksums with the ones the instructor provides:
 
 ```bash
 md5sum raw_data/*.fastq.gz
