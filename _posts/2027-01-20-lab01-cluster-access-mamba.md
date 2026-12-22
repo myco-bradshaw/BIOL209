@@ -10,11 +10,12 @@ tags: [week 1, unix, mamba]
 > **Objectives**
 >
 > 1. Get an account on Clark's high-performance computing (HPC) cluster and log in.
-> 2. Install **mamba**, the program we use to install all our other software.
-> 3. Create software environments, move between them, and delete them.
+> 2. Learn how the cluster is laid out: its nodes, partitions and storage.
+> 3. Install **mamba**, the program we use to install all our other software.
+> 4. Create software environments, move between them, and delete them.
 {: .prompt-info }
 
-> **Do Part 1 before lab.** ITS has to set up your account, and you can't do Parts 2–5 without it.
+> **Do Part 1 before lab.** ITS has to set up your account, and you can't do the rest without it.
 {: .prompt-warning }
 
 ## Part 1: Request a cluster account
@@ -68,7 +69,29 @@ Try these now. They should be familiar from Introduction to Bioinformatics.
 > Press **Tab** to finish a file name for you, the **up arrow** to bring back your last command, and **Ctrl-C** to stop a command that's running.
 {: .prompt-tip }
 
-## Part 3: Install mamba with Miniforge
+## Part 3: Tour the cluster
+
+Open [The cluster]({{ '/cluster/' | relative_url }}) tab next to your terminal. You'll come back to that page all semester, so take a few minutes now to learn what's on it.
+
+1. **Start with the diagram** at the top, then read [The big idea]({{ '/cluster/' | relative_url }}#the-big-idea). Find the login node, where you are now, and the compute nodes, where your jobs will run.
+2. **Look at [The machines]({{ '/cluster/' | relative_url }}#the-machines).** Compare the cores and memory of a CPU node with your own laptop.
+3. **Read the first table under [Partitions]({{ '/cluster/' | relative_url }}#partitions).** A partition is a group of nodes with a time limit. Find the default one and how long a job can run in it. You can skip the preempt queues for now.
+4. **Read [Storage]({{ '/cluster/' | relative_url }}#storage).** Note what belongs in your home folder and what belongs in scratch.
+5. **Skim [Commands you will use every week]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week)** and [When a job goes wrong]({{ '/cluster/' | relative_url }}#when-a-job-goes-wrong). You don't need to memorize them, just remember that they're there.
+
+Now look at the real thing. These commands only show information, so they're safe to run on the login node:
+
+```bash
+hostname               # the computer you're on
+sinfo -s               # each partition, its time limit and its nodes
+squeue                 # everyone's jobs right now
+squeue -u $USER        # your jobs: none yet
+df -h /home /scratch   # how full the shared disks are
+```
+
+In `squeue`, the `ST` column shows `R` for running jobs and `PD` for jobs waiting their turn. Next week, one of them will be yours.
+
+## Part 4: Install mamba with Miniforge
 
 **Mamba** downloads bioinformatics programs, along with everything they depend on, and installs them in your own home folder. You don't need an administrator. **Miniforge** is the free installer that gives you mamba. You do this part once.
 
@@ -138,7 +161,7 @@ rm ~/Miniforge3-*.sh
 
 Log out and back in once more. The `(base)` is gone from your prompt.
 
-## Part 4: Work with environments
+## Part 5: Work with environments
 
 An **environment** is a separate folder of software that you can switch on and off. Different tools often need different versions of the same dependency. Giving them separate environments stops them from breaking each other.
 
@@ -256,7 +279,7 @@ Disk space on the cluster is shared and tight, so remove environments you've fin
 
 Keep `practice` for the questions below. All of these commands are also on the [Cheatsheets]({{ '/cheatsheets/' | relative_url }}#conda-and-mamba) tab.
 
-## Part 5: Questions
+## Part 6: Questions
 
 > **Questions**
 >
@@ -266,11 +289,14 @@ Keep `practice` for the questions below. All of these commands are also on the [
 > 4. Make an environment called `reads` that contains `fastp`. Give the command you used and the version of `fastp` you got, then delete the environment.
 > 5. A classmate installed SeqKit yesterday, but today gets `seqkit: command not found`. What is the most likely reason, and what should they type?
 > 6. Why do we make separate environments instead of installing everything into `base`?
+> 7. Paste the output of `sinfo -s`. Which partition is the default, and what is its time limit? (Hint: look for the `*`.)
+> 8. Your job needs 200 GB of memory. Which CPU nodes could run it?
+> 9. Where would you keep your scripts, and where would you put large temporary files while a job runs? Why?
 {: .prompt-question }
 
 ## What to turn in
 
-Submit one document on **Canvas** with your answers to questions 1–6. Next week you'll build the first environment for our real data and submit your first job.
+Submit one document on **Canvas** with your answers to questions 1–9. Next week you'll build the first environment for our real data and submit your first job.
 
 ## When it doesn't work
 
