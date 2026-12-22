@@ -42,8 +42,8 @@ ls -l raw_data/
 #SBATCH --output=../../logs/%x_%j.out
 #SBATCH --error=../../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate qc
 
 SAMPLE=S165                                   # CHANGE to your isolate
@@ -84,8 +84,8 @@ Assembling by hand would mean: SPAdes for the short reads, `miniasm` and `racon`
 #SBATCH --output=../../logs/%x_%j.out
 #SBATCH --error=../../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate assembly
 
 SAMPLE=S165                                   # CHANGE to your isolate

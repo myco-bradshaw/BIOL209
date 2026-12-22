@@ -55,8 +55,8 @@ Save as `annotation/bakta.sh`:
 #SBATCH --output=../../logs/%x_%j.out
 #SBATCH --error=../../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate bakta
 
 SAMPLE=S165                                   # CHANGE to your isolate

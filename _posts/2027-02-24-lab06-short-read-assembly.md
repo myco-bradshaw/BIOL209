@@ -51,8 +51,8 @@ That's six assemblies. Rather than six scripts, we'll use one **job array**: SLU
 #SBATCH --output=../../logs/%x_%A_%a.out
 #SBATCH --error=../../logs/%x_%A_%a.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate assembly
 
 SAMPLE=S165                                   # CHANGE to your isolate
@@ -123,8 +123,8 @@ Testing k by hand is slow. [Unicycler](https://github.com/rrwick/Unicycler) is a
 #SBATCH --output=../../logs/%x_%A_%a.out
 #SBATCH --error=../../logs/%x_%A_%a.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate assembly
 
 SAMPLE=S165                                   # CHANGE to your isolate
@@ -175,8 +175,8 @@ Map the cleaned reads back to your assembly to see how deeply each part is cover
 #SBATCH --output=../../logs/%x_%j.out
 #SBATCH --error=../../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate assembly
 
 SAMPLE=S165                                   # CHANGE to your isolate
@@ -253,8 +253,8 @@ This is the slowest step (a few hours). Save as `blast_nt.sh`:
 #SBATCH --output=../../logs/%x_%j.out
 #SBATCH --error=../../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate btk
 
 DB=/home/abradshaw/course_data/databases

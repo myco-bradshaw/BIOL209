@@ -106,8 +106,8 @@ Make a file called `stats_job.sh` with `nano stats_job.sh` and paste this in:
 #SBATCH --output=../logs/%x_%j.out
 #SBATCH --error=../logs/%x_%j.err
 
-set -euo pipefail
 source ~/.bashrc
+set -euo pipefail
 mamba activate qc
 
 echo "Running on $(hostname)"
