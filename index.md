@@ -1,7 +1,6 @@
 ---
-title: Course info
-icon: fas fa-circle-info
-order: 0
+layout: home
+title: The Genome Project
 ---
 
 Sequence, assemble, and annotate real *Synechococcus* genomes on the Clark University cluster.

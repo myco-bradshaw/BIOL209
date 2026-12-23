@@ -18,7 +18,7 @@ Lectures meet **Tuesday & Friday**; labs meet **Wednesday (Sec. 901)** or **Thur
 | **7**<br>Mar 2 / 5 | **Tue:** Genome annotation & gene prediction<br>**Fri:** Genome annotation & gene prediction (cont.)<br><span class="due">Fri Mar 5: project proposal due</span> | Mar 3–4<br>[Gene prediction & annotation]({% link _posts/2027-03-03-lab07-annotation.md %}) |
 | **Mar 8–12** | **Spring break, no classes** |  |
 | **8**<br>Mar 16 / 19 | **Tue:** Comparative genomics 1: orthology methods<br>**Fri:** Comparative genomics 1 (cont.) | Mar 17–18<br>[Nanopore reads & hybrid assembly]({% link _posts/2027-03-17-lab08-hybrid-assembly.md %}) |
-| **9**<br>Mar 23 / 26 | **Tue:** Comparative genomics 2: alignment to reference genomes & variant calling<br>**Fri:** Comparative genomics 2 (cont.) | Mar 24–25<br><mark>[Lab topic TBD]</mark> |
+| **9**<br>Mar 23 / 26 | **Tue:** Comparative genomics 2: alignment to reference genomes & variant calling<br>**Fri:** Comparative genomics 2 (cont.) | Mar 24–25<br>[Comparing genomes]({% link _posts/2027-03-24-lab09-comparative-genomics.md %}) |
 | **10**<br>Mar 30 / Apr 2 | Journal club | Mar 31–Apr 1<br>Group project time |
 | **11**<br>Apr 6 / 9 | Journal club | Apr 7–8<br>Group project time |
 | **12**<br>Apr 13 / 16 | Journal club | Apr 14–15<br>Group project time |
