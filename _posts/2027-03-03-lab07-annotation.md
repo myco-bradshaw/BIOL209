@@ -11,12 +11,15 @@ tags: [week 7, annotation, bakta]
 >
 > 1. Predict and annotate the genes in your assembled genome.
 > 2. Understand the standard annotation file formats.
-> 3. Summarise an annotation from the command line.
+> 3. Summarize an annotation from the command line.
 {: .prompt-info }
 
-Once a genome is assembled we need to find out **where the genes are** (gene prediction) and **what they do** (functional annotation). Bacterial annotation combines *ab initio* gene finders, which spot genes from sequence signals such as start and stop codons, with homology searches against databases of known proteins and RNAs.
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
 
-We'll use [Bakta](https://github.com/oschwengers/bakta), a current, well-maintained bacterial annotation pipeline. It finds tRNAs, rRNAs, other non-coding RNAs, CRISPR arrays and protein-coding genes, then names the proteins by matching them against large reference databases.
+Annotation identifies **where the genes are** (gene prediction) and **what they do** (functional annotation). Bacterial annotation combines *ab initio* gene finders, which spot genes from sequence signals such as start and stop codons, with homology searches against databases of known proteins and RNAs.
+
+We'll use [Bakta](https://github.com/oschwengers/bakta), a bacterial annotation pipeline. It finds tRNAs, rRNAs, other non-coding RNAs, CRISPR arrays and protein-coding genes, then names the proteins by matching them against large reference databases.
 
 ## Set up
 
@@ -77,7 +80,7 @@ sbatch bakta.sh
 
 It usually finishes within an hour or two.
 
-## What did Bakta make?
+## Bakta output files
 
 ```bash
 ls -lh bakta_S165/                            # CHANGE to your isolate
@@ -106,7 +109,7 @@ ls -lh bakta_S165/                            # CHANGE to your isolate
 > 6. Include the circular genome plot (`.png`) and describe what it shows.
 {: .prompt-question }
 
-## Summarise the gene functions
+## Summarize the gene functions
 
 The 8th column of the `.tsv` file is the product (the predicted function). Count how often each one appears:
 
@@ -119,7 +122,7 @@ head -20 gene_counts.txt
 >
 > {: start="7"}
 > 7. What is the most common annotation?
-> 8. What is the most common annotation that is **not** a hypothetical or uncharacterised protein?
+> 8. What is the most common annotation that is **not** a hypothetical or uncharacterized protein?
 > 9. What are the five most common annotations in your genome? Do any make sense for a photosynthetic marine bacterium?
 > 10. What percentage of your proteins are hypothetical?
 {: .prompt-question }
@@ -138,8 +141,8 @@ Pick **three** proteins at random from `bakta_S165/S165.hypotheticals.faa` (`seq
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–13 with your commands, the file table and the genome plot.
+Submit on **Canvas**: your recorded work, answers to questions 1–13 with your commands, the file table and the genome plot.
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence). The 2026 version of this lab used Prokka.</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used Prokka.</small>

@@ -15,6 +15,9 @@ tags: [week 1, unix, mamba]
 > 4. Create software environments, move between them, and delete them.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 > **Do Part 1 before lab.** ITS has to set up your account, and you can't do the rest without it.
 {: .prompt-warning }
 
@@ -45,7 +48,7 @@ ssh your_username@{{ site.data.cluster.login_address }}
 ```
 
 - **The first time**, `ssh` says it can't establish the authenticity of the host and asks if you want to continue. Type `yes`. It remembers the cluster after that.
-- **When you type your password, nothing appears on the screen**, not even dots. That's normal. Type it and press Enter.
+- **Your password doesn't appear as you type it.** Type it and press Enter.
 
 When your prompt changes to something like `[your_username@{{ site.data.cluster.login_host }} ~]$`, you're on the cluster. Everything you type now runs there, not on your laptop. To leave, type `exit`.
 
@@ -71,15 +74,15 @@ Try these now. They should be familiar from Introduction to Bioinformatics.
 
 ## Part 3: Tour the cluster
 
-Open [The cluster]({{ '/cluster/' | relative_url }}) tab next to your terminal. You'll come back to that page all semester, so take a few minutes now to learn what's on it.
+Open [The cluster]({{ '/cluster/' | relative_url }}) tab next to your terminal. You will use it all semester.
 
-1. **Start with the diagram** at the top, then read [The big idea]({{ '/cluster/' | relative_url }}#the-big-idea). Find the login node, where you are now, and the compute nodes, where your jobs will run.
+1. **Start with the diagram** at the top, then read [How a job runs]({{ '/cluster/' | relative_url }}#how-a-job-runs). Find the login node, where you are now, and the compute nodes, where your jobs will run.
 2. **Look at [The machines]({{ '/cluster/' | relative_url }}#the-machines).** Compare the cores and memory of a CPU node with your own laptop.
-3. **Read the first table under [Partitions]({{ '/cluster/' | relative_url }}#partitions).** A partition is a group of nodes with a time limit. Find the default one and how long a job can run in it. You can skip the preempt queues for now.
+3. **Read the first table and the callouts under [Partitions]({{ '/cluster/' | relative_url }}#partitions).** A partition is a group of nodes with a time limit. Find the default one and how long a job can run in it. You can skip the preempt queues for now.
 4. **Read [Storage]({{ '/cluster/' | relative_url }}#storage).** Note what belongs in your home folder and what belongs in scratch.
-5. **Skim [Commands you will use every week]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week)** and [When a job goes wrong]({{ '/cluster/' | relative_url }}#when-a-job-goes-wrong). You don't need to memorize them, just remember that they're there.
+5. **Skim [Commands you will use every week]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week)** and [Troubleshooting]({{ '/cluster/' | relative_url }}#troubleshooting).
 
-Now look at the real thing. These commands only show information, so they're safe to run on the login node:
+These commands only display information, so they are safe to run on the login node:
 
 ```bash
 hostname               # the computer you're on
@@ -89,11 +92,11 @@ squeue -u $USER        # your jobs: none yet
 df -h /home /scratch   # how full the shared disks are
 ```
 
-In `squeue`, the `ST` column shows `R` for running jobs and `PD` for jobs waiting their turn. Next week, one of them will be yours.
+In `squeue`, the `ST` column shows `R` for running jobs and `PD` for pending jobs.
 
 ## Part 4: Install mamba with Miniforge
 
-**Mamba** downloads bioinformatics programs, along with everything they depend on, and installs them in your own home folder. You don't need an administrator. **Miniforge** is the free installer that gives you mamba. You do this part once.
+**Mamba** installs bioinformatics programs and their dependencies in your home folder, without administrator rights. **Miniforge** is the installer that provides it. You do this part once.
 
 ### 1. Check that you don't already have it
 
@@ -128,7 +131,7 @@ The installer stops to ask you things:
 | `Miniforge3 will now be installed into this location` | Press Enter to accept `miniforge3` in your home folder |
 | `Proceed with initialization?` | Type **`yes`** |
 
-> **Don't just press Enter at the last question.** The default answer is `no`, and then your shell won't be able to find mamba. If that happens, see [When it doesn't work](#when-it-doesnt-work).
+> **Don't just press Enter at the last question.** The default answer is `no`, and then your shell won't be able to find mamba. If that happens, see [Troubleshooting](#troubleshooting).
 {: .prompt-warning }
 
 ### 4. Log out and back in
@@ -163,7 +166,7 @@ Log out and back in once more. The `(base)` is gone from your prompt.
 
 ## Part 5: Work with environments
 
-An **environment** is a separate folder of software that you can switch on and off. Different tools often need different versions of the same dependency. Giving them separate environments stops them from breaking each other.
+An **environment** is a separate folder of software that you activate when you need it. Tools often need different versions of the same dependency, and separate environments prevent conflicts.
 
 `base` is the environment that holds mamba itself. **Leave it alone:** always install tools into an environment you made.
 
@@ -275,7 +278,7 @@ mamba env remove -n python310
 mamba env list
 ```
 
-Disk space on the cluster is shared and tight, so remove environments you've finished with. Now and then, `mamba clean --all` clears out old downloads too. Your environments keep working.
+Disk space is tight, so remove environments you've finished with. `mamba clean --all` also clears old downloads without affecting your environments.
 
 Keep `practice` for the questions below. All of these commands are also on the [Cheatsheets]({{ '/cheatsheets/' | relative_url }}#conda-and-mamba) tab.
 
@@ -296,9 +299,9 @@ Keep `practice` for the questions below. All of these commands are also on the [
 
 ## What to turn in
 
-Submit one document on **Canvas** with your answers to questions 1–9. Next week you'll build the first environment for our real data and submit your first job.
+Submit one document on **Canvas** with your recorded work and your answers to questions 1–9. Next week you'll build the first environment for our real data and submit your first job.
 
-## When it doesn't work
+## Troubleshooting
 
 | Symptom | What to do |
 |---|---|

@@ -25,7 +25,7 @@ More: [all Posit cheatsheets](https://posit.co/resources/cheatsheets/) · [text 
 
 ## Conda and mamba
 
-Conda installs bioinformatics software into separate *environments*. In this course we use **mamba**, a faster drop-in replacement for conda that takes the same commands. If you see `conda` in a tutorial online, you can type `mamba` instead.
+Conda installs bioinformatics software into separate *environments*. We use **mamba**, a faster replacement that takes the same commands. Where a tutorial says `conda`, type `mamba`.
 
 - [Official conda cheat sheet](https://docs.conda.io/projects/conda/en/stable/user-guide/cheatsheet.html)
 - [Mamba user guide](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) and [micromamba user guide](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html)

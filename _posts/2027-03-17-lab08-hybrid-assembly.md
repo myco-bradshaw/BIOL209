@@ -9,13 +9,16 @@ tags: [week 8, nanopore, assembly, unicycler]
 
 > **Objectives**
 >
-> 1. Summarise a Nanopore long-read dataset.
+> 1. Summarize a Nanopore long-read dataset.
 > 2. Understand the advantages of hybrid genome assemblies.
 > 3. Build a hybrid assembly with Unicycler.
 > 4. Compare it with your short-read assembly and clean it of contaminants.
 {: .prompt-info }
 
-Long reads give an assembler long stretches to anchor and join fragments, so in theory we get **fewer, longer scaffolds** and a more complete genome. But Nanopore reads have a higher error rate than Illumina reads, and there are fewer of them. A **hybrid assembly** uses both: the long reads for structure, the short reads for accuracy.
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
+Long reads can join fragments that short reads leave separate, giving **fewer, longer scaffolds**. Nanopore reads have a higher error rate than Illumina reads, however, and we have fewer of them. A **hybrid assembly** uses both: long reads for structure, short reads for accuracy.
 
 ## Set up
 
@@ -30,7 +33,7 @@ ls -l raw_data/
 
 ## Part 1: What did our Nanopore run produce?
 
-[NanoPlot](https://github.com/wdecoster/NanoPlot) summarises long reads: how many, how long, how good. It's in your `qc` environment. Save as `hybrid/nanoplot.sh`:
+[NanoPlot](https://github.com/wdecoster/NanoPlot) summarizes long reads: how many, how long, how good. It's in your `qc` environment. Save as `hybrid/nanoplot.sh`:
 
 ```bash
 #!/bin/bash
@@ -72,7 +75,7 @@ If the MinION run report (`report_*.pdf` or `.html`) is in your isolate's data f
 
 ## Part 2: Hybrid assembly with Unicycler
 
-Assembling by hand would mean: SPAdes for the short reads, `miniasm` and `racon` to bridge the short-read contigs with long reads, then `bwa` and `pilon` to correct errors. Unicycler, which you used in week 6, runs all of that for bacterial genomes when you give it long reads with `-l`. Save as `hybrid/unicycler_hybrid.sh`:
+Given long reads with `-l`, Unicycler builds a hybrid assembly: SPAdes assembles the short reads, then `miniasm` and `racon` help bridge the contigs with long reads. Save as `hybrid/unicycler_hybrid.sh`:
 
 ```bash
 #!/bin/bash
@@ -166,8 +169,8 @@ sbatch map_reads.sh
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–11 with your commands, the tables and your plots.
+Submit on **Canvas**: your recorded work, answers to questions 1–11 with your commands, the tables and your plots.
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence).</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

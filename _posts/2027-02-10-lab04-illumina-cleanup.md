@@ -10,14 +10,17 @@ tags: [week 4, fastp, trimming, illumina]
 > **Objectives**
 >
 > 1. Understand quality control (QC) for sequencing experiments.
-> 2. Recognise common errors in Illumina reads.
+> 2. Recognize common errors in Illumina reads.
 > 3. Propose a fix for each problem.
 > 4. Clean reads with `fastp` and check the result.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 ## The problems we found
 
-Last week the FastQC reports showed several things that could give a poor assembly, errors in some sequences, over-represented regions or contaminants. In past years the S166 reads, for example, had:
+Last week's FastQC reports showed problems that can degrade an assembly. In past years, for example, the S166 reads had:
 
 - a high percentage of **adapter** sequence at the ends of the R2 reads
 - **lower quality in the last 5–7 bases** of the reads
@@ -97,7 +100,7 @@ multiqc --force --outdir qc/compare qc/raw qc/clean
 sbatch fastp_clean.sh
 ```
 
-> The example above removes adapters and drops reads shorter than 100 bp, and nothing else. Your job is to decide what else your reads need, with numbers you can justify (how many bases, which quality threshold, which minimum length).
+> This example only removes adapters and drops reads shorter than 100 bp. Decide what else your reads need and justify each value (bases trimmed, quality threshold, minimum length).
 {: .prompt-warning }
 
 > Try settings quickly before the full run: make a small test file with `zcat raw_data/${SAMPLE}_R1.fastq.gz | head -400000 > test_R1.fq` (and the same for R2), then run fastp on those in an interactive session (`srun --partition=interactive-cpu --cpus-per-task=4 --mem=4G --time=01:00:00 --pty bash`).
@@ -117,8 +120,8 @@ Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to you
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–7, the fastp HTML report and your comparison MultiQC report.
+Submit on **Canvas**: your recorded work, answers to questions 1–7, the fastp HTML report and your comparison MultiQC report.
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence). The 2026 version of this lab used Trimmomatic.</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used Trimmomatic.</small>

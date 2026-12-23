@@ -105,7 +105,7 @@ partitions:
   - name: short-cpu / short-gpu
     time: 1 hour
     limits: ""
-    use: "Quick tests. **short-cpu is the default** if you don't set `--partition`."
+    use: Quick tests
   - name: day-long-cpu / day-long-gpu
     time: 1 day
     limits: ""
@@ -142,12 +142,12 @@ storage:
     path: "/home/username"
     short: "124 TB, shared by all users"
     quota: "none"
-    use: "Scripts, mamba environments and your results. It was 92% full in Dec 2026, so delete files you no longer need."
+    use: "Scripts, mamba environments and your results."
   - name: Scratch
     path: "/scratch"
     short: "500 GB total for everyone"
     quota: "none"
-    use: "Temporary files while a job runs. It's small and shared, so clean up as soon as your job ends."
+    use: "Temporary files while a job runs."
   - name: Course data
     path: "/home/abradshaw/course_data"
     short: "raw reads & team folders"

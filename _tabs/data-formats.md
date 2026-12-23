@@ -4,7 +4,7 @@ icon: fas fa-dna
 order: 8
 ---
 
-Genomics runs on a small set of file types, and nearly all of them are plain text you can read yourself. This page explains the ones you'll meet in this course: what each file is, what it looks like inside, and what to watch out for.
+Genomics relies on a few file types, nearly all of them plain text. This page covers the ones used in this course: what each contains, how it is laid out, and common errors.
 
 {% include formats-map.html %}
 
@@ -22,7 +22,7 @@ Genomics runs on a small set of file types, and nearly all of them are plain tex
 
 A `.gz` on the end, as in `reads.fastq.gz`, means the file is compressed. Look inside with `zcat file.gz | head`; most tools read `.gz` files directly.
 
-> **One example runs through this page.** It's a made-up 120-base contig, `contig_1`, with one gene on it. You'll see the same bases as FASTA, FASTQ, SAM, GFF3, GenBank and VCF, so you can trace them from file to file.
+> **One example runs through this page.** It is a made-up 120-base contig, `contig_1`, with one gene, shown in FASTA, FASTQ, SAM, GFF3, GenBank and VCF.
 {: .prompt-info }
 
 ## FASTA: sequences
@@ -137,7 +137,7 @@ ATGCCGTAATTGCGGCTAACGTTANNNNNNNNNNNNNNNNNNNNGGCATTACCGTTAGCA
 
 The number of `N`s is an estimate of the gap's length. A run of exactly 100 often just means "a gap of unknown size".
 
-> People use *contig* and *scaffold* loosely, and so do programs. QUAST's report says "# contigs" even when you give it scaffolds, and a scaffold can be a single contig with no gaps. When the difference matters, check the file for `N`s.
+> *Contig* and *scaffold* are often used loosely. QUAST reports "# contigs" even for scaffolds, and a scaffold can be a single contig with no gaps. When the difference matters, check the file for `N`s.
 {: .prompt-info }
 
 ### What an assembly file looks like
@@ -185,7 +185,7 @@ NCBI gives every genome an **assembly level**, from least to most finished:
 
 ## Annotations: what's in the genome
 
-An assembly is just letters. An **annotation** says where the genes are and what they probably do.
+An **annotation** records where the genes are in an assembly and what they probably do.
 
 ### GFF3: feature coordinates
 
@@ -281,7 +281,7 @@ You can see this variant in `read_1`. The read starts at position 46, so positio
 
 ## Coverage and depth
 
-You'll need these words from the week 6 assembly lab on. **Depth** is the average number of reads covering each base:
+**Depth** is the average number of reads covering each base:
 
 > depth = total bases sequenced ÷ genome size
 

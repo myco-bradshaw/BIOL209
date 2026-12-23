@@ -10,9 +10,12 @@ tags: [week 2, unix, slurm]
 > **Objectives**
 >
 > 1. Log in to the Clark cluster and set up the folders and software you'll use all semester.
-> 2. Practise the command-line skills from Introduction to Bioinformatics on real genome files.
+> 2. Practice the command-line skills from Introduction to Bioinformatics on real genome files.
 > 3. Write, submit and check your first SLURM job.
 {: .prompt-info }
+
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
 
 ## Part 1: Get set up on the cluster
 
@@ -46,7 +49,7 @@ mamba activate qc
 seqkit version      # should print a version number
 ```
 
-> If `mamba` is not found, go back to [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#when-it-doesnt-work) and finish the install first.
+> If `mamba` is not found, go back to [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) and finish the install first.
 {: .prompt-warning }
 
 ## Part 2: The UNIX challenge
@@ -92,7 +95,7 @@ Answer the questions below using only command-line tools (`head`, `less`, `grep`
 
 ## Part 3: Your first SLURM job
 
-Real analyses take minutes to days, so they run on the **compute nodes** through the SLURM scheduler, not on the login node. You write a *job script* and submit it with `sbatch`.
+Real analyses run on the **compute nodes**, not the login node. You write a *job script* and submit it to SLURM with `sbatch`.
 
 Make a file called `stats_job.sh` with `nano stats_job.sh` and paste this in:
 
@@ -136,8 +139,8 @@ sacct -j 123456 --format=JobID,JobName,State,Elapsed,MaxRSS   # use your job ID
 
 ## What to turn in
 
-Submit one document on **Canvas** with your answers to questions 1–15 and the command for each answer.
+Submit one document on **Canvas** with your recorded work and your answers to questions 1–15, including the command for each answer.
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence).</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

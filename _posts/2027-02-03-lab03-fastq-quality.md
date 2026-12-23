@@ -14,6 +14,9 @@ tags: [week 3, fastq, fastqc, illumina]
 > 3. Tell good-quality reads from bad ones with FastQC and MultiQC.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 Today we start on the Illumina reads of the *Synechococcus* isolates from the Ahlgren Lab that we will assemble and annotate this semester: **S165, S166, S167** and one more (see the [Course data]({{ '/data/' | relative_url }}) tab). Your team works on one isolate.
 
 The isolates were sequenced on an Illumina instrument as **paired-end** reads, **150 bp** long. Before you look at anything:
@@ -45,7 +48,7 @@ ln -s $DATA/raw_data/$SAMPLE/*R2*.fastq.gz raw_data/${SAMPLE}_R2.fastq.gz
 ls -l raw_data/
 ```
 
-> The raw reads are shared by the whole class and are read-only. Every result you make goes in **your own** folder. Never try to edit, move or delete the originals.
+> The raw reads are shared and read-only. Never try to edit, move or delete them. Write all results to **your own** folder.
 {: .prompt-danger }
 
 > **Questions**
@@ -93,7 +96,7 @@ Collect the numbers from the other teams (they'll post them on the class board) 
 
 ## Quality control
 
-Sequencers aren't perfect: reads can carry adapters, low-quality ends, duplicates or contamination, and using them blindly gives poor or wrong results. Read this paper (on Canvas) before or during the lab:
+Reads can contain adapters, low-quality ends, duplicates or contamination, all of which can compromise your results. Read this paper (on Canvas) before or during the lab:
 
 > Zhou, X. and Rokas, A. (2014). Prevention, diagnosis and treatment of high-throughput sequencing data pathologies. *Molecular Ecology* 23(7): 1679–1700.
 
@@ -157,8 +160,8 @@ scp "your_username@hpc.clarku.edu:~/genome_project/S165/qc/raw/*.html" .
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–14 with your commands, the completed table, and your MultiQC report.
+Submit on **Canvas**: your recorded work, answers to questions 1–14 with your commands, the completed table, and your MultiQC report.
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT licence).</small>
+<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>
