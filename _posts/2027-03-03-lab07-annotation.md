@@ -14,6 +14,9 @@ tags: [week 7, annotation, bakta]
 > 3. Summarize an annotation from the command line.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 Annotation identifies **where the genes are** (gene prediction) and **what they do** (functional annotation). Bacterial annotation combines *ab initio* gene finders, which spot genes from sequence signals such as start and stop codons, with homology searches against databases of known proteins and RNAs.
 
 We'll use [Bakta](https://github.com/oschwengers/bakta), a bacterial annotation pipeline. It finds tRNAs, rRNAs, other non-coding RNAs, CRISPR arrays and protein-coding genes, then names the proteins by matching them against large reference databases.
@@ -138,7 +141,7 @@ Pick **three** proteins at random from `bakta_S165/S165.hypotheticals.faa` (`seq
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–13 with your commands, the file table and the genome plot.
+Submit on **Canvas**: your recorded work, answers to questions 1–13 with your commands, the file table and the genome plot.
 
 ---
 

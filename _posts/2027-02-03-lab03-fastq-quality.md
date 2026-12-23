@@ -14,6 +14,9 @@ tags: [week 3, fastq, fastqc, illumina]
 > 3. Tell good-quality reads from bad ones with FastQC and MultiQC.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 Today we start on the Illumina reads of the *Synechococcus* isolates from the Ahlgren Lab that we will assemble and annotate this semester: **S165, S166, S167** and one more (see the [Course data]({{ '/data/' | relative_url }}) tab). Your team works on one isolate.
 
 The isolates were sequenced on an Illumina instrument as **paired-end** reads, **150 bp** long. Before you look at anything:
@@ -157,7 +160,7 @@ scp "your_username@hpc.clarku.edu:~/genome_project/S165/qc/raw/*.html" .
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–14 with your commands, the completed table, and your MultiQC report.
+Submit on **Canvas**: your recorded work, answers to questions 1–14 with your commands, the completed table, and your MultiQC report.
 
 ---
 

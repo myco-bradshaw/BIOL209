@@ -15,6 +15,9 @@ tags: [week 1, unix, mamba]
 > 4. Create software environments, move between them, and delete them.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 > **Do Part 1 before lab.** ITS has to set up your account, and you can't do the rest without it.
 {: .prompt-warning }
 
@@ -296,7 +299,7 @@ Keep `practice` for the questions below. All of these commands are also on the [
 
 ## What to turn in
 
-Submit one document on **Canvas** with your answers to questions 1–9. Next week you'll build the first environment for our real data and submit your first job.
+Submit one document on **Canvas** with your recorded work and your answers to questions 1–9. Next week you'll build the first environment for our real data and submit your first job.
 
 ## Troubleshooting
 

@@ -14,6 +14,9 @@ tags: [week 2, unix, slurm]
 > 3. Write, submit and check your first SLURM job.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 ## Part 1: Get set up on the cluster
 
 ### Log in
@@ -136,7 +139,7 @@ sacct -j 123456 --format=JobID,JobName,State,Elapsed,MaxRSS   # use your job ID
 
 ## What to turn in
 
-Submit one document on **Canvas** with your answers to questions 1–15 and the command for each answer.
+Submit one document on **Canvas** with your recorded work and your answers to questions 1–15, including the command for each answer.
 
 ---
 

@@ -16,6 +16,9 @@ tags: [week 6, assembly, spades, unicycler, blobtoolkit]
 > 5. Find and remove contaminant sequences from an assembly.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 > Several jobs in this lab take hours. **Submit the Part 1 jobs at the start of lab** and read ahead while they run. Finish Parts 3–4 before the week 7 lab, which uses your cleaned assembly.
 {: .prompt-warning }
 
@@ -364,7 +367,7 @@ sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–22 with your commands, the tables, and your plots. Write down the full path of `best_assembly.fasta` and your cleaned assembly; you'll annotate it next week.
+Submit on **Canvas**: your recorded work, answers to questions 1–22 with your commands, the tables, and your plots. Write down the full path of `best_assembly.fasta` and your cleaned assembly; you'll annotate it next week.
 
 ---
 

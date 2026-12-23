@@ -15,6 +15,9 @@ tags: [week 4, fastp, trimming, illumina]
 > 4. Clean reads with `fastp` and check the result.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 ## The problems we found
 
 Last week's FastQC reports showed problems that can degrade an assembly. In past years, for example, the S166 reads had:
@@ -117,7 +120,7 @@ Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to you
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–7, the fastp HTML report and your comparison MultiQC report.
+Submit on **Canvas**: your recorded work, answers to questions 1–7, the fastp HTML report and your comparison MultiQC report.
 
 ---
 

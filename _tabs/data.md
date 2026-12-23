@@ -70,7 +70,7 @@ md5sum raw_data/*.fastq.gz
 1. **Never edit or delete raw data.** Every analysis starts from these files. Write your results to your own folder or your team's folder.
 2. **Keep large outputs on the cluster.** Assemblies, alignments and intermediate files stay in your team folder, not on your laptop.
 3. **Name files consistently,** for example `STRAIN_step_tool.ext` (`SYN01_trimmed_fastp.fastq.gz`), so your team can follow your pipeline.
-4. **Write down what you ran.** Keep your commands in a script or lab notebook so every result can be reproduced.
+4. **Write down what you ran.** Keep your commands in a script or document so every result can be reproduced, and submit them on Canvas with each lab.
 
 ## Useful public data
 

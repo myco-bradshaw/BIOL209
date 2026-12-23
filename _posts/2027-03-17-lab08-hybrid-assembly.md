@@ -15,6 +15,9 @@ tags: [week 8, nanopore, assembly, unicycler]
 > 4. Compare it with your short-read assembly and clean it of contaminants.
 {: .prompt-info }
 
+> **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
+{: .prompt-tip }
+
 Long reads can join fragments that short reads leave separate, giving **fewer, longer scaffolds**. Nanopore reads have a higher error rate than Illumina reads, however, and we have fewer of them. A **hybrid assembly** uses both: long reads for structure, short reads for accuracy.
 
 ## Set up
@@ -166,7 +169,7 @@ sbatch map_reads.sh
 
 ## What to turn in
 
-Submit on **Canvas**: answers to questions 1–11 with your commands, the tables and your plots.
+Submit on **Canvas**: your recorded work, answers to questions 1–11 with your commands, the tables and your plots.
 
 ---
 

@@ -14,6 +14,9 @@ tags: [week 5, wet lab, dna extraction, nanopore]
 > 3. Judge whether an extraction is good enough for Nanopore long-read sequencing.
 {: .prompt-info }
 
+> **Record your work as you go.** Write down your measurements, observations and any changes to the protocol. You submit them on Canvas with your report.
+{: .prompt-tip }
+
 The DNA you extract today is what we'll sequence on the Oxford Nanopore MinION in Friday's class.
 
 We use the **Monarch Genomic DNA Purification Kit** (NEB T3010). The full manual is on Canvas. **Read pages 4–5 and 12–13 before you come to lab.**
@@ -83,6 +86,7 @@ We use the **Monarch Genomic DNA Purification Kit** (NEB T3010). The full manual
 Submit a short report on **Canvas** with:
 
 - your Qubit concentration, NanoDrop concentration, 260/280 and 260/230 ratios, and the NanoDrop curve
+- your recorded observations and any changes to the protocol
 - your gel picture, with the ladder sizes marked and the size of your DNA indicated
 
 > **Questions**
