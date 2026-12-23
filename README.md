@@ -8,7 +8,7 @@ When you change a file on the `main` branch, GitHub Actions rebuilds the site in
 
 | File / folder | What it is |
 |---|---|
-| `_tabs/info.md` | Course info page |
+| `index.md` | Home page (course information) |
 | `_tabs/syllabus.md` | Full syllabus |
 | `_tabs/schedule.md` | Week-by-week schedule table (links to tutorials and slides) |
 | `_tabs/vpn.md` | Clark VPN setup and login page (diagram in `_includes/vpn-diagram.html`) |
