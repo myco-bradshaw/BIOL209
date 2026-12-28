@@ -41,7 +41,7 @@ Stuck? Contact the ITS Help Desk at <helpdesk@clarku.edu> or 508-793-7745.
 
 ### Connect with ssh
 
-**Off campus, connect to the [Clark VPN]({{ '/vpn/' | relative_url }}#log-in-every-time-youre-off-campus) first.** Without it, your laptop can't find the cluster. Then run this, with your own cluster username in place of `your_username`. It's the same on Mac and Windows:
+**Off campus, connect to the [Clark VPN]({{ '/vpn/' | relative_url }}#log-in-every-time-youre-off-campus) first.** Then run this, with your own cluster username in place of `your_username`. It's the same on Mac and Windows:
 
 ```bash
 ssh your_username@{{ site.data.cluster.login_address }}
@@ -50,7 +50,7 @@ ssh your_username@{{ site.data.cluster.login_address }}
 - **The first time**, `ssh` says it can't establish the authenticity of the host and asks if you want to continue. Type `yes`. It remembers the cluster after that.
 - **Your password doesn't appear as you type it.** Type it and press Enter.
 
-If you see `Could not resolve hostname`, or nothing happens, see [If ssh can't connect]({{ '/vpn/' | relative_url }}#ssh-cant-connect).
+If you see `Could not resolve hostname` even though the VPN is connected, use the cluster's numeric address: `ssh your_username@{{ site.data.cluster.login_ip }}`. For other problems, see [If ssh can't connect]({{ '/vpn/' | relative_url }}#ssh-cant-connect).
 
 When your prompt changes to something like `[your_username@{{ site.data.cluster.login_host }} ~]$`, you're on the cluster. Everything you type now runs there, not on your laptop. To leave, type `exit`.
 
@@ -307,7 +307,7 @@ Submit one document on **Canvas** with your recorded work and your answers to qu
 
 | Symptom | What to do |
 |---|---|
-| `Could not resolve hostname`, or `ssh` hangs or times out | Off campus, the VPN probably isn't connected. See [If ssh can't connect]({{ '/vpn/' | relative_url }}#ssh-cant-connect). |
+| `Could not resolve hostname`, or `ssh` hangs or times out | Off campus, check that the VPN is connected. Then see [If ssh can't connect]({{ '/vpn/' | relative_url }}#ssh-cant-connect). |
 | `Permission denied, please try again` | Check your username and retype your password. If ITS hasn't confirmed your account yet, it may not exist. |
 | `mamba: command not found` right after installing | Log out and back in. |
 | `mamba: command not found` after logging back in | You probably answered `no` to the last installer question. Run the two commands below, then log out and back in. |

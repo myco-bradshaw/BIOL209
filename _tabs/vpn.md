@@ -86,21 +86,30 @@ If you're asked for your password, the VPN is working. See [The cluster]({{ '/cl
 
 | What you see | What it means |
 |---|---|
-| `Could not resolve hostname {{ site.data.cluster.login_address }}` | Your laptop can't find the cluster's address. Only Clark's network knows it, so off campus this nearly always means **the VPN isn't connected**. |
-| Nothing happens, or `Connection timed out` | Your laptop can't reach the cluster. Off campus, this is usually the VPN too. |
-| `The term 'ssh' is not recognized` (Windows) | The `ssh` program isn't installed. See below. |
+| `Could not resolve hostname {{ site.data.cluster.login_address }}` | Your laptop can't look up the cluster's address. Either the VPN isn't connected, or it is and your laptop still isn't using Clark's address book. |
+| Nothing happens, or `Connection timed out` | Your laptop can't reach the cluster. Off campus, the VPN probably isn't connected. |
+| `The term 'ssh' is not recognized` (Windows) | The `ssh` program isn't installed. See [Installing ssh on Windows](#install-ssh-windows). |
 
 For the first two, try these in order:
 
 1. **Off campus:** open GlobalProtect and check that it says **Connected**. If it doesn't, [log in to the VPN](#log-in-every-time-youre-off-campus). **On campus:** check that you're on Clark's Wi-Fi, not a phone hotspot.
 2. Check the spelling: `{{ site.data.cluster.login_address }}`.
-3. Turn off any other VPN, such as one you use for streaming or privacy.
-4. Close the terminal window, open a new one, and run `ssh` again.
-5. On Windows, if it still can't resolve the hostname, run `ipconfig /flushdns` to clear saved address lookups, then try again.
+3. **If the VPN is connected and you still see `Could not resolve hostname`,** use the cluster's numeric address instead of its name:
 
-If none of that works, send the [Help Desk](#getting-help) the exact error message and say whether you were on campus or on the VPN.
+   ```bash
+   ssh your_username@{{ site.data.cluster.login_ip }}
+   ```
 
-**Installing ssh on Windows.** Most Windows 10 and 11 laptops already have it. If yours doesn't, open Start, type `Optional Features`, and open it. Choose **Add a feature** (or **View features**), search for **OpenSSH Client**, and install it. You don't need OpenSSH Server. Then open a new PowerShell window.
+   `ssh` may ask again whether you trust the host, because it hasn't seen this address before. Type `yes`. You're on the same cluster, so everything else works the same.
+
+> The number could change if ITS moves the cluster, so use the name when it works. To check the current number, connect to the VPN and run `nslookup {{ site.data.cluster.login_address }}`. It's the last `Address` line.
+{: .prompt-tip }
+
+If you still can't connect, send the [Help Desk](#getting-help) the exact error message and say whether you were on campus or on the VPN.
+
+#### Installing ssh on Windows {#install-ssh-windows}
+
+Most Windows 10 and 11 laptops already have it. If yours doesn't, open Start, type `Optional Features`, and open it. Choose **Add a feature** (or **View features**), search for **OpenSSH Client**, and install it. You don't need OpenSSH Server. Then open a new PowerShell window.
 
 ## Disconnect when you're done
 

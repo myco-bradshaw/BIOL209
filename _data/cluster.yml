@@ -16,6 +16,9 @@ scheduler: SLURM
 login_host: head
 # Full address students type after "ssh username@"
 login_address: hpc.clarku.edu
+# The same machine's numeric address, for laptops that can't look up the name over the VPN.
+# From `nslookup hpc.clarku.edu` on the VPN, 2026-12-28. Update it if ITS moves the cluster.
+login_ip: 140.232.3.140
 # Students need the Clark VPN when off campus
 vpn_needed: "Yes"
 
