@@ -22,11 +22,11 @@ All course data is in **`/home/abradshaw/course_data`** on the cluster. The fold
 
 ## Datasets
 
-Each team works on one marine *Synechococcus* isolate from the Ahlgren Lab.
+Each team works on one marine *Synechococcus* isolate from the Ahlgren Lab. S165 is a class example of a culture that may hold more than one strain (see [week 6]({% link _posts/2027-02-24-lab06-removing-contamination.md %})), so no team is assigned to it.
 
 | Isolate | Team | Illumina reads (paired-end, 150 bp) | Oxford Nanopore reads |
 |---|---|---|---|
-| S165 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
+| S165 | None (class example) | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
 | S166 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
 | S167 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
 | <mark>[4th isolate]</mark> | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
@@ -37,8 +37,8 @@ Some tools need large databases. They are downloaded once for the whole class; *
 
 | Database | Used by | Folder |
 |---|---|---|
-| NCBI `nt` (BLAST) | BlobToolKit, week 6 | <mark>[databases/nt]</mark> |
-| NCBI taxonomy (`new_taxdump`) | BlobToolKit, week 6 | <mark>[databases/taxdump]</mark> |
+| NCBI `nt` (BLAST) | BlobToolKit, weeks 6 and 8 | `/home/abradshaw/nt` |
+| NCBI taxonomy (`new_taxdump`) | BlobToolKit, weeks 6 and 8 | <mark>[databases/taxdump]</mark> |
 | Bakta database (light) | Bakta, week 7 | <mark>[databases/bakta/db-light]</mark> |
 
 ## Getting the data into your workspace
@@ -49,7 +49,7 @@ You link the reads into your own folder, `~/genome_project/ISOLATE/raw_data`, in
 
 1. **Never edit or delete raw data.** Every analysis starts from these files. Write your results to your own folder or your team's folder.
 2. **Keep large outputs on the cluster.** Don't copy reads or alignment (`.bam`) files to your laptop.
-3. **Name files consistently,** for example `S165_R1.clean.fastq.gz`, so your team can follow your pipeline.
+3. **Name files consistently,** for example `S166_R1.clean.fastq.gz`, so your team can follow your pipeline.
 4. **Write down what you ran.** Keep your commands in a script or document so every result can be reproduced.
 
 ## Useful public data

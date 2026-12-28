@@ -25,7 +25,7 @@ tags: [week 6, assembly, contamination, blobtoolkit]
 You'll work on the `best_assembly.fasta` you chose in [week 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}), in the same folder:
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 cd ~/genome_project/$SAMPLE/assembly
 ls best_assembly.fasta
 ```
@@ -50,7 +50,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 ASSEMBLY=best_assembly.fasta                  # the assembly to map to
 OUT=mapped                                    # start of the output file names
 T=$SLURM_CPUS_PER_TASK
@@ -136,11 +136,11 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate btk
 
-DB=/home/abradshaw/course_data/databases
+NT=/home/abradshaw/nt/nt                      # the folder, then the database name
 
 blastn -task megablast \
   -query best_assembly.fasta \
-  -db $DB/nt/nt \
+  -db $NT \
   -outfmt "6 qseqid staxids bitscore std" \
   -max_target_seqs 10 -max_hsps 1 -evalue 1e-25 \
   -num_threads "$SLURM_CPUS_PER_TASK" \
@@ -162,7 +162,7 @@ When BLAST has finished, these steps take a few minutes. Run them in an interact
 ```bash
 srun --partition=interactive-cpu --cpus-per-task=4 --mem=16G --time=02:00:00 --pty bash
 mamba activate btk
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 DB=/home/abradshaw/course_data/databases
 
 # 1. A "BlobDir" from the assembly (1129 is the NCBI taxon ID for Synechococcus)
@@ -243,7 +243,7 @@ Back on the login node, check the cleaned assembly with a sketch:
 
 ```bash
 mamba activate assembly
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 ```
 
@@ -255,14 +255,15 @@ sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 > 15. Give the stats of your cleaned assembly (scaffolds, total length, GC, N50, L90) next to those of `best_assembly.fasta`.
 > 16. Run on the cleaned assembly, does `sendsketch.sh` still list the contaminant genera from question 4? Is the contamination gone?
 > 17. Summarize your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
+> 18. Read the class example below. Why can't the phylum filter separate two *Synechococcus* strains? What in a blob plot might show there are two?
 {: .prompt-question }
 
-> **What we saw last year.** In 2026, the cyanobacterial part of most isolates came out at about 2.4–2.5 Mb in 30–60 Unicycler scaffolds. S165 was the exception: more than 6 Mb in total, which is far too big for one *Synechococcus* genome, so it likely carries a close relative or several strains. Long reads (week 8) are the next step for cases like that.
+> **Class example: S165.** In 2026, the cyanobacterial part of most isolates came out at about 2.4–2.5 Mb in 30–60 Unicycler scaffolds. S165 came out above 6 Mb, far too big for one *Synechococcus* genome, so the culture may hold two or more strains. No team works on it this year, but it shows what the phylum filter can't fix.
 {: .prompt-info }
 
 ## What to turn in
 
-Submit on **Canvas**: your recorded work, answers to questions 1–17 with your commands, the table and your plots. Write down the full path of your cleaned assembly; you'll annotate it next week.
+Submit on **Canvas**: your recorded work, answers to questions 1–18 with your commands, the table and your plots. Write down the full path of your cleaned assembly; you'll annotate it next week.
 
 ---
 

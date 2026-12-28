@@ -39,7 +39,7 @@ Check which of these your isolate has (and whether it has others) using your own
 ## Set up
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 cd ~/genome_project/$SAMPLE
 ```
 
@@ -81,7 +81,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate qc
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 mkdir -p clean qc/clean
 
 fastp \

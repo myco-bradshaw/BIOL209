@@ -30,7 +30,7 @@ Make an environment with the assembly tools (once; takes a few minutes), and a f
 ```bash
 mamba create -n assembly -c conda-forge -c bioconda spades unicycler quast bbmap bwa samtools seqkit
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 cd ~/genome_project/$SAMPLE
 mkdir -p assembly
 cd assembly
@@ -59,7 +59,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 
 KS=(21 47 121 21 47 121)
 READS=(raw raw raw clean clean clean)
@@ -137,7 +137,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 
 if [ "$SLURM_ARRAY_TASK_ID" -eq 0 ]; then
   R=raw;   R1=../raw_data/${SAMPLE}_R1.fastq.gz;    R2=../raw_data/${SAMPLE}_R2.fastq.gz

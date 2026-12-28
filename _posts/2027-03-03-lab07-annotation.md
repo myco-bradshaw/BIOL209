@@ -38,7 +38,7 @@ ls /home/abradshaw/course_data/databases/bakta/db-light
 We'll annotate the cleaned, cyanobacteria-only assembly you made in week 6:
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 cd ~/genome_project/$SAMPLE
 mkdir -p annotation
 ls assembly/${SAMPLE}_cyano_assembly.fasta
@@ -62,7 +62,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate bakta
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 DB=/home/abradshaw/course_data/databases/bakta/db-light
 
 bakta --db "$DB" \
@@ -83,7 +83,7 @@ It usually finishes within an hour or two.
 ## Bakta output files
 
 ```bash
-ls -lh bakta_S165/                            # CHANGE to your isolate
+ls -lh bakta_S166/                            # CHANGE to your isolate
 ```
 
 > **Questions**
@@ -114,7 +114,7 @@ ls -lh bakta_S165/                            # CHANGE to your isolate
 The 8th column of the `.tsv` file is the product (the predicted function). Count how often each one appears among the protein-coding genes (`cds`):
 
 ```bash
-awk -F'\t' '$2 == "cds"' bakta_S165/S165.tsv | cut -f 8 | sort | uniq -c | sort -nr > gene_counts.txt
+awk -F'\t' '$2 == "cds"' bakta_S166/S166.tsv | cut -f 8 | sort | uniq -c | sort -nr > gene_counts.txt
 head -20 gene_counts.txt
 ```
 
@@ -129,7 +129,7 @@ head -20 gene_counts.txt
 
 ## A closer look at hypothetical proteins
 
-Pick **three** proteins at random from `bakta_S165/S165.hypotheticals.faa` (in your `qc` environment, `seqkit shuffle FILE | seqkit head -n 3` does this) and search each on [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/), which looks for known protein domains and families.
+Pick **three** proteins at random from `bakta_S166/S166.hypotheticals.faa` (in your `qc` environment, `seqkit shuffle FILE | seqkit head -n 3` does this) and search each on [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/), which looks for known protein domains and families.
 
 > **Questions**
 >

@@ -23,7 +23,7 @@ Long reads can join fragments that short reads leave separate, giving **fewer, l
 ## Set up
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 DATA=/home/abradshaw/course_data
 cd ~/genome_project/$SAMPLE
 mkdir -p hybrid
@@ -49,7 +49,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate qc
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 NanoPlot --fastq ../raw_data/${SAMPLE}_ont.fastq.gz \
   --threads "$SLURM_CPUS_PER_TASK" --loglength \
   --outdir nanoplot_${SAMPLE}
@@ -60,7 +60,7 @@ cd hybrid
 sbatch nanoplot.sh
 ```
 
-Open `nanoplot_S165/NanoStats.txt` on the cluster, and copy `NanoPlot-report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
+Open `nanoplot_S166/NanoStats.txt` on the cluster, and copy `NanoPlot-report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 If the MinION run report (`report_*.pdf` or `.html`) is in your isolate's data folder, download that too.
 
@@ -91,7 +91,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 
 unicycler \
   -1 ../clean/${SAMPLE}_R1.clean.fastq.gz \
