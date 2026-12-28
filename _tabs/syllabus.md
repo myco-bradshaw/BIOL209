@@ -7,17 +7,12 @@ toc: true
 
 BIOL 209/309 · Spring 2027 · Department of Biology
 
-|                    |                                                                                     |
-|--------------------|-------------------------------------------------------------------------------------|
-| **Instructor**     | Dr. Alexander J. Bradshaw                                                           |
-| **Email**          | <Abradshaw@clarku.edu>                                                                |
-| **TA / PLA**       | <mark>[Name and email, if applicable]</mark>                         |
-| **Office hours**   | <mark>[Day/time, location]</mark> or by appointment                  |
-| **Class meetings** | Tuesday & Friday, 1:25–2:40 PM \| Room: <mark>[Building/room]</mark> |
-| **Lab sections**   | Sec. 901: Wednesday 10:25–11:40 AM \| Sec. 902: Thursday 9:00–10:15 AM              |
-| **Units**          | 1 unit (180 hours of engaged learning; see below)                                   |
-| **Prerequisites**  | BINF/MBB 101 or instructor permission                                               |
-| **Final exam**     | No final exam. Final group presentations are held during the last week of classes.  |
+The instructor's contact details, office hours, meeting times and prerequisites are on the [Home]({{ "/" | relative_url }}) page.
+
+| | |
+|---|---|
+| **Units** | 1 unit (180 hours of [engaged learning](#engaged-learning-hours)) |
+| **Final exam** | None. Final group presentations are in the last week of classes, and the final paper is due during the exam period. |
 
 ## Course Description
 
@@ -25,7 +20,7 @@ BIOL 209/309 · Spring 2027 · Department of Biology
 
 ## Course Overview
 
-This intermediate (200-level) course, with a graduate (309-level) section, builds on *Introduction to Bioinformatics* (BINF/MBB 101). It is for students in biology and related majors who want hands-on research experience in genomics and computational biology. Our goal is to publish the genomes we sequence. <mark>[Note any cross-listing or connection to interdepartmental programs, and how it fits alongside other Biology offerings.]</mark>
+This intermediate (200-level) course, with a graduate (309-level) section, builds on *Introduction to Bioinformatics* (BINF/MBB 101). It is for students in biology and related majors who want hands-on research experience in genomics and computational biology. Our goal is to publish the genomes we sequence.{% comment %} TO DO: note any cross-listing or connection to interdepartmental programs, and how it fits alongside other Biology offerings. {% endcomment %}
 
 ## Course Learning Outcomes
 
@@ -79,13 +74,13 @@ Beyond its content, this course is designed to build broadly useful skills that 
 | **Scientific communication**               | Research proposal, final paper, journal club, and final project presentation                             | Intellectual & practical skills: written and oral communication                              |
 | **Connecting coursework to real research** | Contributing genomes toward a published genome announcement                                              | Integrative learning: connect classroom learning with the world                              |
 
-## Clark Core Attribute (if applicable)
-
-<mark>[If requesting a Core designation: Scientific Perspective (SP) fits this course. Its outcome is “Students will perform a hands-on activity to apply a scientific process”; students do this throughout the semester by sequencing, assembling, and annotating real genomes and testing and refining their analyses. Delete this section if no attribute is requested.]</mark>
+{% comment %} TO DO: Clark Core Attribute (if applicable)
+If requesting a Core designation: Scientific Perspective (SP) fits this course. Its outcome is “Students will perform a hands-on activity to apply a scientific process”; students do this throughout the semester by sequencing, assembling, and annotating real genomes and testing and refining their analyses. Delete this note if no attribute is requested.
+{% endcomment %}
 
 ## Undergraduate / Graduate Distinction
 
-Graduate students enrolled in BIOL 309 present journal club articles individually rather than in groups. <mark>[Add further specific differences built into the assignments, e.g., graduate students lead their team’s methods section and the genome announcement draft, or complete an additional analysis.]</mark>
+Graduate students enrolled in BIOL 309 present journal club articles individually rather than in groups.{% comment %} TO DO: add further differences built into the assignments, e.g., graduate students lead their team’s methods section and the genome announcement draft, or complete an additional analysis. {% endcomment %}
 
 ## Assignments & Evaluation
 
@@ -109,9 +104,9 @@ Graduate students enrolled in BIOL 309 present journal club articles individuall
 
 **Outcomes addressed:** 1.1, 2.1, 2.2, 2.3, 2.4
 
-Weekly labs build the skills used in the research project: UNIX and cluster jobs, read quality, assembly, annotation, and comparative genomics. <mark>[Add format and grading details, e.g., scripts and short write-ups graded for completeness and correctness.]</mark>
+Weekly labs build the skills used in the research project: UNIX and cluster jobs, read quality, assembly, annotation, and comparative genomics. Each lab page lists what to turn in.{% comment %} TO DO: add grading details, e.g., graded for completeness and correctness. {% endcomment %}
 
-**Submission:** <mark>[e.g., Canvas by 11:59 p.m. the day before the next lab section.]</mark>
+**Submission:** On Canvas by <mark>[deadline, e.g., 11:59 PM the day before your next lab]</mark>.
 
 **Integrity & collaboration:** Discussing approaches with classmates is encouraged, but each student submits their own work. Code adapted from documentation, tutorials, or forums must be cited in your scripts.
 
@@ -127,19 +122,17 @@ Weekly labs build the skills used in the research project: UNIX and cluster jobs
 
 - Presentations last 30–45 minutes and include questions or activities that prompt class discussion. If anything in the paper is unclear, meet with me at least one week beforehand.
 
-***Graduate students (BIOL 309) present journal clubs individually.***
-
 **Integrity & collaboration:** Presenting groups prepare together; questions submitted by non-presenting students must be your own.
 
 ### Group Research Project
 
 **Outcomes addressed:** 1.1, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 4.2, 4.3
 
-- We will sequence and analyze the genomes of three or four strains of marine *Synechococcus*, cyanobacteria that are abundant in surface oceans worldwide. Our genomes will add to the known diversity of the genus.
+- We will sequence and analyze the genomes of four strains of marine *Synechococcus*, cyanobacteria that are abundant in surface oceans worldwide. Our genomes will add to the known diversity of the genus.
 
-- Teams of 3–4 students will sequence, assemble, and annotate the genomes with a bioinformatics pipeline they design. A written proposal outlining the major procedures is due before spring break.
+- Teams of 3–4 students will sequence, assemble, and annotate the genomes with a bioinformatics pipeline they design. A written proposal outlines the major procedures.
 
-- A final paper, in the form of a short research article, is due during final exam week. Final project presentations take place during the last week of classes and may include invited guests to evaluate the projects.
+- The final paper takes the form of a short research article. Invited guests may help evaluate the final presentations.
 
 - **A goal of this semester is to collectively organize our results and publish genome announcements in the American Society for Microbiology journal *Microbiology Resource Announcements* (formerly *Genome Announcements*), as done previously by Professor Ahlgren and the Spring 2019 class.**
 
@@ -150,7 +143,7 @@ Weekly labs build the skills used in the research project: UNIX and cluster jobs
 | Final paper (short research article) | 15%            | Final exam period, May 6–12 <mark>[date]</mark> |
 | Final presentation                   | 20%            | Apr 27 / 30                                                    |
 
-**Integrity & collaboration:** Collaboration on code and analysis within your research team is expected. Each team member is expected to contribute to all stages of the project; <mark>[describe how individual contributions are assessed, e.g., peer evaluations.]</mark>
+**Integrity & collaboration:** Collaboration on code and analysis within your research team is expected. Each team member is expected to contribute to all stages of the project.{% comment %} TO DO: describe how individual contributions are assessed, e.g., peer evaluations. {% endcomment %}
 
 ## Engaged Learning Hours
 
@@ -174,15 +167,13 @@ Lectures, labs, due dates, and [key academic dates]({{ "/schedule/" | relative_u
 
 There is no required textbook. Readings are primary and secondary literature articles, which will be posted on Canvas at least one week before they are discussed.
 
-### Course Readings
-
-<mark>[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…]</mark>
-
-<mark>[Author(s). Year. Title. Journal Volume: pages. https://doi.org/…]</mark>
+{% comment %} TO DO: list course readings here, if wanted.
+Format: Author(s). Year. Title. Journal Volume: pages. https://doi.org/…
+{% endcomment %}
 
 ## Required Activities and Costs
 
-There are no course fees and no required activities outside class and lab. You need a laptop with an SSH client and a cluster account, which you [request before the first lab]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}).
+There are no course fees and no required activities outside class and lab. See [what you need for lab]({{ "/" | relative_url }}#what-you-need-for-lab).
 
 ## Policies
 

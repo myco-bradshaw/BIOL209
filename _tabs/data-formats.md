@@ -44,7 +44,7 @@ In DNA, `N` means "some base, but we don't know which". Lowercase letters are st
 
 ### Multi-FASTA
 
-A **multi-FASTA** is a FASTA file with more than one record, one after another. It isn't a separate format, and the extension is the same. Most FASTA files you'll use are multi-FASTAs: a draft genome has one record per contig, and a protein file has one per protein.
+A **multi-FASTA** is a FASTA file with more than one record, one after another. It isn't a separate format, and the extension is the same. Most FASTA files you'll use are like this: a draft genome has one record per contig, and a protein file has one per protein.
 
 ```text
 >contig_1

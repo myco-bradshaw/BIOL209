@@ -10,9 +10,9 @@ Lectures meet **Tuesday & Friday**; labs meet **Wednesday (Sec. 901)** or **Thur
 | Week | Lectures (Tue / Fri) | Lab (Wed / Thu) |
 |:--|---|---|
 | **1**<br>Jan 19 / 22 | **Tue:** Introduction, syllabus & class structure<br>**Fri:** Genomics: introduction, challenges & implications | Jan 20–21<br>[Getting on the cluster & installing mamba]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}) |
-| **2**<br>Jan 26 / 29 | **Tue:** A review of DNA & RNA sequencing methods (I)<br>**Fri:** A review of DNA & RNA sequencing methods (II)<br><span class="due">Jan 26: add/drop deadline</span> | Jan 27–28<br>[UNIX challenge & submitting jobs to the cluster]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
+| **2**<br>Jan 26 / 29 | **Tue:** A review of DNA & RNA sequencing methods (I)<br>**Fri:** A review of DNA & RNA sequencing methods (II) | Jan 27–28<br>[UNIX challenge & submitting jobs to the cluster]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
 | **3**<br>Feb 2 / 5 | **Tue:** Computational challenges in genomics<br>**Fri:** Evaluating read quality | Feb 3–4<br>[FASTQ files & read quality]({% link _posts/2027-02-03-lab03-fastq-quality.md %}) |
-| **4**<br>Feb 9 / 12 | **Tue:** Short-read sequencing<br>**Fri:** Deduplicating, trimming & error correction<br><span class="due">Feb 9: pass/fail deadline</span> | Feb 10–11<br>[Improving Illumina read quality]({% link _posts/2027-02-10-lab04-illumina-cleanup.md %}) |
+| **4**<br>Feb 9 / 12 | **Tue:** Short-read sequencing<br>**Fri:** Deduplicating, trimming & error correction | Feb 10–11<br>[Improving Illumina read quality]({% link _posts/2027-02-10-lab04-illumina-cleanup.md %}) |
 | **5**<br>Feb 16 / 19 | **Tue:** Long-read sequencing<br>**Fri:** Running the Oxford Nanopore MinION | Feb 17–18<br>[DNA extraction & quality check (wet lab)]({% link _posts/2027-02-17-lab05-dna-extraction.md %}) |
 | **6**<br>Feb 23 / 26 | **Tue:** De novo genome assembly methods<br>**Fri:** De novo genome assembly methods (cont.) | Feb 24–25<br>[Short-read assembly & removing contamination]({% link _posts/2027-02-24-lab06-short-read-assembly.md %}) |
 | **7**<br>Mar 2 / 5 | **Tue:** Genome annotation & gene prediction<br>**Fri:** Genome annotation & gene prediction (cont.)<br><span class="due">Fri Mar 5: project proposal due</span> | Mar 3–4<br>[Gene prediction & annotation]({% link _posts/2027-03-03-lab07-annotation.md %}) |
@@ -23,10 +23,12 @@ Lectures meet **Tuesday & Friday**; labs meet **Wednesday (Sec. 901)** or **Thur
 | **11**<br>Apr 6 / 9 | Journal club | Apr 7–8<br>Group project time |
 | **12**<br>Apr 13 / 16 | Journal club | Apr 14–15<br>Group project time |
 | **13**<br>Apr 20 / 23 | **Tue:** Project work: progress updates & methodology<br>**Fri:** Project work session<br><span class="due">Progress updates due</span> | Apr 21–22<br>Group project time |
-| **14**<br>Apr 27 / 30 | Final project presentations<br><span class="due">Final presentations</span> | Apr 28–29<br>Group project time |
+| **14**<br>Apr 27 / 30 | <span class="due">Final project presentations</span> | Apr 28–29<br>Group project time |
 | **May 6–12** | **Final exam period:** final research paper due <mark>[date TBD]</mark> |  |
 
 ## Key dates
+
+University dates and deadlines. Course due dates are in the table above.
 
 | Date | Event |
 |---|---|

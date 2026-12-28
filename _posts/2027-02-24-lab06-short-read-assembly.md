@@ -95,7 +95,7 @@ For a quick one-line summary of a single assembly, BBMap's `stats.sh in=spades_c
 
 > **Questions**
 >
-> 1. Fill in the table (from QUAST's `report.txt`):
+> 1. Fill in the table (from QUAST's `report.txt`, which calls scaffolds "contigs"):
 >
 >    | Reads | k | Number of scaffolds | Total length | GC (%) | N50 | L90 |
 >    |---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ For a quick one-line summary of a single assembly, BBMap's `stats.sh in=spades_c
 >    | Clean | 121 | | | | | |
 >
 > 2. Define a k-mer in your own words.
-> 3. Define N50 and L90 in your own words.
+> 3. Pick one row of your table. What do its N50 and L90 tell you about that assembly?
 > 4. Which k gave the best assembly, and did cleaning the reads help? Explain using the table.
 {: .prompt-question }
 
@@ -143,10 +143,14 @@ unicycler -1 "$R1" -2 "$R2" -t "$SLURM_CPUS_PER_TASK" -o unicycler_${R}
 
 You can submit this at the same time as Part 1. The final assembly is `unicycler_raw/assembly.fasta` and `unicycler_clean/assembly.fasta`; the log `unicycler.log` in each folder says which k-mer it chose.
 
-Add them to the QUAST comparison:
+Add them to the QUAST comparison, again in an interactive session:
 
 ```bash
+srun --partition=interactive-cpu --cpus-per-task=4 --mem=8G --time=01:00:00 --pty bash
+mamba activate assembly
 quast.py -t 4 -o quast_all spades_*_k*/scaffolds.fasta unicycler_*/assembly.fasta
+cat quast_all/report.txt
+exit
 ```
 
 > **Questions**
@@ -183,16 +187,18 @@ set -euo pipefail
 mamba activate assembly
 
 SAMPLE=S165                                   # CHANGE to your isolate
+ASSEMBLY=best_assembly.fasta                  # the assembly to map to
+OUT=mapped                                    # start of the output file names
 T=$SLURM_CPUS_PER_TASK
 
-bwa index best_assembly.fasta
-bwa mem -t "$T" best_assembly.fasta \
+bwa index "$ASSEMBLY"
+bwa mem -t "$T" "$ASSEMBLY" \
     ../clean/${SAMPLE}_R1.clean.fastq.gz ../clean/${SAMPLE}_R2.clean.fastq.gz \
-  | samtools sort -@ "$T" -o mapped.bam -
-samtools index mapped.bam
+  | samtools sort -@ "$T" -o "$OUT.bam" -
+samtools index "$OUT.bam"
 
-samtools flagstat mapped.bam > mapped.flagstat.txt
-pileup.sh in=mapped.bam out=coverage_per_scaffold.txt > pileup_summary.txt 2>&1
+samtools flagstat "$OUT.bam" > "$OUT.flagstat.txt"
+pileup.sh in="$OUT.bam" out="$OUT.coverage.txt" > "$OUT.pileup.txt" 2>&1
 ```
 
 [The Crash Course]({{ '/data-formats/' | relative_url }}#sam-and-bam-aligned-reads) tab explains the BAM format.
@@ -200,11 +206,11 @@ pileup.sh in=mapped.bam out=coverage_per_scaffold.txt > pileup_summary.txt 2>&1
 > **Questions**
 >
 > {: start="7"}
-> 7. From `mapped.flagstat.txt` and `pileup_summary.txt`, fill in:
+> 7. From `mapped.flagstat.txt` and `mapped.pileup.txt`, fill in:
 >
->    | Reads | Assembler | Number of reads | % reads mapped | Scaffolds | GC (%) | N50 | L90 | Average coverage |
->    |---|---|---|---|---|---|---|---|---|
->    | | | | | | | | | |
+>    | Assembly you chose | Number of reads | % reads mapped | Average coverage |
+>    |---|---|---|---|
+>    | | | | |
 {: .prompt-question }
 
 ### A quick sketch check
@@ -307,7 +313,7 @@ blobtk plot -d blobdir -v snail      -o snail.png
 blobtools filter --summary summary.json --table blob_table.tsv blobdir
 ```
 
-Copy the PNG files to your laptop with `scp`.
+Copy the PNG files to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 **The blob plot** has one circle per scaffold: GC content along the bottom, coverage up the side (log scale), circle size = scaffold length, color = phylum. Scaffolds from one genome cluster together at similar GC and coverage; contaminants sit apart. The histograms along the edges sum scaffold length by GC and by coverage. **The cumulative plot** shows how much of the assembly's total length each phylum makes up.
 
@@ -318,7 +324,7 @@ Copy the PNG files to your laptop with `scp`.
 > 15. Which phylum makes up the largest share of the assembly length? Which has the most scaffolds?
 > 16. What percentage of the assembly (by length) is assigned to cyanobacteria?
 > 17. Describe the blob plot. Do you see separate clusters? What does each one probably represent?
-> 18. Open `blob_table.tsv` (`column -t blob_table.tsv | less -S`) and `summary.json`. How could you use the table to pick out the scaffolds you want to keep?
+> 18. Open `blob_table.tsv` (`column -t blob_table.tsv | less -S`). What does each column hold, and which ones help you decide which scaffolds to keep?
 {: .prompt-question }
 
 ### Keep only the cyanobacterial scaffolds
@@ -326,11 +332,11 @@ Copy the PNG files to your laptop with `scp`.
 `blobtools filter` writes a new FASTA without the scaffolds you filter out. Check the exact phylum name used in your table first (NCBI now calls the phylum *Cyanobacteriota*; older databases say *Cyanobacteria*):
 
 ```bash
-head -3 blob_table.tsv                       # find which column holds the phylum
-cut -f 5 blob_table.tsv | sort | uniq -c     # CHANGE 5 to that column's number
+head -3 blob_table.tsv                       # the phylum should be the 6th column
+cut -f 6 blob_table.tsv | sort | uniq -c     # CHANGE 6 if it is a different column
 ```
 
-Then keep only that phylum (`--invert` flips the filter, so listed phyla are kept instead of removed):
+Then keep only that phylum, changing `Cyanobacteriota` below if your table spells it differently (`--invert` flips the filter, so listed phyla are kept instead of removed):
 
 ```bash
 blobtools filter \
@@ -356,7 +362,7 @@ sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 > **Questions**
 >
 > {: start="19"}
-> 19. Before running it, how would you build a list of cyanobacterial scaffold names from `blob_table.tsv` using `grep` and `cut` in a pipe? Write the command.
+> 19. You could also list the cyanobacterial scaffolds yourself. Write one command that uses `grep` and `cut` in a pipe to print their names from `blob_table.tsv`.
 > 20. Give the stats of your cleaned assembly (scaffolds, total length, GC, N50, L90) next to those of `best_assembly.fasta`.
 > 21. What does `sendsketch.sh` say about the cleaned assembly? Is the contamination gone?
 > 22. Summarize your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
@@ -371,4 +377,4 @@ Submit on **Canvas**: your recorded work, answers to questions 1–22 with your 
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used BlobTools v1.</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

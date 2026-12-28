@@ -41,7 +41,7 @@ ls
 
 ### Make this week's environment
 
-You installed mamba in [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). Now make the environment for the next three labs. This takes a few minutes:
+You installed mamba in [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). Now make `qc`, the environment for looking at and cleaning reads. You'll use it in most labs. This takes a few minutes:
 
 ```bash
 mamba create -n qc -c conda-forge -c bioconda fastqc fastp multiqc seqkit nanoplot
@@ -84,7 +84,7 @@ Answer the questions below using only command-line tools (`head`, `less`, `grep`
 > 5. Give at least **five** different gene or protein names from these files.
 > 6. Count each nucleotide (A, T, C and G) in the whole genome file, and compare it with the nucleotide content of the coding sequence file. Report the GC content of each.
 > 7. In which of the three files can you find `WP_174719562.1`, `WP_130130567.1` and `WP_130130558.1`?
-> 8. Find the functions of `WP_130130185.1` and `WP_130130145.1` in `Syn_WH8101.aa.fasta` and put them in a Markdown table.
+> 8. Find the functions of `WP_130130185.1` and `WP_130130145.1` in `Syn_WH8101.aa.fasta` and put them in a table.
 > 9. How many proteins are annotated as `hypothetical protein`?
 > 10. Give two more protein functions and the number of proteins with each.
 > 11. How would you pull out just the sequence names (headers) from each file?
@@ -97,7 +97,7 @@ Answer the questions below using only command-line tools (`head`, `less`, `grep`
 
 Real analyses run on the **compute nodes**, not the login node. You write a *job script* and submit it to SLURM with `sbatch`.
 
-Make a file called `stats_job.sh` with `nano stats_job.sh` and paste this in:
+In `~/genome_project/unix_challenge`, make a file with `nano stats_job.sh` and paste this in. To save and close it, press **Ctrl-O**, **Enter**, then **Ctrl-X**.
 
 ```bash
 #!/bin/bash
@@ -143,4 +143,4 @@ Submit one document on **Canvas** with your recorded work and your answers to qu
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

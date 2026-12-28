@@ -78,7 +78,7 @@ Open [The cluster]({{ '/cluster/' | relative_url }}) tab next to your terminal. 
 
 1. **Start with the diagram** at the top, then read [How a job runs]({{ '/cluster/' | relative_url }}#how-a-job-runs). Find the login node, where you are now, and the compute nodes, where your jobs will run.
 2. **Look at [The machines]({{ '/cluster/' | relative_url }}#the-machines).** Compare the cores and memory of a CPU node with your own laptop.
-3. **Read the first table and the callouts under [Partitions]({{ '/cluster/' | relative_url }}#partitions).** A partition is a group of nodes with a time limit. Find the default one and how long a job can run in it. You can skip the preempt queues for now.
+3. **Read the table and the note under [Partitions]({{ '/cluster/' | relative_url }}#partitions).** A partition is a group of nodes with a time limit. Find the default one and how long a job can run in it. You can skip the preempt queues for now.
 4. **Read [Storage]({{ '/cluster/' | relative_url }}#storage).** Note what belongs in your home folder and what belongs in scratch.
 5. **Skim [Commands you will use every week]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week)** and [Troubleshooting]({{ '/cluster/' | relative_url }}#troubleshooting).
 

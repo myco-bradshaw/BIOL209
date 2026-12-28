@@ -6,71 +6,51 @@ order: 7
 
 Where our *Synechococcus* sequencing data is stored, what it contains, and how to use it on the cluster.
 
-> Data files stay on the cluster. Don't download the raw reads; they are too large for a laptop.
+> **Leave the raw reads where they are.** They are too large for a laptop, and copies waste shared disk space. The labs show you how to link to them instead.
 {: .prompt-info }
 
 ## Where the data lives
 
-| What | Location on the cluster |
+All course data is in **`/home/abradshaw/course_data`** on the cluster. The folders below are inside it.
+
+| What | Folder |
 |---|---|
-| Raw sequencing reads (read-only) | <mark>[/home/abradshaw/course_data/raw_data]</mark> |
-| Reference genomes | <mark>[/home/abradshaw/course_data/references]</mark> |
-| Your team's shared working folder | <mark>[/home/abradshaw/course_data/teams/TEAM_NAME]</mark> |
+| Raw sequencing reads (read-only), one folder per isolate | <mark>[raw_data/ISOLATE]</mark> |
+| Reference genome, *Synechococcus* sp. WH 8101 (week 2) | <mark>[references]</mark> |
+| Finished genomes and annotations to compare (week 9) | <mark>[comparative]</mark> |
+| Your team's shared folder | <mark>[teams/TEAM_NAME]</mark> |
 
 ## Datasets
 
-| Strain | Team | Data type | Files | Approx. size |
-|---|---|---|---|---|
-| S165 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
-| S165 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
-| S166 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
-| S166 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
-| S167 | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
-| S167 | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
-| <mark>[4th isolate]</mark> | <mark>[Team]</mark> | Illumina paired-end, 150 bp | <mark>[file names]</mark> | <mark>[size]</mark> |
-| <mark>[4th isolate]</mark> | <mark>[Team]</mark> | Oxford Nanopore | <mark>[file name]</mark> | <mark>[size]</mark> |
+Each team works on one marine *Synechococcus* isolate from the Ahlgren Lab.
 
-All four are marine *Synechococcus* isolates from the Ahlgren Lab. The lab tutorials expect each isolate's reads in their own folder, `/home/abradshaw/course_data/raw_data/ISOLATE/`, with `R1`, `R2` and `ont` in the file names.
+| Isolate | Team | Illumina reads (paired-end, 150 bp) | Oxford Nanopore reads |
+|---|---|---|---|
+| S165 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
+| S166 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
+| S167 | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
+| <mark>[4th isolate]</mark> | <mark>[Team]</mark> | <mark>[file names, size]</mark> | <mark>[file name, size]</mark> |
 
 ### Shared reference databases
 
 Some tools need large databases. They are downloaded once for the whole class; **don't download your own copies**.
 
-| Database | Used by | Location |
+| Database | Used by | Folder |
 |---|---|---|
-| NCBI `nt` (BLAST) | BlobToolKit, week 6 | <mark>[/home/abradshaw/course_data/databases/nt]</mark> |
-| NCBI taxonomy (`new_taxdump`) | BlobToolKit, week 6 | <mark>[/home/abradshaw/course_data/databases/taxdump]</mark> |
-| Bakta database (light) | Bakta, week 7 | <mark>[/home/abradshaw/course_data/databases/bakta/db-light]</mark> |
-| *Synechococcus* sp. WH 8101 FASTA files | UNIX challenge, week 2 | <mark>[/home/abradshaw/course_data/references]</mark> |
+| NCBI `nt` (BLAST) | BlobToolKit, week 6 | <mark>[databases/nt]</mark> |
+| NCBI taxonomy (`new_taxdump`) | BlobToolKit, week 6 | <mark>[databases/taxdump]</mark> |
+| Bakta database (light) | Bakta, week 7 | <mark>[databases/bakta/db-light]</mark> |
 
 ## Getting the data into your workspace
 
-Don't copy the raw reads. Make a *symbolic link*, a shortcut to the original file:
-
-```bash
-# Go to your project folder
-cd ~/genome_project
-
-# Make a folder for raw data and link the files into it
-mkdir -p raw_data
-ln -s /home/abradshaw/course_data/raw_data/STRAIN/*.fastq.gz raw_data/
-
-# Check that the links work
-ls -lh raw_data/
-```
-
-To confirm the files are intact, compare their checksums with the ones the instructor provides:
-
-```bash
-md5sum raw_data/*.fastq.gz
-```
+You link the reads into your own folder, `~/genome_project/ISOLATE/raw_data`, in the labs: Illumina reads in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#set-up-your-sample-folder) and Nanopore reads in [week 8]({% link _posts/2027-03-17-lab08-hybrid-assembly.md %}#set-up).
 
 ## Rules for working with shared data
 
 1. **Never edit or delete raw data.** Every analysis starts from these files. Write your results to your own folder or your team's folder.
-2. **Keep large outputs on the cluster.** Assemblies, alignments and intermediate files stay in your team folder, not on your laptop.
-3. **Name files consistently,** for example `STRAIN_step_tool.ext` (`SYN01_trimmed_fastp.fastq.gz`), so your team can follow your pipeline.
-4. **Write down what you ran.** Keep your commands in a script or document so every result can be reproduced, and submit them on Canvas with each lab.
+2. **Keep large outputs on the cluster.** Don't copy reads or alignment (`.bam`) files to your laptop.
+3. **Name files consistently,** for example `S165_R1.clean.fastq.gz`, so your team can follow your pipeline.
+4. **Write down what you ran.** Keep your commands in a script or document so every result can be reproduced.
 
 ## Useful public data
 

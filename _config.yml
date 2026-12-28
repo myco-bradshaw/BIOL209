@@ -90,17 +90,6 @@ compress_html:
   ignore:
     envs: [development]
 
-exclude:
-  - "*.gem"
-  - "*.gemspec"
-  - docs
-  - tools
-  - README.md
-  - LICENSE
-  - purgecss.js
-  - "*.config.js"
-  - "package*.json"
-
 jekyll-archives:
   enabled: [categories, tags]
   layouts:
@@ -112,6 +101,7 @@ jekyll-archives:
 
 exclude:
   - README.md
+  - slides/README.md
   - Gemfile
   - Gemfile.lock
   - tools
