@@ -88,7 +88,7 @@ ls -lh bakta_S165/                            # CHANGE to your isolate
 
 > **Questions**
 >
-> 1. Use `head` (or `less -S`) to look at each of these files, and explain in a sentence what each contains. The [Bakta documentation](https://github.com/oschwengers/bakta#output) will help.
+> 1. Use `head` (or `less -S`) to look at each of these files, and explain in a sentence what each contains. [The Crash Course]({{ '/data-formats/' | relative_url }}) tab and the [Bakta documentation](https://github.com/oschwengers/bakta#output) will help.
 >
 >    | File | What it contains |
 >    |---|---|
@@ -105,7 +105,7 @@ ls -lh bakta_S165/                            # CHANGE to your isolate
 > 2. Using command-line tools, count the predicted proteins and each type of feature (CDS, tRNA, tmRNA, rRNA, ncRNA...). (Hint: the second column of the `.tsv` is the feature type; lines starting with `#` are headers.)
 > 3. Open the `.txt` summary. How many CDS did Bakta find? Does that match your count?
 > 4. Define rRNA, tRNA and tmRNA (cite your sources) and give how many of each your genome has. How many rRNA operons would you expect in a *Synechococcus*?
-> 5. Describe the columns of the `.gff3` file.
+> 5. Copy one `CDS` line from your `.gff3` file. What does each of its nine columns tell you about that gene?
 > 6. Include the circular genome plot (`.png`) and describe what it shows.
 {: .prompt-question }
 
@@ -129,7 +129,7 @@ head -20 gene_counts.txt
 
 ## A closer look at hypothetical proteins
 
-Pick **three** proteins at random from `bakta_S165/S165.hypotheticals.faa` (`seqkit sample` or `grep -A` can help) and search each on [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/), which looks for known protein domains and families.
+Pick **three** proteins at random from `bakta_S165/S165.hypotheticals.faa` (in your `qc` environment, `seqkit shuffle FILE | seqkit head -n 3` does this) and search each on [InterProScan](https://www.ebi.ac.uk/interpro/search/sequence/), which looks for known protein domains and families.
 
 > **Questions**
 >
@@ -145,4 +145,4 @@ Submit on **Canvas**: your recorded work, answers to questions 1–13 with your 
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used Prokka.</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

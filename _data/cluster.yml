@@ -100,36 +100,57 @@ time_tiers:
     time: 8 h, max 2 days
     note: "≤16 CPUs, 64 GB"
 
-# Full partition list for the table on the page (Markdown allowed in "use")
+# Partition table on the page (Markdown allowed). gpus applies to the -gpu version only.
 partitions:
   - name: short-cpu / short-gpu
     time: 1 hour
-    limits: ""
-    use: Quick tests
+    nodes: no limit
+    cpus: 64
+    gpus: 4
+    memory: 512 GB
+    use: Quick tests. `short-cpu` is the default.
   - name: day-long-cpu / day-long-gpu
     time: 1 day
-    limits: ""
-    use: QC, trimming, most single-sample jobs
+    nodes: no limit
+    cpus: 64
+    gpus: 4
+    memory: 512 GB
+    use: "**Most jobs in this course:** quality control, trimming, assembly, annotation"
   - name: week-long-cpu / week-long-gpu
     time: 7 days
-    limits: "CPU: max 8 nodes per job"
-    use: Long assemblies and annotation runs
+    nodes: "`-cpu`: 8<br>`-gpu`: no limit"
+    cpus: 64
+    gpus: 4
+    memory: 512 GB
+    use: Jobs that run out of time in day-long
   - name: month-long-cpu / month-long-gpu
     time: 30 days
-    limits: "CPU: max 4 nodes per job"
+    nodes: "`-cpu`: 4<br>`-gpu`: no limit"
+    cpus: 64
+    gpus: 4
+    memory: 512 GB
     use: Very long runs (rarely needed in this course)
   - name: interactive-cpu / interactive-gpu
     time: 8 hours by default, 2 days max
-    limits: "1 node, 16 CPUs, 64 GB memory"
-    use: "A live shell on a compute node (`srun --pty bash`). Higher priority, so it starts quickly."
+    nodes: 1
+    cpus: 16
+    gpus: 3
+    memory: 64 GB
+    use: Typing commands live on a compute node with `srun`. Usually starts quickly.
   - name: "*-preempt-cpu / *-preempt-gpu"
     time: same as the regular version
-    limits: "Separate allowance on top of your normal one; can be stopped at any time. * = short, day-long, week-long or month-long"
-    use: "Extra capacity when the cluster is quiet. See [Preempt queues](#preempt-queues-extra-capacity-that-can-be-taken-back)."
+    nodes: same as the regular version
+    cpus: 64 more
+    gpus: 4 more
+    memory: 512 GB
+    use: "Extra capacity, but your job can be stopped. See [Preempt queues](#preempt-queues-extra-capacity-that-can-be-taken-back)."
   - name: bio
     time: no limit
-    limits: "**Restricted:** node25 only, members of the biousers group"
-    use: "Not for course work unless your instructor says so."
+    nodes: 1
+    cpus: 128
+    gpus: "—"
+    memory: 1 TB
+    use: "**Restricted** to the `biousers` group. Don't use it unless your instructor tells you to."
 
 # Per-user caps on the normal (non-preempt) queues, from ITS (Nov 2026)
 user_caps:
@@ -152,4 +173,4 @@ storage:
     path: "/home/abradshaw/course_data"
     short: "raw reads & team folders"
     quota: "none"
-    use: Raw reads (read-only) and team folders. See the Course data tab.
+    use: "Raw reads (read-only) and team folders. See [Course data](../data/)."

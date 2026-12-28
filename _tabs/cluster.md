@@ -29,8 +29,6 @@ Your prompt will then show `your_username@{{ site.data.cluster.login_host }}`: y
 
 ## The machines
 
-Exact numbers from `sinfo -N -o "%N %c %m %G"`.
-
 | Group | Nodes | How many | CPU cores each | Memory each | GPUs each |
 |---|---|---|---|---|---|
 | CPU nodes | `node3`–`node16` | 14 | 40 | 128 GB | none |
@@ -46,41 +44,18 @@ In total the CPU nodes have 1,152 cores and the GPU nodes 208 cores and 9 GPUs.
 
 ## Partitions
 
-A *partition* is a set of nodes with its own time limit. Clark's partitions are named by **how long a job may run**, with `-cpu` (runs on `node[1-24]`) or `-gpu` (runs on `gpu[1-4]`) on the end. Pick one with `--partition`.
+A *partition* is a set of nodes with its own time limit. Clark's partitions are named by **how long a job may run**, ending in `-cpu` (runs on `node[1-24]`) or `-gpu` (runs on `gpu[1-4]`). Pick one with `--partition`. The table shows the most one job can get; only `-gpu` partitions have GPUs.
 
-| Partition | Time limit | Limits | Use it for |
-|---|---|---|---|
+| Partition | Time limit | Nodes | CPUs | GPUs | Memory per node | Use it for |
+|---|---|---|---|---|---|---|
 {% for p in site.data.cluster.partitions -%}
-| {% assign names = p.name | split: ' / ' %}{% for n in names %}<code>{{ n }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %} | {{ p.time }} | {{ p.limits }} | {% include cluster-cell.html v=p.use %} |
+| {% assign names = p.name | split: ' / ' %}{% for n in names %}<code>{{ n }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %} | {{ p.time }} | {{ p.nodes }} | {{ p.cpus }} | {{ p.gpus }} | {{ p.memory }} | {{ p.use }} |
 {% endfor %}
 
-> The **bio** node (`node25`, partition `bio`) is **restricted** to members of the `biousers` group. Don't submit jobs to it unless your instructor tells you to.
-{: .prompt-danger }
-
-> If you don't set `--partition`, your job goes to **short-cpu** and is killed after **1 hour**. For anything longer, ask for `day-long-cpu` or `week-long-cpu`.
+> If you don't set `--partition`, your job goes to **short-cpu** and is killed after **1 hour**. For anything longer, use `day-long-cpu`.
 {: .prompt-warning }
 
-### The most one job can get
-
-| Partition | Time limit | Max nodes | Max CPUs | Max GPUs | Max memory (one node) |
-|---|---|---|---|---|---|
-| `short-cpu` | 1 hour | no limit | 64 | — | 512 GB |
-| `day-long-cpu` | 1 day | no limit | 64 | — | 512 GB |
-| `week-long-cpu` | 7 days | 8 | 64 | — | 512 GB |
-| `month-long-cpu` | 30 days | 4 | 64 | — | 512 GB |
-| `interactive-cpu` | 8 hours (2 days max) | 1 | 16 | — | 64 GB |
-| `short-gpu` | 1 hour | no limit | 64 | 4 | 512 GB |
-| `day-long-gpu` | 1 day | no limit | 64 | 4 | 512 GB |
-| `week-long-gpu` | 7 days | no limit | 64 | 4 | 512 GB |
-| `month-long-gpu` | 30 days | no limit | 64 | 4 | 512 GB |
-| `interactive-gpu` | 8 hours (2 days max) | 1 | 16 | 3 | 64 GB |
-| `*-preempt-cpu` | same as regular | same as regular | 64 more | — | 512 GB |
-| `*-preempt-gpu` | same as regular | no limit | 64 more | 4 more | 512 GB |
-| `bio` (restricted) | no limit | 1 | 128 | — | 1 TB |
-
-The 64-CPU and 4-GPU maximums are your per-user limit, and 512 GB is the memory of the largest nodes (`node17` and `gpu3`). Only `interactive-*` sets lower caps of its own. Most CPU nodes have 128 GB, so larger requests may wait longer.
-
-Check the live numbers yourself with `sinfo` (see [Commands](#commands-you-will-use-every-week) below).
+512 GB is the memory of the largest nodes (`node17` and `gpu3`). Most CPU nodes have 128 GB, so jobs that ask for more may wait longer.
 
 ### Your share of the cluster
 
@@ -88,14 +63,9 @@ To keep things fair when the cluster is busy, each person can use at most **{{ s
 
 ### Preempt queues: extra capacity that can be taken back
 
-Every normal queue has a `-preempt` twin with the same time limit:
+The short, day-long, week-long and month-long partitions each have a `-preempt` twin with the same time limit. Add `-preempt` before the ending, as in `#SBATCH --partition=short-preempt-cpu`.
 
-- `short-preempt-cpu`, `day-long-preempt-cpu`, `week-long-preempt-cpu`, `month-long-preempt-cpu`
-- `short-preempt-gpu`, `day-long-preempt-gpu`, `week-long-preempt-gpu`, `month-long-preempt-gpu`
-
-Use one by naming it, for example `#SBATCH --partition=short-preempt-cpu`.
-
-Usage in the preempt queues is **counted separately** from your normal allowance, so you can be using all {{ site.data.cluster.user_caps.cpus }} of your normal CPUs and run up to another {{ site.data.cluster.user_caps.cpus }} CPUs in preempt queues at the same time.
+Preempt queues have their own allowance: up to another {{ site.data.cluster.user_caps.cpus }} CPUs and {{ site.data.cluster.user_caps.gpus }} GPUs on top of your normal limit.
 
 **A preempt job can be stopped at any time.** If a regular job needs its hardware and there is no room elsewhere:
 
@@ -110,10 +80,10 @@ Usage in the preempt queues is **counted separately** from your normal allowance
 
 ## Storage
 
-| Space | Path | Quota | What goes here |
-|---|---|---|---|
+| Space | Path | What goes here |
+|---|---|---|
 {% for s in site.data.cluster.storage -%}
-| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {% include cluster-cell.html v=s.quota %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
+| **{{ s.name }}** ({{ s.short }}) | {% include cluster-cell.html v=s.path code=true %} | {{ s.use }}{% if s.check %} {% include cluster-cell.html v=s.check %}{% endif %} |
 {% endfor %}
 
 > There are no per-user quotas, and space is tight: `/home` is over 90% full and `/scratch` holds 500 GB for everyone. Link to raw reads instead of copying them, delete intermediate files, and empty your `/scratch` folder when a job finishes.
@@ -166,7 +136,7 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 
 | Option | What it sets | Example |
 |---|---|---|
-| `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_SYN01` |
+| `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_S165` |
 | `--partition` | Which partition to run in (sets the time limit) | `--partition=week-long-cpu` |
 | `--nodes` | Number of computers. Keep at 1 unless a tool says it uses MPI. | `--nodes=1` |
 | `--ntasks` | Number of copies of the program (MPI). Keep at 1. | `--ntasks=1` |
@@ -248,6 +218,7 @@ mamba activate qc
 
 # Pick line number $SLURM_ARRAY_TASK_ID from samples.txt
 SAMPLE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
+mkdir -p trimmed
 
 fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
       -o trimmed/${SAMPLE}_R1.fastq.gz -O trimmed/${SAMPLE}_R2.fastq.gz \
@@ -259,11 +230,12 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
+| Job stays `PD` with the reason `PartitionTimeLimit` | `--time` is longer than the partition allows | Cancel it, then lower `--time` or pick a longer partition |
 | Job stays `PD` for a long time | You asked for more than is free, or the cluster is busy | `scontrol show job ID` for the reason; ask for less memory, CPUs or time |
 | State `TO` after exactly 1 hour | No `--partition`, so it ran in `short-cpu` | Add `--partition=day-long-cpu` (or longer) |
 | State `TO` | Not enough `--time` | Increase `--time` (and the partition) and resubmit |
 | State `OOM`, or `Killed` in the log | Not enough `--mem` | Check `sacct` MaxRSS, then ask for more |
-| `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line; run `mamba shell init` once on the login node |
+| `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line. If mamba also fails on the login node, see [week 1 Troubleshooting]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) |
 | `BASHRCSOURCED: unbound variable` | `set -euo pipefail` comes before `source ~/.bashrc` | Put `source ~/.bashrc` first |
 | No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
 | `command not found` for your tool | Wrong or no environment active | Check the `mamba activate` line and `mamba list` |

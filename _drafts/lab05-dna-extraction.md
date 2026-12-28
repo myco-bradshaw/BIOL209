@@ -64,7 +64,7 @@ We use the **Monarch Genomic DNA Purification Kit** (NEB T3010). The full manual
 
 ### NanoDrop (purity)
 
-1. Take your DNA and the kit's gDNA Elution Buffer (for the blank) to the NanoDrop with your TA.
+1. Take your DNA and the kit's gDNA Elution Buffer (for the blank) to the NanoDrop with your TA or instructor.
 2. Blank with elution buffer, then measure 1–2 µL of your DNA.
 3. Record the **concentration**, the **260/280** ratio and the **260/230** ratio.
 4. Take a picture of the absorbance curve.
@@ -81,13 +81,7 @@ We use the **Monarch Genomic DNA Purification Kit** (NEB T3010). The full manual
 8. Run for 30 min at 95 V.
 9. Image the gel on the blue-light transilluminator and save the picture for your report.
 
-## What to turn in
-
-Submit a short report on **Canvas** with:
-
-- your Qubit concentration, NanoDrop concentration, 260/280 and 260/230 ratios, and the NanoDrop curve
-- your recorded observations and any changes to the protocol
-- your gel picture, with the ladder sizes marked and the size of your DNA indicated
+## Questions
 
 > **Questions**
 >
@@ -98,6 +92,15 @@ Submit a short report on **Canvas** with:
 > 5. Did you extract enough DNA, of good enough quality, for Nanopore sequencing? (Check the amount the ligation sequencing kit asks for.)
 {: .prompt-question }
 
+## What to turn in
+
+Submit a short report on **Canvas** with:
+
+- your Qubit concentration, NanoDrop concentration, 260/280 and 260/230 ratios, and the NanoDrop curve
+- your recorded observations and any changes to the protocol
+- your gel picture, with the ladder sizes marked and the size of your DNA indicated
+- your answers to questions 1–5
+
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license) and the NEB Monarch Genomic DNA Purification Kit manual.</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license) and the NEB Monarch Genomic DNA Purification Kit manual.</small>

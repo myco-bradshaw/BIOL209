@@ -17,7 +17,7 @@ tags: [week 3, fastq, fastqc, illumina]
 > **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
 {: .prompt-tip }
 
-Today we start on the Illumina reads of the *Synechococcus* isolates from the Ahlgren Lab that we will assemble and annotate this semester: **S165, S166, S167** and one more (see the [Course data]({{ '/data/' | relative_url }}) tab). Your team works on one isolate.
+Today we start on the Illumina reads of the *Synechococcus* isolates from the Ahlgren Lab that we will assemble and annotate this semester. Your team works on one isolate; find yours on the [Course data]({{ '/data/' | relative_url }}) tab.
 
 The isolates were sequenced on an Illumina instrument as **paired-end** reads, **150 bp** long. Before you look at anything:
 
@@ -48,6 +48,9 @@ ln -s $DATA/raw_data/$SAMPLE/*R2*.fastq.gz raw_data/${SAMPLE}_R2.fastq.gz
 ls -l raw_data/
 ```
 
+> **`SAMPLE` and `DATA` are forgotten when you log out or start an interactive session.** If a command can't find your files, set them again and `cd` back to your folder. The same is true in every later lab.
+{: .prompt-tip }
+
 > The raw reads are shared and read-only. Never try to edit, move or delete them. Write all results to **your own** folder.
 {: .prompt-danger }
 
@@ -67,10 +70,10 @@ zcat raw_data/${SAMPLE}_R1.fastq.gz | head -8
 
 Every read takes **four lines**:
 
-1. A header starting with `@`: the instrument, run, flowcell, position of the cluster, and which read of the pair it is
+1. A header starting with `@`: the instrument, run, flow cell, position of the cluster, and which read of the pair it is
 2. The DNA sequence
 3. A `+` separator
-4. The quality of each base, one character per base ([Phred scores](https://en.wikipedia.org/wiki/Phred_quality_score) written as letters)
+4. The quality of each base, one character per base. [The Crash Course]({{ '/data-formats/' | relative_url }}#reading-the-quality-line) tab shows how to read it.
 
 The text between the `@` and the first `:` is the **instrument ID**, and every read in the file starts with it.
 
@@ -82,10 +85,10 @@ The text between the `@` and the first `:` is the **instrument ID**, and every r
 > 6. Are the numbers of reads in R1 and R2 the same? Should they be? Why?
 {: .prompt-question }
 
-> Counting lines in a big compressed file takes a minute or two. That's fine on the login node once, but if you want to time it, try `time zcat raw_data/${SAMPLE}_R1.fastq.gz | wc -l`.
+> Counting lines in a big compressed file takes a minute or two. That's fine on the login node.
 {: .prompt-tip }
 
-Collect the numbers from the other teams (they'll post them on the class board) and fill in:
+Share your numbers with the other teams during lab, and fill in:
 
 | Isolate | Instrument ID | Reads in R1 | Reads in R2 |
 |---|---|---|---|
@@ -164,4 +167,4 @@ Submit on **Canvas**: your recorded work, answers to questions 1–14 with your 
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>

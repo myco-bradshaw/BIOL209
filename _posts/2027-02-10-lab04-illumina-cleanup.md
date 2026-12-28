@@ -36,6 +36,13 @@ Check which of these your isolate has (and whether it has others) using your own
 > 2. Which of these problems can trimming fix, and which can't? (Think about the GC peaks: what could cause two of them?)
 {: .prompt-question }
 
+## Set up
+
+```bash
+SAMPLE=S165                                   # CHANGE to your isolate
+cd ~/genome_project/$SAMPLE
+```
+
 ## Cleaning reads with fastp
 
 [`fastp`](https://github.com/OpenGene/fastp) trims adapters, cuts low-quality ends, drops short or poor reads and writes its own before-and-after report, all in one pass. It's already in your `qc` environment.
@@ -44,7 +51,7 @@ The options you're most likely to want:
 
 | Problem | fastp option | What it does |
 |---|---|---|
-| Adapters | `--detect_adapter_for_pe` | Finds and removes adapters by overlapping the read pairs |
+| Adapters | `--detect_adapter_for_pe` | Searches the reads for adapter sequences. (For pairs, fastp already trims adapters it finds by overlapping R1 and R2.) |
 | Poor bases at the 3′ end | `--trim_tail1 N` / `--trim_tail2 N` | Cuts a fixed N bases off the end of R1 / R2 |
 | | `--cut_right --cut_right_mean_quality Q` | Slides a window along each read and cuts once quality drops below Q |
 | Poor bases at the 5′ start | `--trim_front1 N` / `--trim_front2 N` | Cuts N bases off the start |
@@ -58,7 +65,7 @@ fastp only keeps a pair if **both** reads pass; a read whose partner failed goes
 
 ### Your cleaning job
 
-Save this as `fastp_clean.sh` in `~/genome_project/S165` (your isolate), and **change the options** to match your plan:
+Save this as `fastp_clean.sh` in `~/genome_project/$SAMPLE`. **Add the options in your plan** after the `--length_required` line, one per line, each ending with a space and a `\`:
 
 ```bash
 #!/bin/bash
@@ -89,7 +96,6 @@ fastp \
   --thread "$SLURM_CPUS_PER_TASK" \
   --html qc/clean/${SAMPLE}_fastp.html \
   --json qc/clean/${SAMPLE}_fastp.json
-  # CHANGE: add your options above this line, ending every line but the last with \
 
 # FastQC on the cleaned reads, then one MultiQC report with raw and clean side by side
 fastqc --threads "$SLURM_CPUS_PER_TASK" --outdir qc/clean clean/${SAMPLE}_R?.clean.fastq.gz
@@ -100,13 +106,13 @@ multiqc --force --outdir qc/compare qc/raw qc/clean
 sbatch fastp_clean.sh
 ```
 
-> This example only removes adapters and drops reads shorter than 100 bp. Decide what else your reads need and justify each value (bases trimmed, quality threshold, minimum length).
+> This example removes adapters, drops reads shorter than 100 bp, and applies fastp's default quality filter (a read is dropped if more than 40% of its bases are below Q15). Decide what else your reads need and justify each value (bases trimmed, quality threshold, minimum length).
 {: .prompt-warning }
 
 > Try settings quickly before the full run: make a small test file with `zcat raw_data/${SAMPLE}_R1.fastq.gz | head -400000 > test_R1.fq` (and the same for R2), then run fastp on those in an interactive session (`srun --partition=interactive-cpu --cpus-per-task=4 --mem=4G --time=01:00:00 --pty bash`).
 {: .prompt-tip }
 
-Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to your laptop with `scp`, as last week.
+Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 > **Questions**
 >
@@ -124,4 +130,4 @@ Submit on **Canvas**: your recorded work, answers to questions 1–7, the fastp 
 
 ---
 
-<small>Adapted from the *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license). The 2026 version of this lab used Trimmomatic.</small>
+<small>Adapted from *The Genome Project* exercise guidebook by Javier F. Tabima Restrepo (MIT license).</small>
