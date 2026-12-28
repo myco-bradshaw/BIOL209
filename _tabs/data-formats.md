@@ -264,7 +264,7 @@ samtools view -h mapped.bam | head      # read it as SAM
 samtools flagstat mapped.bam            # how many reads mapped?
 ```
 
-Many tools need the BAM **sorted** by position and **indexed**. The index is a small extra file, `mapped.bam.bai`, that lets a program jump straight to one region. Keep the two files together.
+Many tools need the BAM **sorted** by position and **indexed**. The index is a small extra file, `mapped.bam.csi` or `mapped.bam.bai`, that lets a program jump straight to one region. Keep the two files together.
 
 ### VCF: variants
 

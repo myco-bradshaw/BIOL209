@@ -111,10 +111,10 @@ ls -lh bakta_S165/                            # CHANGE to your isolate
 
 ## Summarize the gene functions
 
-The 8th column of the `.tsv` file is the product (the predicted function). Count how often each one appears:
+The 8th column of the `.tsv` file is the product (the predicted function). Count how often each one appears among the protein-coding genes (`cds`):
 
 ```bash
-grep -v '^#' bakta_S165/S165.tsv | cut -f 8 | sort | uniq -c | sort -nr > gene_counts.txt
+awk -F'\t' '$2 == "cds"' bakta_S165/S165.tsv | cut -f 8 | sort | uniq -c | sort -nr > gene_counts.txt
 head -20 gene_counts.txt
 ```
 
@@ -124,7 +124,7 @@ head -20 gene_counts.txt
 > 7. What is the most common annotation?
 > 8. What is the most common annotation that is **not** a hypothetical or uncharacterized protein?
 > 9. What are the five most common annotations in your genome? Do any make sense for a photosynthetic marine bacterium?
-> 10. What percentage of your proteins are hypothetical?
+> 10. What percentage of your CDS are hypothetical? We used Bakta's smaller `light` database. How might the full database change this number?
 {: .prompt-question }
 
 ## A closer look at hypothetical proteins

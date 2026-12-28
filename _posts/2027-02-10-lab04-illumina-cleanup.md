@@ -98,8 +98,9 @@ fastp \
   --json qc/clean/${SAMPLE}_fastp.json
 
 # FastQC on the cleaned reads, then one MultiQC report with raw and clean side by side
+# (--dirs adds the folder to each sample name, so raw and clean stay separate)
 fastqc --threads "$SLURM_CPUS_PER_TASK" --outdir qc/clean clean/${SAMPLE}_R?.clean.fastq.gz
-multiqc --force --outdir qc/compare qc/raw qc/clean
+multiqc --force --dirs --outdir qc/compare qc/raw qc/clean
 ```
 
 ```bash

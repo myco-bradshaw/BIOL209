@@ -92,7 +92,13 @@ cat quast_kmers/report.txt
 exit
 ```
 
-For a quick one-line summary of a single assembly, BBMap's `stats.sh in=spades_clean_k47/scaffolds.fasta` also works.
+Two things to know before you compare:
+
+- QUAST's `# contigs` and `Total length` rows count only pieces of 500 bp or longer. Use those rows for every assembly.
+- SPAdes corrects read errors itself before it assembles, so the raw and cleaned reads may give more similar results than you expect.
+
+> **Longer isn't always better.** Our cultures contain other bacteria, and their DNA adds to the total length. You'll remove it in week 6. For now, judge an assembly by how fragmented it is (number of scaffolds, N50, L90) and treat a total far above 2.5 Mb as a sign of contamination.
+{: .prompt-warning }
 
 > **Questions**
 >
@@ -114,7 +120,7 @@ For a quick one-line summary of a single assembly, BBMap's `stats.sh in=spades_c
 
 ## Part 2: Letting the assembler choose k (Unicycler)
 
-Testing k by hand is slow. [Unicycler](https://github.com/rrwick/Unicycler) is a pipeline built for bacterial genomes: it runs SPAdes over a range of k values, keeps the best graph, and cleans it up. Save as `unicycler_short.sh`:
+Testing k by hand is slow. [Unicycler](https://github.com/rrwick/Unicycler) is a pipeline built for bacterial genomes: it runs SPAdes over a range of k values, keeps the best graph, and cleans it up. Unlike SPAdes on its own, it doesn't correct read errors first, and it discards contigs with much lower depth than the main genome, which removes some contamination. Save as `unicycler_short.sh`:
 
 ```bash
 #!/bin/bash
