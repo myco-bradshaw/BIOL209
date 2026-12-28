@@ -1,8 +1,8 @@
 ---
-title: "Week 1: Getting on the cluster & installing mamba"
+title: "Lab 1: Getting on the cluster & installing mamba"
 date: 2027-01-20 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 1, unix, mamba]
+tags: [lab 1, unix, mamba]
 ---
 
 **Lab dates:** Jan 20 (Sec. 901) / Jan 21 (Sec. 902)

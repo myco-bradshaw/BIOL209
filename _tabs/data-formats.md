@@ -12,13 +12,13 @@ Genomics relies on a few file types, nearly all of them plain text. This page co
 
 | File | Extensions | What it holds | First used |
 |---|---|---|---|
-| [FASTA](#fasta-sequences) | `.fasta` `.fa` `.fna` `.ffn` `.faa` | Sequences: DNA, RNA or protein | [Week 2]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
-| [FASTQ](#fastq-sequencing-reads) | `.fastq` `.fq` | Sequencing reads, with a quality for every base | [Week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}) |
-| [Assembly](#assemblies-contigs-and-scaffolds) | `.fasta` `.gfa` | A genome rebuilt from reads | [Week 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}) |
-| [SAM / BAM](#sam-and-bam-aligned-reads) | `.sam` `.bam` | Where each read lands on a genome | [Week 6]({% link _posts/2027-02-24-lab06-removing-contamination.md %}) |
-| [GFF3](#gff3-feature-coordinates) | `.gff3` `.gff` | Where the genes and other features are | [Week 7]({% link _posts/2027-03-03-lab07-annotation.md %}) |
-| [GenBank](#genbank-sequence-and-annotation-together) | `.gbff` `.gbk` `.gb` | Sequence and annotation in one file | [Week 7]({% link _posts/2027-03-03-lab07-annotation.md %}) |
-| [VCF](#vcf-variants) | `.vcf` | Positions where genomes differ | Week 9 lectures |
+| [FASTA](#fasta-sequences) | `.fasta` `.fa` `.fna` `.ffn` `.faa` | Sequences: DNA, RNA or protein | [Lab 2]({% link _posts/2027-01-27-lab02-unix-cluster.md %}) |
+| [FASTQ](#fastq-sequencing-reads) | `.fastq` `.fq` | Sequencing reads, with a quality for every base | [Lab 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}) |
+| [Assembly](#assemblies-contigs-and-scaffolds) | `.fasta` `.gfa` | A genome rebuilt from reads | [Lab 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}) |
+| [SAM / BAM](#sam-and-bam-aligned-reads) | `.sam` `.bam` | Where each read lands on a genome | [Lab 6]({% link _posts/2027-02-24-lab06-removing-contamination.md %}) |
+| [GFF3](#gff3-feature-coordinates) | `.gff3` `.gff` | Where the genes and other features are | [Lab 7]({% link _posts/2027-03-03-lab07-annotation.md %}) |
+| [GenBank](#genbank-sequence-and-annotation-together) | `.gbff` `.gbk` `.gb` | Sequence and annotation in one file | [Lab 7]({% link _posts/2027-03-03-lab07-annotation.md %}) |
+| [VCF](#vcf-variants) | `.vcf` | Positions where genomes differ | Weeks 11–12 lectures |
 
 A `.gz` on the end, as in `reads.fastq.gz`, means the file is compressed. Look inside with `zcat file.gz | head`; most tools read `.gz` files directly.
 
@@ -153,7 +153,7 @@ It's a multi-FASTA with one record per contig or scaffold, usually longest first
 - **cov** and **depth** say how heavily that piece was covered by reads. SPAdes reports *k-mer* coverage, which is lower than true read coverage. Unicycler reports depth relative to the genome, so `1.00x` is normal and `3.00x` suggests a repeat or a plasmid with about three copies.
 - **circular=true** means the two ends join up, as a finished bacterial chromosome or plasmid should.
 
-SPAdes writes both `contigs.fasta` and `scaffolds.fasta`. We use the scaffolds in week 5.
+SPAdes writes both `contigs.fasta` and `scaffolds.fasta`. We use the scaffolds in lab 5.
 
 You'll also see a **`.gfa`** file, the *assembly graph*. It holds the pieces **and** how they connect, including the tangles the assembler couldn't resolve. Open it in [Bandage](https://rrwick.github.io/Bandage/) to see it as a picture.
 

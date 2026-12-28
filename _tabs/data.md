@@ -16,13 +16,13 @@ All course data is in **`/home/abradshaw/course_data`** on the cluster. The fold
 | What | Folder |
 |---|---|
 | Raw sequencing reads (read-only), one folder per isolate | <mark>[raw_data/ISOLATE]</mark> |
-| Reference genome, *Synechococcus* sp. WH 8101 (week 2) | <mark>[references]</mark> |
-| Finished genomes and annotations to compare (week 9) | <mark>[comparative]</mark> |
+| Reference genome, *Synechococcus* sp. WH 8101 (lab 2) | <mark>[references]</mark> |
+| Finished genomes and annotations to compare (lab 9) | <mark>[comparative]</mark> |
 | Your team's shared folder | <mark>[teams/TEAM_NAME]</mark> |
 
 ## Datasets
 
-Each team works on one marine *Synechococcus* isolate from the Ahlgren Lab. S165 is a class example of a culture that may hold more than one strain (see [week 6]({% link _posts/2027-02-24-lab06-removing-contamination.md %})), so no team is assigned to it.
+Each team works on one marine *Synechococcus* isolate from the Ahlgren Lab. S165 is a class example of a culture that may hold more than one strain (see [lab 6]({% link _posts/2027-02-24-lab06-removing-contamination.md %})), so no team is assigned to it.
 
 | Isolate | Team | Illumina reads (paired-end, 150 bp) | Oxford Nanopore reads |
 |---|---|---|---|
@@ -37,13 +37,13 @@ Some tools need large databases. They are downloaded once for the whole class; *
 
 | Database | Used by | Folder |
 |---|---|---|
-| NCBI `nt` (BLAST) | BlobToolKit, weeks 6 and 8 | `/home/abradshaw/nt` |
-| NCBI taxonomy (`new_taxdump`) | BlobToolKit, weeks 6 and 8 | <mark>[databases/taxdump]</mark> |
-| Bakta database (light) | Bakta, week 7 | <mark>[databases/bakta/db-light]</mark> |
+| NCBI `nt` (BLAST) | BlobToolKit, labs 6 and 8 | `/home/abradshaw/nt` |
+| NCBI taxonomy (`new_taxdump`) | BlobToolKit, labs 6 and 8 | <mark>[databases/taxdump]</mark> |
+| Bakta database (light) | Bakta, lab 7 | <mark>[databases/bakta/db-light]</mark> |
 
 ## Getting the data into your workspace
 
-You link the reads into your own folder, `~/genome_project/ISOLATE/raw_data`, in the labs: Illumina reads in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#set-up-your-sample-folder) and Nanopore reads in [week 8]({% link _posts/2027-03-17-lab08-hybrid-assembly.md %}#set-up).
+You link the reads into your own folder, `~/genome_project/ISOLATE/raw_data`, in the labs: Illumina reads in [lab 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#set-up-your-sample-folder) and Nanopore reads in [lab 8]({% link _posts/2027-03-17-lab08-hybrid-assembly.md %}#set-up).
 
 ## Rules for working with shared data
 

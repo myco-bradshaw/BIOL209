@@ -1,8 +1,8 @@
 ---
-title: "Week 5: DNA extraction & quality check (wet lab)"
+title: "Lab 5: DNA extraction & quality check (wet lab)"
 date: 2027-02-17 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 5, wet lab, dna extraction, nanopore]
+tags: [lab 5, wet lab, dna extraction, nanopore]
 ---
 
 **Lab dates:** Feb 17 (Sec. 901) / Feb 18 (Sec. 902)

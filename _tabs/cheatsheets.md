@@ -4,7 +4,7 @@ icon: fas fa-scroll
 order: 4
 ---
 
-Quick references for the tools we use. For SLURM commands and job scripts, see [The cluster]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week). For basic UNIX commands, see [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#find-your-way-around).
+Quick references for the tools we use. For SLURM commands and job scripts, see [The cluster]({{ '/cluster/' | relative_url }}#commands-you-will-use-every-week). For basic UNIX commands, see [lab 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#find-your-way-around).
 
 ## Conda and mamba
 
@@ -29,7 +29,7 @@ Conda installs bioinformatics software into separate *environments*. We use **ma
 | Rebuild an environment from a file | `mamba env create -f practice.yml` |
 | Delete an environment | `mamba env remove -n practice` |
 
-> New to mamba? Install it with the [week 1 tutorial]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). If `mamba` or `mamba activate` gives an error, see its [Troubleshooting]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting).
+> New to mamba? Install it with the [lab 1 tutorial]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). If `mamba` or `mamba activate` gives an error, see its [Troubleshooting]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting).
 {: .prompt-warning }
 
 > Make one environment per project or pipeline step rather than installing everything into `base`. It avoids version conflicts and makes your work reproducible.

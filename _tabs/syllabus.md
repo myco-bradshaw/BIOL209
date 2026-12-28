@@ -128,7 +128,7 @@ Weekly labs build the skills used in the research project: UNIX and cluster jobs
 
 **Outcomes addressed:** 1.1, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 4.2, 4.3
 
-- We will sequence and analyze the genomes of four strains of marine *Synechococcus*, cyanobacteria that are abundant in surface oceans worldwide. Our genomes will add to the known diversity of the genus.
+- We will sequence and analyze the genomes of three or four strains of marine *Synechococcus*, cyanobacteria that are abundant in surface oceans worldwide. Our genomes will add to the known diversity of the genus.
 
 - Teams of 3–4 students will sequence, assemble, and annotate the genomes with a bioinformatics pipeline they design. A written proposal outlines the major procedures.
 
@@ -139,7 +139,7 @@ Weekly labs build the skills used in the research project: UNIX and cluster jobs
 | **Component**                        | **% of grade** | **Due**                                                        |
 |--------------------------------------|----------------|----------------------------------------------------------------|
 | Project proposal                     | 10%            | Fri, Mar 5 (before spring break)                               |
-| Progress updates & methodology       | 5%             | Week 13 (Apr 20 / 23)                                          |
+| Progress updates & methodology       | 5%             | Weeks 13–14 (Tue, Apr 13 & 20)                                 |
 | Final paper (short research article) | 15%            | Final exam period, May 6–12 <mark>[date]</mark> |
 | Final presentation                   | 20%            | Apr 27 / 30                                                    |
 
@@ -167,9 +167,19 @@ Lectures, labs, due dates, and [key academic dates]({{ "/schedule/" | relative_u
 
 There is no required textbook. Readings are primary and secondary literature articles, which will be posted on Canvas at least one week before they are discussed.
 
-{% comment %} TO DO: list course readings here, if wanted.
-Format: Author(s). Year. Title. Journal Volume: pages. https://doi.org/…
-{% endcomment %}
+### Course Readings
+
+The [Schedule]({{ "/schedule/" | relative_url }}) shows which lecture each reading goes with.
+
+- Goodwin, S., J.D. McPherson, and W.R. McCombie. 2016. Coming of age: ten years of next-generation sequencing technologies. *Nature Reviews Genetics* 17: 333–351. <https://doi.org/10.1038/nrg.2016.49>
+- Blaxter, M., J.M. Archibald, A.K. Childers, et al. 2022. Why sequence all eukaryotes? *Proceedings of the National Academy of Sciences USA* 119(4): e2115636118. <https://doi.org/10.1073/pnas.2115636118>
+- <mark>[Jake Nash guest lecture paper, Feb 9]</mark>
+- Li, H., and R. Durbin. 2024. Genome assembly in the telomere-to-telomere era. *Nature Reviews Genetics* 25: 658–670. <https://doi.org/10.1038/s41576-024-00718-w>
+- Ji, H.J., M. Pertea, and S.L. Salzberg. 2026. Annotating genomes at increased scale and resolution. *Nature Reviews Genetics* 27: 429–441. <https://doi.org/10.1038/s41576-026-00937-3>
+- Langschied, F., N. Bordin, S. Cosentino, et al. 2024. Quest for Orthologs in the era of biodiversity genomics. *Genome Biology and Evolution* 16(10): evae224. <https://doi.org/10.1093/gbe/evae224>
+- Gutiérrez-Valencia, J., P.W. Hughes, E.L. Berdan, and T. Slotte. 2021. The genomic architecture and evolutionary fates of supergenes. *Genome Biology and Evolution* 13(5): evab057. <https://doi.org/10.1093/gbe/evab057>
+
+Journal club papers 1–4 will be chosen by class vote and posted on Canvas.
 
 ## Required Activities and Costs
 
