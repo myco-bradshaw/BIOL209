@@ -1,8 +1,8 @@
 ---
-title: "Week 2: UNIX challenge & submitting jobs to the cluster"
+title: "Lab 2: UNIX challenge & submitting jobs to the cluster"
 date: 2027-01-27 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 2, unix, slurm]
+tags: [lab 2, unix, slurm]
 ---
 
 **Lab dates:** Jan 27 (Sec. 901) / Jan 28 (Sec. 902)
@@ -41,7 +41,7 @@ ls
 
 ### Make this week's environment
 
-You installed mamba in [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). Now make `qc`, the environment for looking at and cleaning reads. You'll use it in most labs. This takes a few minutes:
+You installed mamba in [lab 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}). Now make `qc`, the environment for looking at and cleaning reads. You'll use it in most labs. This takes a few minutes:
 
 ```bash
 mamba create -n qc -c conda-forge -c bioconda fastqc fastp multiqc seqkit nanoplot
@@ -49,7 +49,7 @@ mamba activate qc
 seqkit version      # should print a version number
 ```
 
-> If `mamba` is not found, go back to [week 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) and finish the install first.
+> If `mamba` is not found, go back to [lab 1]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) and finish the install first.
 {: .prompt-warning }
 
 ## Part 2: The UNIX challenge

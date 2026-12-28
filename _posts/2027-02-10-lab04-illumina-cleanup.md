@@ -1,8 +1,8 @@
 ---
-title: "Week 4: Improving Illumina read quality"
+title: "Lab 4: Improving Illumina read quality"
 date: 2027-02-10 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 4, fastp, trimming, illumina]
+tags: [lab 4, fastp, trimming, illumina]
 ---
 
 **Lab dates:** Feb 10 (Sec. 901) / Feb 11 (Sec. 902)
@@ -28,7 +28,7 @@ Last week's FastQC reports showed problems that can degrade an assembly. In past
 - reads whose **average quality** is well below the maximum
 - a **bimodal GC content** distribution (two peaks)
 
-Check which of these your isolate has (and whether it has others) using your own reports from week 3.
+Check which of these your isolate has (and whether it has others) using your own reports from lab 3.
 
 > **Questions**
 >
@@ -113,7 +113,7 @@ sbatch fastp_clean.sh
 > Try settings quickly before the full run: make a small test file with `zcat raw_data/${SAMPLE}_R1.fastq.gz | head -400000 > test_R1.fq` (and the same for R2), then run fastp on those in an interactive session (`srun --partition=interactive-cpu --cpus-per-task=4 --mem=4G --time=01:00:00 --pty bash`).
 {: .prompt-tip }
 
-Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
+Copy `qc/clean/${SAMPLE}_fastp.html` and `qc/compare/multiqc_report.html` to your laptop with `scp`, as in [lab 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 > **Questions**
 >

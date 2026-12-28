@@ -1,8 +1,8 @@
 ---
-title: "Week 6: Finding & removing contamination"
+title: "Lab 6: Finding & removing contamination"
 date: 2027-02-24 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 6, assembly, contamination, blobtoolkit]
+tags: [lab 6, assembly, contamination, blobtoolkit]
 ---
 
 **Lab dates:** Feb 24 (Sec. 901) / Feb 25 (Sec. 902)
@@ -17,12 +17,12 @@ tags: [week 6, assembly, contamination, blobtoolkit]
 > **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
 {: .prompt-tip }
 
-> The BLAST job takes a few hours. **At the start of lab, make the `btk` environment, then submit two jobs:** [read mapping](#read-coverage) and [BLAST](#part-2-finding-contaminant-scaffolds-with-blobtoolkit). Finish before the week 7 lab, which uses your cleaned assembly.
+> The BLAST job takes a few hours. **At the start of lab, make the `btk` environment, then submit two jobs:** [read mapping](#read-coverage) and [BLAST](#part-2-finding-contaminant-scaffolds-with-blobtoolkit). Finish before lab 7, which uses your cleaned assembly.
 {: .prompt-warning }
 
 ## Set up
 
-You'll work on the `best_assembly.fasta` you chose in [week 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}), in the same folder:
+You'll work on the `best_assembly.fasta` you chose in [lab 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}), in the same folder:
 
 ```bash
 SAMPLE=S166                                   # CHANGE to your isolate
@@ -188,7 +188,7 @@ awk -F'\t' 'NR > 1 {n[$6]++; len[$6] += $4; total += $4}
   END {for (p in n) printf "%s\t%d\t%d\t%.1f%%\n", p, n[p], len[p], 100 * len[p] / total}' blob_table.tsv
 ```
 
-Copy the PNG files to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
+Copy the PNG files to your laptop with `scp`, as in [lab 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 **The blob plot** has one circle per scaffold: GC content along the bottom, coverage up the side (log scale), circle size = scaffold length, color = phylum. Scaffolds from one genome cluster together at similar GC and coverage; contaminants sit apart. The histograms along the edges sum scaffold length by GC and by coverage. **The cumulative plot** shows how much of the assembly's total length each phylum makes up.
 

@@ -1,8 +1,8 @@
 ---
-title: "Week 7: Gene prediction & annotation"
+title: "Lab 7: Gene prediction & annotation"
 date: 2027-03-03 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 7, annotation, bakta]
+tags: [lab 7, annotation, bakta]
 ---
 
 **Lab dates:** Mar 3 (Sec. 901) / Mar 4 (Sec. 902)
@@ -35,7 +35,7 @@ Bakta needs a large reference database. It's already downloaded for the class, s
 ls /home/abradshaw/course_data/databases/bakta/db-light
 ```
 
-We'll annotate the cleaned, cyanobacteria-only assembly you made in week 6:
+We'll annotate the cleaned, cyanobacteria-only assembly you made in lab 6:
 
 ```bash
 SAMPLE=S166                                   # CHANGE to your isolate

@@ -1,8 +1,8 @@
 ---
-title: "Week 9: Comparing genomes"
+title: "Lab 9: Comparing genomes"
 date: 2027-03-24 10:25:00 -0400
 categories: [Lab tutorials]
-tags: [week 9, comparative genomics, fastani, mummer]
+tags: [lab 9, comparative genomics, fastani, mummer]
 ---
 
 **Lab dates:** Mar 24 (Sec. 901) / Mar 25 (Sec. 902)
@@ -136,7 +136,7 @@ For a gene in `only_other.txt`, use `$OTHER.tsv` instead. When you're done, type
 > 10. In 3–4 sentences, summarize how similar the two genomes are, using your ANI, SNP and gene results.
 {: .prompt-question }
 
-> Matching names is a quick first look. For your project, compare the protein sequences with an orthology method from the week 8 lectures.
+> Matching names is a quick first look. For your project, compare the protein sequences with a method from the orthology lectures (weeks 9–10).
 {: .prompt-tip }
 
 ## What to turn in

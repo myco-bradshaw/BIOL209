@@ -1,8 +1,8 @@
 ---
-title: "Week 3: FASTQ files & read quality"
+title: "Lab 3: FASTQ files & read quality"
 date: 2027-02-03 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 3, fastq, fastqc, illumina]
+tags: [lab 3, fastq, fastqc, illumina]
 ---
 
 **Lab dates:** Feb 3 (Sec. 901) / Feb 4 (Sec. 902)
@@ -154,7 +154,7 @@ scp "your_username@hpc.clarku.edu:~/genome_project/S166/qc/raw/*.html" .
 > {: start="8"}
 > 8. How many reads are in each file according to FastQC? Does this match your count?
 > 9. What is the read length? Is that what you expected?
-> 10. What is the GC content? Look up the GC content of a published *Synechococcus* genome (e.g. WH 8101 from week 2). Does yours match?
+> 10. What is the GC content? Look up the GC content of a published *Synechococcus* genome (e.g. WH 8101 from lab 2). Does yours match?
 > 11. Describe the sequence quality: per-base quality, per-tile quality and per-sequence quality scores.
 > 12. Are the forward (R1) and reverse (R2) reads of similar quality? If not, how do they differ?
 > 13. Which modules does FastQC flag with a warning or failure? Do any patterns look puzzling or worrying?

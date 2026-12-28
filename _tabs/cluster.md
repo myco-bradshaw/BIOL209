@@ -235,7 +235,7 @@ fastp -i raw_data/${SAMPLE}_R1.fastq.gz -I raw_data/${SAMPLE}_R2.fastq.gz \
 | State `TO` after exactly 1 hour | No `--partition`, so it ran in `short-cpu` | Add `--partition=day-long-cpu` (or longer) |
 | State `TO` | Not enough `--time` | Increase `--time` (and the partition) and resubmit |
 | State `OOM`, or `Killed` in the log | Not enough `--mem` | Check `sacct` MaxRSS, then ask for more |
-| `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line. If mamba also fails on the login node, see [week 1 Troubleshooting]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) |
+| `mamba: command not found` or `activate` fails | mamba not loaded in the job | Keep the `source ~/.bashrc` line. If mamba also fails on the login node, see [lab 1 Troubleshooting]({% link _posts/2027-01-20-lab01-cluster-access-mamba.md %}#troubleshooting) |
 | `BASHRCSOURCED: unbound variable` | `set -euo pipefail` comes before `source ~/.bashrc` | Put `source ~/.bashrc` first |
 | No log file at all | The `logs/` folder didn't exist | `mkdir -p logs` and resubmit |
 | `command not found` for your tool | Wrong or no environment active | Check the `mamba activate` line and `mamba list` |

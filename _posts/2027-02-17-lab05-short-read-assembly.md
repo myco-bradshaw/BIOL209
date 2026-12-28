@@ -1,8 +1,8 @@
 ---
-title: "Week 5: Short-read genome assembly"
+title: "Lab 5: Short-read genome assembly"
 date: 2027-02-17 10:25:00 -0500
 categories: [Lab tutorials]
-tags: [week 5, assembly, spades, unicycler]
+tags: [lab 5, assembly, spades, unicycler]
 ---
 
 **Lab dates:** Feb 17 (Sec. 901) / Feb 18 (Sec. 902)
@@ -18,7 +18,7 @@ tags: [week 5, assembly, spades, unicycler]
 > **Record your work as you go.** Keep your commands, their key output and your notes in one document. You submit it on Canvas with your answers.
 {: .prompt-tip }
 
-> The assembly jobs take hours. **Submit the Part 1 and Part 2 jobs during lab**, then compare the results when they finish. You need your best assembly for the week 6 lab.
+> The assembly jobs take hours. **Submit the Part 1 and Part 2 jobs during lab**, then compare the results when they finish. You need your best assembly for lab 6.
 {: .prompt-warning }
 
 New to assembly? Read [Assemblies: contigs and scaffolds]({{ '/data-formats/' | relative_url }}#assemblies-contigs-and-scaffolds) in The Crash Course first. It explains contigs, scaffolds, N50 and L90.
@@ -97,7 +97,7 @@ Two things to know before you compare:
 - QUAST's `# contigs` and `Total length` rows count only pieces of 500 bp or longer. Use those rows for every assembly.
 - SPAdes corrects read errors itself before it assembles, so the raw and cleaned reads may give more similar results than you expect.
 
-> **Longer isn't always better.** Our cultures contain other bacteria, and their DNA adds to the total length. You'll remove it in week 6. For now, judge an assembly by how fragmented it is (number of scaffolds, N50, L90) and treat a total far above 2.5 Mb as a sign of contamination.
+> **Longer isn't always better.** Our cultures contain other bacteria, and their DNA adds to the total length. You'll remove it in lab 6. For now, judge an assembly by how fragmented it is (number of scaffolds, N50, L90) and treat a total far above 2.5 Mb as a sign of contamination.
 {: .prompt-warning }
 
 > **Questions**

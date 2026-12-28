@@ -22,7 +22,7 @@ When you change a file on the `main` branch, GitHub Actions rebuilds the site in
 | `slides/` | Lecture slide PDFs |
 | `_config.yml` | Site title, theme and settings |
 
-Highlighted text like <mark>[Building/room]</mark> marks a placeholder still to fill in.
+Highlighted text like <mark>[Day/time]</mark> marks a placeholder still to fill in.
 Notes to the instructor sit between `{% comment %}` and `{% endcomment %}` in `_tabs/syllabus.md` and don't show on the site.
 
 ## Quick edit
