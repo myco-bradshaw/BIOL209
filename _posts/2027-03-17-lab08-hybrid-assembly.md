@@ -105,7 +105,7 @@ unicycler \
 sbatch unicycler_hybrid.sh
 ```
 
-When it's done, compare it with your week 6 assembly:
+When it's done, compare it with your week 5 assembly:
 
 ```bash
 srun --partition=interactive-cpu --cpus-per-task=4 --mem=8G --time=01:00:00 --pty bash
@@ -122,7 +122,7 @@ exit
 >
 >    | Assembly | Number of scaffolds | Total length | GC (%) | N50 | L90 |
 >    |---|---|---|---|---|---|
->    | Short-read (week 6) | | | | | |
+>    | Short-read (week 5) | | | | | |
 >    | Hybrid | | | | | |
 >
 > 7. Look at the end of `unicycler_hybrid/unicycler.log`. Are any of the contigs marked as **circular**? What would a circular contig of about 2.5 Mb mean?
@@ -139,7 +139,7 @@ sbatch map_reads.sh        # maps the short reads to the hybrid assembly
 sbatch blast_nt.sh
 ```
 
-Then build the BlobToolKit dataset, make the plots, and keep only the cyanobacterial scaffolds exactly as in [week 6, Part 4]({% link _posts/2027-02-24-lab06-short-read-assembly.md %}#part-4-finding-contaminant-scaffolds-with-blobtoolkit). Name the result `final_cyano_assembly.fasta`.
+Then build the BlobToolKit dataset, make the plots, and keep only the cyanobacterial scaffolds exactly as in [week 6, Part 2]({% link _posts/2027-02-24-lab06-removing-contamination.md %}#part-2-finding-contaminant-scaffolds-with-blobtoolkit). Name the result `final_cyano_assembly.fasta`.
 
 Finally, map the short reads to the clean assembly to see how much of the data it explains:
 
@@ -161,7 +161,7 @@ Finally, map the short reads to the clean assembly to see how much of the data i
 >
 >     | Assembly | Number of reads | % reads mapped | Average coverage |
 >     |---|---|---|---|
->     | Short-read (week 6, before removing contaminants) | | | |
+>     | Short-read, before removing contaminants (week 6) | | | |
 >     | Hybrid, before removing contaminants | | | |
 >     | Hybrid, cyanobacteria only | | | |
 >

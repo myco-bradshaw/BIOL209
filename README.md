@@ -17,6 +17,7 @@ When you change a file on the `main` branch, GitHub Actions rebuilds the site in
 | `_tabs/data.md` | Where the course data is on the cluster |
 | `_tabs/data-formats.md` | Crash course on genomics file formats (diagrams in `_includes/formats-map.html` and `_includes/contig-scaffold-diagram.html`) |
 | `_posts/` | One Markdown file per weekly lab tutorial, named `YYYY-MM-DD-title.md` |
+| `_drafts/` | Labs kept for later that don't show on the site, such as the DNA extraction wet lab. To bring one back, move it to `_posts/`, put its date at the start of the file name, and link it from the schedule |
 | `.github/workflows/pages-deploy.yml` | Builds and publishes the site (no need to edit) |
 | `slides/` | Lecture slide PDFs |
 | `_config.yml` | Site title, theme and settings |
