@@ -23,7 +23,7 @@ Long reads can join fragments that short reads leave separate, giving **fewer, l
 ## Set up
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 DATA=/home/abradshaw/course_data
 cd ~/genome_project/$SAMPLE
 mkdir -p hybrid
@@ -49,7 +49,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate qc
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 NanoPlot --fastq ../raw_data/${SAMPLE}_ont.fastq.gz \
   --threads "$SLURM_CPUS_PER_TASK" --loglength \
   --outdir nanoplot_${SAMPLE}
@@ -60,7 +60,7 @@ cd hybrid
 sbatch nanoplot.sh
 ```
 
-Open `nanoplot_S165/NanoStats.txt` on the cluster, and copy `NanoPlot-report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
+Open `nanoplot_S166/NanoStats.txt` on the cluster, and copy `NanoPlot-report.html` to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
 
 If the MinION run report (`report_*.pdf` or `.html`) is in your isolate's data folder, download that too.
 
@@ -69,7 +69,7 @@ If the MinION run report (`report_*.pdf` or `.html`) is in your isolate's data f
 > 1. How many reads and how many bases did the run produce for your isolate?
 > 2. What is the read-length N50, and how long is the longest read?
 > 3. What is the mean read quality? Convert it to an error rate (Q10 = 1 error in 10 bases, Q20 = 1 in 100).
-> 4. Your genome is roughly 2.5 Mb. What is the approximate long-read **depth** (total bases ÷ genome size)?
+> 4. Your genome is roughly 2.5 Mb. What is the approximate long-read **depth** (total bases ÷ genome size)? Why is the true depth of *Synechococcus* probably lower? (Think about week 6.)
 > 5. If you have the MinION run report: how many pores were active at the start, and did the read quality or pore count drop over the run?
 {: .prompt-question }
 
@@ -91,7 +91,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 
 unicycler \
   -1 ../clean/${SAMPLE}_R1.clean.fastq.gz \
@@ -139,7 +139,7 @@ sbatch map_reads.sh        # maps the short reads to the hybrid assembly
 sbatch blast_nt.sh
 ```
 
-Then build the BlobToolKit dataset, make the plots, and keep only the cyanobacterial scaffolds exactly as in [week 6, Part 2]({% link _posts/2027-02-24-lab06-removing-contamination.md %}#part-2-finding-contaminant-scaffolds-with-blobtoolkit). Name the result `final_cyano_assembly.fasta`.
+Then build the BlobToolKit dataset, make the plots, and keep only the cyanobacterial scaffolds as in [week 6, Part 2]({% link _posts/2027-02-24-lab06-removing-contamination.md %}#part-2-finding-contaminant-scaffolds-with-blobtoolkit). Name the result `final_cyano_assembly.fasta`.
 
 Finally, map the short reads to the clean assembly to see how much of the data it explains:
 
@@ -155,9 +155,9 @@ Finally, map the short reads to the clean assembly to see how much of the data i
 > **Questions**
 >
 > {: start="8"}
-> 8. On the login node, run `sendsketch.sh` on `best_assembly.fasta`, as in week 6. Which genera have the highest WKID, and what is the WKID against *Synechococcus*?
+> 8. On the login node, run `sendsketch.sh` on `best_assembly.fasta`, as in week 6. Which genera does it list, and which are contaminants?
 > 9. Include the blob plot. What percentage of the hybrid assembly (by length) is cyanobacterial?
-> 10. Fill in, using the `.flagstat.txt` and `.pileup.txt` files:
+> 10. Fill in as in week 6, question 1:
 >
 >     | Assembly | Number of reads | % reads mapped | Average coverage |
 >     |---|---|---|---|
@@ -168,7 +168,7 @@ Finally, map the short reads to the clean assembly to see how much of the data i
 > 11. Did the long reads improve the assembly? Justify your answer with numbers.
 {: .prompt-question }
 
-> Your team will use its best final assembly for the rest of the project. Run Bakta on it before next week, as in [week 7]({% link _posts/2027-03-03-lab07-annotation.md %}#run-bakta), because the annotation you made then was of the short-read assembly. In `bakta.sh`, change the last line to `../hybrid/final_cyano_assembly.fasta` and `--output` to `bakta_final`.
+> Your team will use its best final assembly for the rest of the project. If that is the hybrid, run Bakta on it before next week, as in [week 7]({% link _posts/2027-03-03-lab07-annotation.md %}#run-bakta), because the annotation you made then was of the short-read assembly. In `bakta.sh`, change the last line to `../hybrid/final_cyano_assembly.fasta` and `--output` to `bakta_final`.
 {: .prompt-tip }
 
 ## What to turn in

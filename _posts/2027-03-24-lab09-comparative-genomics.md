@@ -33,7 +33,7 @@ Start an interactive session and link the genomes into a new folder:
 srun --partition=interactive-cpu --cpus-per-task=4 --mem=8G --time=02:00:00 --pty bash
 mamba activate compare
 
-SAMPLE=S165                    # CHANGE to your isolate
+SAMPLE=S166                    # CHANGE to your isolate
 SHARED=/home/abradshaw/course_data/comparative
 
 mkdir -p ~/genome_project/comparative
@@ -42,7 +42,7 @@ ln -s $SHARED/genomes/*.fasta .
 ls
 ```
 
-You should see one FASTA file per isolate, plus `WH8101.fasta`.
+You should see one FASTA file per team, plus `WH8101.fasta`.
 
 ## Part 1: How similar are the genomes?
 
@@ -77,7 +77,7 @@ A **SNP** is a difference in a single base. To find SNPs, align the genomes and 
 Compare your genome with the **closest class isolate** from Part 1. If no isolate was listed, choose any one.
 
 ```bash
-OTHER=S166      # CHANGE to the isolate you chose
+OTHER=S167      # CHANGE to the isolate you chose
 dnadiff -p snps $SAMPLE.fasta $OTHER.fasta
 ```
 

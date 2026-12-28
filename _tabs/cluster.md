@@ -136,7 +136,7 @@ Each `#SBATCH` line at the top of a script sets one option. You can also give an
 
 | Option | What it sets | Example |
 |---|---|---|
-| `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_S165` |
+| `--job-name` | Name shown in `squeue` and used by `%x` | `--job-name=spades_S166` |
 | `--partition` | Which partition to run in (sets the time limit) | `--partition=week-long-cpu` |
 | `--nodes` | Number of computers. Keep at 1 unless a tool says it uses MPI. | `--nodes=1` |
 | `--ntasks` | Number of copies of the program (MPI). Keep at 1. | `--ntasks=1` |

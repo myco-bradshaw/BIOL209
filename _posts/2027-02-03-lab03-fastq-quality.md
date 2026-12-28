@@ -32,7 +32,7 @@ The isolates were sequenced on an Illumina instrument as **paired-end** reads, *
 Set a variable with your team's isolate so every command below works without editing:
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your team's isolate
+SAMPLE=S166                                   # CHANGE to your team's isolate
 DATA=/home/abradshaw/course_data
 
 mkdir -p ~/genome_project/$SAMPLE/raw_data ~/genome_project/logs
@@ -92,7 +92,7 @@ Share your numbers with the other teams during lab, and fill in:
 
 | Isolate | Instrument ID | Reads in R1 | Reads in R2 |
 |---|---|---|---|
-| S165 | | | |
+| S165 (class example) | | | |
 | S166 | | | |
 | S167 | | | |
 | 4th isolate | | | |
@@ -144,10 +144,10 @@ squeue -u $USER
 HTML reports open in a web browser, so copy them to your laptop. **On your laptop** (not the cluster), in a new terminal:
 
 ```bash
-scp "your_username@hpc.clarku.edu:~/genome_project/S165/qc/raw/*.html" .
+scp "your_username@hpc.clarku.edu:~/genome_project/S166/qc/raw/*.html" .
 ```
 
-(Change `S165` to your isolate.) Open the `_fastqc.html` files and `multiqc_report.html`.
+(Change `S166` to your isolate.) Open the `_fastqc.html` files and `multiqc_report.html`.
 
 > **Questions**
 >

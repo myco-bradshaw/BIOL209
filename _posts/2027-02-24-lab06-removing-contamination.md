@@ -25,7 +25,7 @@ tags: [week 6, assembly, contamination, blobtoolkit]
 You'll work on the `best_assembly.fasta` you chose in [week 5]({% link _posts/2027-02-17-lab05-short-read-assembly.md %}), in the same folder:
 
 ```bash
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 cd ~/genome_project/$SAMPLE/assembly
 ls best_assembly.fasta
 ```
@@ -50,7 +50,7 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate assembly
 
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 ASSEMBLY=best_assembly.fasta                  # the assembly to map to
 OUT=mapped                                    # start of the output file names
 T=$SLURM_CPUS_PER_TASK
@@ -59,7 +59,7 @@ bwa index "$ASSEMBLY"
 bwa mem -t "$T" "$ASSEMBLY" \
     ../clean/${SAMPLE}_R1.clean.fastq.gz ../clean/${SAMPLE}_R2.clean.fastq.gz \
   | samtools sort -@ "$T" -o "$OUT.bam" -
-samtools index "$OUT.bam"
+samtools index -c "$OUT.bam"      # -c makes the .csi index that BlobToolKit needs
 
 samtools flagstat "$OUT.bam" > "$OUT.flagstat.txt"
 pileup.sh in="$OUT.bam" out="$OUT.coverage.txt" > "$OUT.pileup.txt" 2>&1
@@ -69,7 +69,7 @@ pileup.sh in="$OUT.bam" out="$OUT.coverage.txt" > "$OUT.pileup.txt" 2>&1
 
 > **Questions**
 >
-> 1. From `mapped.flagstat.txt` and `mapped.pileup.txt`, fill in:
+> 1. Fill in the table. Take the reads from the `primary` and `primary mapped` lines of `mapped.flagstat.txt` (the `in total` line counts some reads twice) and the average coverage from `mapped.pileup.txt`.
 >
 >    | Assembly you chose | Number of reads | % reads mapped | Average coverage |
 >    |---|---|---|---|
@@ -87,14 +87,21 @@ mamba activate assembly
 sendsketch.sh in=best_assembly.fasta refseq
 ```
 
-The columns are: **WKID** weighted k-mer identity, **KID** k-mer identity, **ANI** average nucleotide identity, **SSU** 16S identity, **Complt** how much of the reference genome your assembly contains, **Matches** k-mers shared with the reference, **Unique** k-mers shared with that reference and no other. A WKID of 100% against *Synechococcus* would mean every k-mer in your assembly matches *Synechococcus*.
+The columns are: **WKID** weighted k-mer identity, **KID** k-mer identity, **ANI** average nucleotide identity, **SSU** 16S identity, **Complt** how much of the reference genome your assembly contains, **Matches** k-mers shared with the reference, **Unique** k-mers shared with that reference and no other.
+
+Read WKID with care. It is adjusted for genome size, so it measures how well the **smaller** of the two genomes matches the other:
+
+- A **high** WKID doesn't mean your assembly is clean. A complete *Synechococcus* genome mixed with another bacterium can still score 100%.
+- A **low** WKID doesn't mean it's contaminated. If RefSeq has no close relative of your isolate, even a pure genome scores low. At 85% ANI, WKID is only about 1%.
+
+The evidence for contamination is **other genera** in the list, especially from other phyla.
 
 > **Questions**
 >
 > {: start="2"}
 > 2. Which **genera** have the highest WKID scores?
 > 3. What is your assembly's WKID against *Synechococcus*?
-> 4. Summarize what this tells you about your assembly.
+> 4. Which organisms does your assembly seem to contain? Which hits are evidence of contamination?
 {: .prompt-question }
 
 ## Part 2: Finding contaminant scaffolds with BlobToolKit
@@ -129,11 +136,11 @@ source ~/.bashrc
 set -euo pipefail
 mamba activate btk
 
-DB=/home/abradshaw/course_data/databases
+NT=/home/abradshaw/nt/nt                      # the folder, then the database name
 
 blastn -task megablast \
   -query best_assembly.fasta \
-  -db $DB/nt/nt \
+  -db $NT \
   -outfmt "6 qseqid staxids bitscore std" \
   -max_target_seqs 10 -max_hsps 1 -evalue 1e-25 \
   -num_threads "$SLURM_CPUS_PER_TASK" \
@@ -155,7 +162,7 @@ When BLAST has finished, these steps take a few minutes. Run them in an interact
 ```bash
 srun --partition=interactive-cpu --cpus-per-task=4 --mem=16G --time=02:00:00 --pty bash
 mamba activate btk
-SAMPLE=S165                                   # CHANGE to your isolate
+SAMPLE=S166                                   # CHANGE to your isolate
 DB=/home/abradshaw/course_data/databases
 
 # 1. A "BlobDir" from the assembly (1129 is the NCBI taxon ID for Synechococcus)
@@ -172,8 +179,13 @@ blobtk plot -d blobdir -v blob       -o blobplot.png
 blobtk plot -d blobdir -v cumulative -o cumulative.png
 blobtk plot -d blobdir -v snail      -o snail.png
 
-# 5. A per-phylum summary and a per-scaffold table
-blobtools filter --summary summary.json --table blob_table.tsv blobdir
+# 5. A table with one row per scaffold
+blobtools filter --table blob_table.tsv blobdir
+
+# 6. Scaffolds, total length and % of the assembly for each phylum
+#    (column 4 is the length and column 6 the phylum: check with head -3 blob_table.tsv)
+awk -F'\t' 'NR > 1 {n[$6]++; len[$6] += $4; total += $4}
+  END {for (p in n) printf "%s\t%d\t%d\t%.1f%%\n", p, n[p], len[p], 100 * len[p] / total}' blob_table.tsv
 ```
 
 Copy the PNG files to your laptop with `scp`, as in [week 3]({% link _posts/2027-02-03-lab03-fastq-quality.md %}#look-at-the-reports).
@@ -206,19 +218,32 @@ blobtools filter \
   --param bestsumorder_phylum--Keys=Cyanobacteriota \
   --invert \
   --fasta best_assembly.fasta \
-  --summary STDOUT \
   blobdir
 mv best_assembly.filtered.fasta ${SAMPLE}_cyano_assembly.fasta
-exit
 ```
 
-Back on the login node, compare the stats of the two assemblies and check the cleaned one with a sketch:
+This also removes the `no-hit` scaffolds, which matched nothing in `nt`. Some may be real *Synechococcus* DNA that nobody has sequenced before. List them, longest first:
+
+```bash
+awk -F'\t' '$6 == "no-hit"' blob_table.tsv | sort -t$'\t' -k4,4nr | head
+```
+
+Compare their GC (column 3) and coverage (column 5) with your cyanobacterial scaffolds. If nearly all of the no-hit length matches them, run the filter and `mv` again with `Keys=Cyanobacteriota,no-hit` to keep it.
+
+Still in the interactive session, compare the assembly before and after cleaning:
 
 ```bash
 mamba activate assembly
-SAMPLE=S165                                   # CHANGE to your isolate
-stats.sh in=best_assembly.fasta
-stats.sh in=${SAMPLE}_cyano_assembly.fasta
+quast.py -t 4 -o quast_cyano best_assembly.fasta ${SAMPLE}_cyano_assembly.fasta
+cat quast_cyano/report.txt
+exit
+```
+
+Back on the login node, check the cleaned assembly with a sketch:
+
+```bash
+mamba activate assembly
+SAMPLE=S166                                   # CHANGE to your isolate
 sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 ```
 
@@ -226,17 +251,19 @@ sendsketch.sh in=${SAMPLE}_cyano_assembly.fasta refseq
 >
 > {: start="13"}
 > 13. You could also list the cyanobacterial scaffolds yourself. Write one command that uses `grep` and `cut` in a pipe to print their names from `blob_table.tsv`.
-> 14. Give the stats of your cleaned assembly (scaffolds, total length, GC, N50, L90) next to those of `best_assembly.fasta`.
-> 15. What does `sendsketch.sh` say about the cleaned assembly? Is the contamination gone?
-> 16. Summarize your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
+> 14. How much sequence had no hit, and did you keep it? Justify your choice using GC and coverage.
+> 15. Give the stats of your cleaned assembly (scaffolds, total length, GC, N50, L90) next to those of `best_assembly.fasta`.
+> 16. Run on the cleaned assembly, does `sendsketch.sh` still list the contaminant genera from question 4? Is the contamination gone?
+> 17. Summarize your final short-read assembly in your own words. Is the genome size reasonable for a marine *Synechococcus*?
+> 18. Read the class example below. Why can't the phylum filter separate two *Synechococcus* strains? What in a blob plot might show there are two?
 {: .prompt-question }
 
-> **What we saw last year.** In 2026, the cyanobacterial part of most isolates came out at about 2.4–2.5 Mb in 30–60 Unicycler scaffolds. S165 was the exception: more than 6 Mb in total, which is far too big for one *Synechococcus* genome, so it likely carries a close relative or several strains. Long reads (week 8) are the next step for cases like that.
+> **Class example: S165.** In 2026, the cyanobacterial part of most isolates came out at about 2.4–2.5 Mb in 30–60 Unicycler scaffolds. S165 came out above 6 Mb, far too big for one *Synechococcus* genome, so the culture may hold two or more strains. No team works on it this year, but it shows what the phylum filter can't fix.
 {: .prompt-info }
 
 ## What to turn in
 
-Submit on **Canvas**: your recorded work, answers to questions 1–16 with your commands, the table and your plots. Write down the full path of your cleaned assembly; you'll annotate it next week.
+Submit on **Canvas**: your recorded work, answers to questions 1–18 with your commands, the table and your plots. Write down the full path of your cleaned assembly; you'll annotate it next week.
 
 ---
 
