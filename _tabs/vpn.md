@@ -82,6 +82,26 @@ ssh your_username@{{ site.data.cluster.login_address }}
 
 If you're asked for your password, the VPN is working. See [The cluster]({{ '/cluster/' | relative_url }}) for what to do next.
 
+### If ssh can't connect {#ssh-cant-connect}
+
+| What you see | What it means |
+|---|---|
+| `Could not resolve hostname {{ site.data.cluster.login_address }}` | Your laptop can't find the cluster's address. Only Clark's network knows it, so off campus this nearly always means **the VPN isn't connected**. |
+| Nothing happens, or `Connection timed out` | Your laptop can't reach the cluster. Off campus, this is usually the VPN too. |
+| `The term 'ssh' is not recognized` (Windows) | The `ssh` program isn't installed. See below. |
+
+For the first two, try these in order:
+
+1. **Off campus:** open GlobalProtect and check that it says **Connected**. If it doesn't, [log in to the VPN](#log-in-every-time-youre-off-campus). **On campus:** check that you're on Clark's Wi-Fi, not a phone hotspot.
+2. Check the spelling: `{{ site.data.cluster.login_address }}`.
+3. Turn off any other VPN, such as one you use for streaming or privacy.
+4. Close the terminal window, open a new one, and run `ssh` again.
+5. On Windows, if it still can't resolve the hostname, run `ipconfig /flushdns` to clear saved address lookups, then try again.
+
+If none of that works, send the [Help Desk](#getting-help) the exact error message and say whether you were on campus or on the VPN.
+
+**Installing ssh on Windows.** Most Windows 10 and 11 laptops already have it. If yours doesn't, open Start, type `Optional Features`, and open it. Choose **Add a feature** (or **View features**), search for **OpenSSH Client**, and install it. You don't need OpenSSH Server. Then open a new PowerShell window.
+
 ## Disconnect when you're done
 
 Click the GlobalProtect icon and choose **Disconnect**. If you don't see it there, look in the app's **☰** menu.
@@ -94,7 +114,7 @@ Jobs you submitted with `sbatch` keep running on the cluster after you disconnec
 |---|---|
 | Won't connect on campus | That's expected: the VPN only works from off campus. Go straight to `ssh`. |
 | Login not accepted | In the app, use only your username, not your email address. If that fails, try `clarku/your_username`. |
-| `ssh` hangs or times out | The VPN probably isn't connected. Check the GlobalProtect icon, reconnect, and try again. |
+| `ssh` can't find or reach the cluster | See [If ssh can't connect](#ssh-cant-connect). |
 | Windows service error | If you see `Could not connect to the GlobalProtect Service`, follow the steps below. |
 
 **Restarting the GlobalProtect service on Windows**
@@ -108,4 +128,4 @@ Jobs you submitted with `sbatch` keep running on the cluster after you disconnec
 
 For VPN problems, contact the **ITS Help Desk**: <helpdesk@clarku.edu>, 508-793-7745, or in person at Academic Commons, Plaza Level.
 
-Sources: Clark ITS [VPN page](https://www.clarku.edu/information-technology-services/virtual-private-network-vpn/) and [install and connect instructions](https://support.clarku.edu/support/solutions/articles/39000014656-VPN-Install-Connect), and Palo Alto's [GlobalProtect guide for macOS](https://docs.paloaltonetworks.com/globalprotect/user-guide/6-1/globalprotect-app-for-mac/download-and-install-the-globalprotect-app-for-mac). Checked December 2026.
+Sources: Clark ITS [VPN page](https://www.clarku.edu/information-technology-services/virtual-private-network-vpn/) and [install and connect instructions](https://support.clarku.edu/support/solutions/articles/39000014656-VPN-Install-Connect), and Palo Alto's [GlobalProtect guide for macOS](https://docs.paloaltonetworks.com/globalprotect/user-guide/6-1/globalprotect-app-for-mac/download-and-install-the-globalprotect-app-for-mac), and Microsoft's [OpenSSH guide](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse). Checked December 2026.
